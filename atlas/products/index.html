@@ -283,7 +283,7 @@ const Q=new URLSearchParams(location.search);
 if(Q.get('embed')==='1'){document.documentElement.classList.add('embed');if(Q.get('tabs')==='1')document.documentElement.classList.add('withtabs')}
 const NL=(navigator.languages&&navigator.languages[0]||navigator.language||'en').toLowerCase();
 let lang=['zh','en','ru'].includes(Q.get('lang'))?Q.get('lang'):NL.startsWith('zh')?'zh':NL.startsWith('ru')?'ru':'en';
-let pid=['balance','dp','flow'].includes(Q.get('product'))?Q.get('product'):'balance';
+let pid=['flow','balance','dp'].includes(Q.get('product'))?Q.get('product'):'flow';
 
 /* ---------- copy. Technical values: manufacturer's catalogue as verified in the EN master v11 (2026-10-17). No nameplate claims, no CE. ---------- */
 const L={
@@ -403,7 +403,7 @@ ru:{brand:'Hebei Balance Valve Co., Ltd.',sub:'ТЕХНИЧЕСКИЙ 3D-АТЛ�
  }}
 };
 const t=()=>L[lang];
-const ORDER=['balance','dp','flow'];
+const ORDER=['flow','balance','dp'];
 /* catalogue tables (EN master v11; doubtful source rows withheld there and here) */
 const DIM={
  balance:{head:['DN','D','D1','D2','L','H'],rows:[[32,140,100,76,180,130],[40,150,110,84,200,140],[50,165,125,102,230,195],[65,185,145,122,290,220],[80,200,160,130,310,230],[100,220,180,158,350,260],[125,250,210,184,400,290],[150,285,240,212,480,330],[200,340,295,268,495,530],[250,405,355,320,622,560],[300,460,410,370,698,590],[350,520,470,435,787,780],[400,580,525,485,914,830],[500,705,650,608,978,880],[600,840,770,718,1295,965]],hi:50},
