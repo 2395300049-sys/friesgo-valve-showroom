@@ -264,11 +264,6 @@ footer{margin:0 16px 24px;font-size:11.5px;color:var(--ink3);line-height:1.7;dis
 
 <div class="more">
  <section class="card perf" id="perf"></section>
- <section class="card" id="aaCard" hidden>
-  <div class="ch"><h2 data-t="aaH"></h2><span>SECTION A–A · X = 0</span></div>
-  <div class="aa"><div class="dwg"><img src="assets/flow-cad/section-aa.svg" alt="A–A" id="aaImg"></div>
-   <div><p data-t="aaP2"></p><a class="btn" href="assets/flow-cad/section-aa.svg" download="flow-control-valve_section-A-A.svg" data-t="aaDl"></a></div></div>
- </section>
  <section class="card">
   <div class="ch"><h2 data-t="phH"></h2><span id="phSub"></span></div>
   <div class="photos" id="photos"></div>
@@ -597,7 +592,6 @@ function renderUI(){
  $('#photos').innerHTML=P.photos.map((c,i)=>`<figure data-src="assets/photos/${pid}-${i+1}.jpg"><img src="assets/photos/${pid}-${i+1}.jpg" alt="${P.name} · ${c}" loading="lazy"><figcaption><span class="mono">0${i+1}</span>${c}</figcaption></figure>`).join('');
  $$('#photos figure').forEach(f=>f.onclick=()=>{$('#lb img').src=f.dataset.src;if(document.documentElement.classList.contains('embed'))$('#lb').style.top=Math.max(0,f.closest('.card').offsetTop-80)+'px';$('#lb').classList.add('on')});
  $('#phSub').textContent=pid==='flow'?x.sameType:P.tab;$('#phNote').textContent=pid==='flow'?x.flowPh:'';$('#copy').textContent='© '+x.brand;
- $('#aaCard').hidden=pid!=='flow';
  const q='?lang='+lang;$('#home').href='../index.html'+q;$('#sysLink').href='../index.html'+q;
  $('#load').textContent=x.loading+' …';
  updateLabels();markSel();
