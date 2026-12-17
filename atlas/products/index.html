@@ -244,7 +244,6 @@ footer{margin:0 16px 24px;font-size:11.5px;color:var(--ink3);line-height:1.7;dis
      <div class="grp" id="viewGrp"><button data-view="iso"></button><button data-view="front"></button><button data-view="side"></button><button data-view="top"></button></div>
     </div>
     <div class="tools">
-     <button id="blBtn" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10.5" cy="5.5" r="3.5"/><path d="M8 8L2.5 13.5"/><circle cx="2.5" cy="13.5" r=".8" fill="currentColor"/></svg></button>
      <button id="spinBtn" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2v3h-3"/></svg></button>
      <button id="resetBtn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="2"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/></svg></button>
      <button id="fsBtn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg></button>
@@ -257,7 +256,6 @@ footer{margin:0 16px 24px;font-size:11.5px;color:var(--ink3);line-height:1.7;dis
    <aside class="side">
     <div class="blk"><div class="h"><span id="pNo"></span><span id="pGeo"></span></div><h1 class="pname" id="pName"></h1><div class="pmodel" id="pModel"></div></div>
     <div class="blk" id="dataBlk"></div>
-    <div class="blk"><div class="h"><span data-t="parts"></span><span id="partHint"></span></div><table class="parts" id="parts"></table></div>
    </aside>
   </div>
   <div class="tb" id="tb"></div>
@@ -289,7 +287,7 @@ let pid=['flow','balance','dp'].includes(Q.get('product'))?Q.get('product'):'flo
 
 /* ---------- copy. Technical values: manufacturer's catalogue as verified in the EN master v11 (2026-10-17). No nameplate claims, no CE. ---------- */
 const L={
-zh:{brand:'河北平衡阀门制造有限公司',sub:'产品三维技术图册',sys:'系统应用方案',hint:'拖动旋转 · 滚轮缩放 · 点击部件查看',
+zh:{brand:'河北平衡阀门制造有限公司',sub:'产品三维技术图册',sys:'系统应用方案',hint:'拖动旋转 · 滚轮缩放',
  mExt:'外观',mSec:'剖面 A–A',vIso:'轴测',vFront:'正视',vSide:'侧视',vTop:'俯视',
  tBl:'部件编号',tSpin:'自动旋转',tReset:'复位',tFs:'全屏',
  parts:'部件',basis:'三维模型',cat:'样本技术参数',dim:'DN50 外形尺寸',dimAll:'全部口径（样本）',test:'样品压力试验',qual:'资质',
@@ -327,7 +325,7 @@ zh:{brand:'河北平衡阀门制造有限公司',sub:'产品三维技术图册',
    parts:{0:'阀体',1:'下部壳体',2:'上部连接件',19:'下盖连接环',15:'上部调节组件外壳',18:'上部杆件',4:'内部筒形件',6:'内部阀芯组件',11:'螺旋弹簧'},
    photos:['侧视图 A','侧视图 B','调节端正视图','端盖正视图','俯视图','铭牌特写']}
  }},
-en:{brand:'Hebei Balance Valve Co., Ltd.',sub:'3D PRODUCT TECHNICAL ATLAS',sys:'System applications',hint:'Drag to rotate · scroll to zoom · click a part',
+en:{brand:'Hebei Balance Valve Co., Ltd.',sub:'3D PRODUCT TECHNICAL ATLAS',sys:'System applications',hint:'Drag to rotate · scroll to zoom',
  mExt:'Exterior',mSec:'Section A–A',vIso:'Iso',vFront:'Front',vSide:'Side',vTop:'Top',
  tBl:'Part balloons',tSpin:'Auto rotate',tReset:'Reset',tFs:'Fullscreen',
  parts:'Parts',basis:'3D model',cat:'Catalogue data',dim:'DN50 dimensions',dimAll:'All sizes (catalogue)',test:'Sample pressure test',qual:'Quality & licences',
@@ -365,7 +363,7 @@ en:{brand:'Hebei Balance Valve Co., Ltd.',sub:'3D PRODUCT TECHNICAL ATLAS',sys:'
    parts:{0:'Body',1:'Lower housing',2:'Upper connector',19:'Lower cover ring',15:'Upper adjustment housing',18:'Upper stem',4:'Inner cylinder',6:'Inner plug assembly',11:'Coil spring'},
    photos:['Side A','Side B','Adjusting end','End cover','Top','Nameplate']}
  }},
-ru:{brand:'Hebei Balance Valve Co., Ltd.',sub:'ТЕХНИЧЕСКИЙ 3D-АТЛАС ПРОДУКЦИИ',sys:'Применение в системах',hint:'Вращение — перетаскивание · масштаб — колесо · щелчок по детали',
+ru:{brand:'Hebei Balance Valve Co., Ltd.',sub:'ТЕХНИЧЕСКИЙ 3D-АТЛАС ПРОДУКЦИИ',sys:'Применение в системах',hint:'Вращение — перетаскивание · масштаб — колесо',
  mExt:'Внешний вид',mSec:'Разрез А–А',vIso:'Изометрия',vFront:'Спереди',vSide:'Сбоку',vTop:'Сверху',
  tBl:'Позиции деталей',tSpin:'Автовращение',tReset:'Сброс',tFs:'Полный экран',
  parts:'Детали',basis:'3D-модель',cat:'Данные каталога',dim:'Размеры DN50',dimAll:'Все типоразмеры (каталог)',test:'Гидроиспытание образца',qual:'Сертификаты и лицензии',
@@ -584,12 +582,10 @@ function renderUI(){
  $$('#tabs .tab').forEach(b=>b.onclick=()=>selectProduct(b.dataset.p));
  $('[data-mode=ext]').textContent=x.mExt;$('[data-mode=sec]').textContent=x.mSec;$('#modeGrp').hidden=pid!=='flow';
  for(const [v,k] of [['iso','vIso'],['front','vFront'],['side','vSide'],['top','vTop']])$(`[data-view=${v}]`).textContent=x[k];
- $('#blBtn').title=x.tBl;$('#spinBtn').title=x.tSpin;$('#resetBtn').title=x.tReset;$('#fsBtn').title=x.tFs;
+ $('#spinBtn').title=x.tSpin;$('#resetBtn').title=x.tReset;$('#fsBtn').title=x.tFs;
  $('#pNo').textContent=`${x.sheet} 0${no} / 03`;$('#pGeo').textContent='';
  $('#pName').textContent=P.name;$('#pModel').textContent=P.model;
  renderData();
- $('#parts').innerHTML=`<thead><tr><th>NO.</th><th>${x.parts.toUpperCase?x.parts:''}</th><th></th></tr></thead><tbody>`+partsList().map((p,i)=>`<tr data-id="${p.id}"><td><span class="no">${i+1}</span></td><td>${p.name}</td><td>${p.tag}</td></tr>`).join('')+'</tbody>';
- $$('#parts tbody tr').forEach(r=>r.onclick=()=>select(+r.dataset.id===selected?null:+r.dataset.id));
 
  $('#photos').innerHTML=P.photos.map((c,i)=>`<figure data-src="assets/photos/${pid}-${i+1}.jpg"><img src="assets/photos/${pid}-${i+1}.jpg" alt="${P.name} · ${c}" loading="lazy"><figcaption><span class="mono">0${i+1}</span>${c}</figcaption></figure>`).join('');
  $$('#photos figure').forEach(f=>f.onclick=()=>{$('#lb img').src=f.dataset.src;if(document.documentElement.classList.contains('embed'))$('#lb').style.top=Math.max(0,f.closest('.card').offsetTop-80)+'px';$('#lb').classList.add('on')});
@@ -604,12 +600,11 @@ function updateLabels(){
  $$('#viewGrp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
  const P=x.P[pid];
  $('#tb').innerHTML=[[x.tb.title,P.name],[x.tb.model,P.model],[x.tb.view,mode==='sec'?'A–A':x.views[view]],[x.tb.scale,'NTS'],[x.tb.sheet,`0${ORDER.indexOf(pid)+1} / 03`]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')+`<div class="co"><small>${lang==='zh'?'制造商':lang==='ru'?'Изготовитель':'Manufacturer'}</small><b>${x.brand}</b></div>`;
- $('#partHint').textContent=pid==='flow'&&mode==='ext'?'':'';
 }
 
 /* ---------- 3D ---------- */
 const vp=$('#vp'),canvas=$('#gl'),ov=$('#ov');
-let renderer,scene,camera,controls,rig;let mode='ext',view='iso',selected=null,motion=null,cutMotion=null,cutAmount=0,dirty=true,showBl=true;
+let renderer,scene,camera,controls,rig;let mode='ext',view='iso',selected=null,motion=null,cutMotion=null,cutAmount=0,dirty=true,showBl=false;
 const photo={},photoP={};let flowReady=false,flowP=null;
 const roots={},flowMats=new Map(),flowSecMesh={},flowBox=new T.Box3();
 const cutPlane=new T.Plane(new T.Vector3(0,0,-1),1.6);
@@ -783,7 +778,6 @@ async function init(){
   let id=hit?hit.object.userData.part:null;if(pid==='flow'&&id!==null&&!FLOW_ORDER.includes(id))id=null;select(id===selected?null:id??null)});
  $$('#modeGrp button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
  $$('#viewGrp button').forEach(b=>b.onclick=()=>goView(b.dataset.view));
- $('#blBtn').onclick=()=>{showBl=!showBl;$('#blBtn').setAttribute('aria-pressed',showBl);dirty=true};
  $('#spinBtn').onclick=()=>{controls.autoRotate=!controls.autoRotate;$('#spinBtn').setAttribute('aria-pressed',controls.autoRotate)};
  $('#resetBtn').onclick=()=>{controls.autoRotate=false;$('#spinBtn').setAttribute('aria-pressed','false');goView('iso')};
  $('#fsBtn').onclick=()=>document.fullscreenElement?document.exitFullscreen():vp.requestFullscreen?.();

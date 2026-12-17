@@ -69,7 +69,7 @@ section.block{margin:56px 0;scroll-margin-top:80px}
 .tabs button{border:1px solid var(--line);background:var(--paper);padding:8px 13px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--ink2);display:flex;gap:8px;align-items:center}
 .tabs button span{font-family:var(--mono);font-size:11px;color:var(--ink3);font-weight:500}
 .tabs button[aria-selected=true]{border-color:var(--ink);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
 .diagram{overflow:hidden}
 .toolbar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -346,7 +346,6 @@ html:not(.rv) #review,html:not(.rv) nav.sec a[href="#review"]{display:none}
         </div>
         <div class="legend" id="legend"></div>
       </div>
-      <aside class="card panel" id="panel" aria-live="polite"></aside>
     </div>
   </section>
 
@@ -529,9 +528,9 @@ en:{h:'Catalogue data',open:'3D model & full data',sub:'Rotatable 3D model · di
 ru:{h:'Данные каталога',open:'3D-модель и полные данные',sub:'Вращаемая 3D-модель · таблица размеров · испытания давлением',sec:'с разрезом',note:'Данные каталога по серии. PN и температура — не совместный рабочий режим; DN, стандарт фланцев и уставка подтверждаются при заказе.',full:'Открыть в новой вкладке ↗',tag:'3D'}
 };
 const MODX={
-zh:{h:'产品三维与实测性能',s:'展厅站三维模型原样沿用，可旋转、看零件编号，流量控制阀可切剖面；三维下方是第三方检测报告的实测曲线。编号与上面系统图一致。',open:'打开三维',sec:'外观 + 剖面',ext:'外观',btn:'三维模型',side:'三维模型'},
-en:{h:'3D models & measured performance',s:'The showroom 3D models, unchanged: rotate them and see the numbered parts; the flow control valve also has a section. Measured curves from third-party test reports follow under each model. Numbers match the drawings above.',open:'Open 3D',sec:'exterior + section',ext:'exterior',btn:'3D models',side:'3D models'},
-ru:{h:'3D-модели и измеренные характеристики',s:'3D-модели из шоурума без изменений: вращение и нумерация деталей; у регулятора расхода есть разрез. Под каждой моделью — кривые из протоколов независимых испытаний. Номера совпадают со схемами выше.',open:'Открыть 3D',sec:'вид + разрез',ext:'вид',btn:'3D-модели',side:'3D-модели'}
+zh:{h:'产品三维与实测性能',s:'三维模型可自由旋转缩放，自力式流量控制阀支持剖面 A–A 透视；下方附第三方 CNAS 检测报告与实测曲线。',open:'打开三维',sec:'外观 + 剖面',ext:'外观',btn:'三维模型',side:'三维模型'},
+en:{h:'3D models & measured performance',s:'Rotate and zoom each 3D model; the self-operated flow control valve also opens to Section A–A. Measured curves and CNAS third-party test reports follow below.',open:'Open 3D',sec:'exterior + section',ext:'exterior',btn:'3D models',side:'3D models'},
+ru:{h:'3D-модели и измеренные характеристики',s:'3D-модели можно вращать и масштабировать; регулятор расхода открывается в разрезе А–А. Ниже — кривые и протоколы испытаний CNAS.',open:'Открыть 3D',sec:'вид + разрез',ext:'вид',btn:'3D-модели',side:'3D-модели'}
 };
 const MORDER=[4,5,3];
 let m3d=null;
@@ -842,7 +841,7 @@ function renderLegend(){const c=counts(M);const L=$('#legend');L.innerHTML='';
   for(let i=1;i<=7;i++){const d=V[i][lang];const b=document.createElement('button');b.setAttribute('aria-pressed',!load&&sel===i);if(!c[i])b.disabled=true;
     b.innerHTML=`<span class="row"><span class="n">${i}</span></span><b>${d.n}</b><small>${d.m||'&nbsp;'}</small>`;
     b.firstChild.appendChild(symbolSvg(i));b.onclick=()=>pick(i);L.appendChild(b)}}
-function renderPanel(){const P=$('#panel');const c=counts(M);
+function renderPanel(){const P=$('#panel');if(!P)return;const c=counts(M);
   if(load){const L=LOAD[lang];
     P.innerHTML=`<div class="pin"><div class="kicker">${t('loadKick')} · ${SH[sys].no}</div><h3>${t('loadH')}</h3><p style="font-size:13.5px;line-height:1.7;color:var(--ink2);margin:12px 0 0">${L[sys]}</p><ol class="steps">${L.steps.map(([h,p])=>`<li><b>${h}</b><br>${p}</li>`).join('')}</ol></div><div class="pfoot"><button class="tb" id="loadOff">← ${t('loadEnd')}</button></div>`;
     P.querySelector('#loadOff').onclick=()=>{load=false;applyState()};return}
