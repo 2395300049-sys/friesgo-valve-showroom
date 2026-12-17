@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暖通水系统阀门配置方案 · 河北平衡阀门</title>
+<meta name="description" content="七类阀门在空调冷热水系统与集中供暖系统中的位置、作用与选型要点。依据 2018 版设计安装示意图重绘。">
+<meta name="theme-color" content="#f5f6f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230a6e68'/%3E%3Cpath d='M8 13v14l24-14v14Z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f6f3;--paper:#fff;--ink:#14232a;--ink2:#47585e;--ink3:#86959a;--line:#dde3e1;--line2:#eef1ef;
+  --teal:#0a6e68;--teal-soft:#e4f1ef;--supply:#d9502a;--return:#2867bd;--hi:#ee8f0b;
+  --r:12px;--shadow:0 1px 2px rgba(20,40,45,.05),0 10px 30px rgba(20,40,45,.06);
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum";
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);letter-spacing:0}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(245,246,243,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;white-space:nowrap}
+.brand i{width:28px;height:28px;border-radius:7px;background:var(--teal);display:grid;place-items:center}
+.brand small{display:block;font-weight:500;font-size:10.5px;color:var(--ink3);letter-spacing:.1em}
+nav.sec{display:flex;gap:4px;margin-left:10px}
+nav.sec a{font-size:13px;color:var(--ink2);padding:6px 10px;border-radius:8px}
+nav.sec a:hover{background:#fff;color:var(--ink)}
+.top .sp{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}
+.seg button{border:0;background:none;padding:5px 13px;border-radius:999px;font-size:12.5px;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ghost{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-size:12.5px}
+.ghost:hover{border-color:var(--ink3)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start;padding:52px 0 36px}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;color:var(--teal);font-weight:700;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:22px;height:2px;background:var(--teal)}
+h1{font-size:clamp(30px,4.2vw,50px);line-height:1.08;margin:14px 0 16px;letter-spacing:-.015em;font-weight:750}
+.lead{color:var(--ink2);font-size:16px;line-height:1.75;margin:0;max-width:620px}
+.cta{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600}
+.btn.alt{color:var(--ink);border-color:var(--line);background:#fff}
+.doc{padding:6px 22px}
+.doc .h{display:flex;justify-content:space-between;align-items:center;padding:14px 0 10px;border-bottom:1px solid var(--ink)}
+.doc .h b{font-size:12px;letter-spacing:.14em}
+.doc .h span{font-size:11px;color:var(--ink3)}
+.doc dl{display:grid;grid-template-columns:104px 1fr;margin:0}
+.doc dt,.doc dd{padding:10px 0;border-bottom:1px solid var(--line2);font-size:13px;margin:0;line-height:1.5}
+.doc dt{color:var(--ink3)}
+.doc dd{font-weight:550}
+.doc dl>*:nth-last-child(-n+2){border-bottom:0}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--teal-soft);color:var(--teal);font-weight:650;margin-left:6px}
+/* section heads */
+.shead{display:flex;align-items:end;gap:14px;margin:0 0 16px;flex-wrap:wrap}
+.shead .num{font-family:var(--mono);font-size:12px;color:var(--teal);font-weight:700;border:1px solid #b9dcd7;border-radius:6px;padding:3px 7px}
+.shead h2{font-size:24px;margin:0;letter-spacing:-.01em}
+.shead p{margin:0;color:var(--ink2);font-size:14px;flex-basis:100%}
+section.block{margin:56px 0;scroll-margin-top:80px}
+/* drawing area */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--paper);padding:8px 13px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--ink2);display:flex;gap:8px;align-items:center}
+.tabs button span{font-family:var(--mono);font-size:11px;color:var(--ink3);font-weight:500}
+.tabs button[aria-selected=true]{border-color:var(--ink);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.diagram{overflow:hidden}
+.toolbar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.toolbar .sp{flex:1}
+.tb{border:1px solid var(--line);background:#fff;border-radius:8px;height:32px;min-width:32px;padding:0 10px;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--ink2)}
+.tb:hover{border-color:var(--ink3);color:var(--ink)}
+.tb[aria-pressed=true]{background:var(--teal-soft);border-color:#a9d3cd;color:var(--teal)}
+.tb.load[aria-pressed=true]{background:#fff4e2;border-color:#f3c77e;color:#a35d00}
+.tb[disabled]{opacity:.4;cursor:default}
+.zoomgrp{display:inline-flex}
+.zoomgrp .tb{border-radius:0;margin-left:-1px}
+.zoomgrp .tb:first-child{border-radius:8px 0 0 8px;margin-left:0}
+.zoomgrp .tb:last-child{border-radius:0 8px 8px 0}
+.zv{font-family:var(--mono);font-size:11.5px;color:var(--ink3);min-width:52px}
+.viewer{position:relative;background:#fff;background-image:radial-gradient(#e9eeec 1px,transparent 1px);background-size:16px 16px}
+svg.sys{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+svg.sys.zoomed{cursor:grab}svg.sys.panning{cursor:grabbing}
+.vhint{position:absolute;left:24px;bottom:-1px;transform:translateY(100%);font-size:11px;color:var(--ink3);padding:6px 0;pointer-events:none}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;line-height:1.45;padding:7px 10px;border-radius:8px;transform:translate(-50%,calc(-100% - 10px));white-space:nowrap;opacity:0;transition:opacity .12s;z-index:5;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.tip.show{opacity:1}
+.tip b{font-weight:650}.tip small{display:block;color:#b8c6ca;font-size:11px}
+/* svg styling */
+.sheet-o{fill:none;stroke:var(--ink);stroke-width:1.6}
+.sheet-i{fill:none;stroke:var(--ink);stroke-width:.7}
+.zonemk{font-size:8.5px;fill:var(--ink3);font-family:var(--mono);text-anchor:middle;dominant-baseline:central}
+.tblk line{stroke:var(--ink);stroke-width:.7;fill:none}
+.tblk .cap{font-size:7.5px;fill:var(--ink3);letter-spacing:.06em}
+.tblk .val{font-size:11px;fill:var(--ink);font-weight:600}
+.tblk .val.mono{font-family:var(--mono)}
+.tblk .nt{font-size:9.5px;fill:var(--ink2)}
+.frame{fill:rgba(250,251,250,.75);stroke:#cfd8d5;stroke-dasharray:5 4}
+.zone{font-size:10.5px;fill:var(--ink3);letter-spacing:.14em;font-weight:650}
+.pipe{fill:none;stroke-linejoin:round;stroke-linecap:butt;transition:stroke .3s,opacity .3s}
+.pipe.m{stroke-width:3.2}.pipe.b{stroke-width:2.2}
+.pipe.s{stroke:var(--supply)}
+.pipe.r{stroke:var(--return);stroke-dasharray:11 5}
+.pipe.i{stroke:var(--ink2);stroke-width:1.1;stroke-dasharray:4 3}
+.flow{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1.5 17.5;opacity:0;animation:flow 1.1s linear infinite;pointer-events:none}
+.flowing .flow{opacity:.95}
+@keyframes flow{to{stroke-dashoffset:-38}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+.arrow{transition:fill .3s,opacity .3s}.arrow.s{fill:var(--supply)}.arrow.r{fill:var(--return)}
+.pipe.off{stroke:#c5cdcf}.arrow.off{fill:#c5cdcf}
+.flowing .flow.off,.flowing .flow.idle{opacity:0}
+.pipe.idle{opacity:.3}.arrow.idle{opacity:0}
+.pipe.active{stroke-width:4.2}
+.flowing .flow.active{opacity:1;animation-duration:.6s}
+.bl{opacity:0;fill:#a35d00;font-size:11px;font-weight:700;transition:opacity .3s}.bl.active{opacity:1}
+.bc{font-size:10.5px;fill:var(--ink3);transition:opacity .3s}.bc.active{opacity:0}
+.offmk{opacity:0;transition:opacity .3s}.offmk.off{opacity:1}
+.offmk rect{fill:#eef1f1;stroke:#a9b4b7}.offmk text{font-size:9.5px;fill:#6f7c80;font-weight:700}
+.eq rect,.eq circle.body{fill:#fff;stroke:var(--ink);stroke-width:1.3;transition:fill .3s,stroke .3s}
+.eq .thin{stroke:var(--ink);stroke-width:.9;fill:none}
+.eq text{font-size:12px;fill:var(--ink)}
+.eq .tg{font-family:var(--mono);font-size:9px;fill:var(--ink2)}
+.eq.off rect{fill:#f1f3f3;stroke:#b3bdbf}.eq.off text{fill:#9aa6a9}.eq.off .thin{stroke:#b3bdbf}
+.lbl{font-size:12px;fill:var(--ink)}.lbl.sub{font-size:10.5px;fill:var(--ink2)}
+.ptag{font-family:var(--mono);font-size:8.5px;fill:var(--ink2);text-anchor:middle}
+.hh{fill:none;stroke:#a6b2b5;stroke-dasharray:3 3}
+.hdr{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.vs{cursor:pointer;transition:opacity .2s}
+.vs .bt{fill:#fff;stroke:var(--ink);stroke-width:1.25;stroke-linejoin:round}
+.vs .fk{fill:var(--ink)}
+.vs .ln{stroke:var(--ink);stroke-width:1.25;fill:none}
+.vs .dsp{fill:var(--teal)}
+.vs .hit{fill:transparent}
+.tag circle{fill:var(--teal);stroke:#fff;stroke-width:1.5}
+.tag text{fill:#fff;font-size:10px;font-weight:700;text-anchor:middle;dominant-baseline:central;font-family:var(--mono)}
+.vs:hover .tag circle{fill:var(--ink)}
+.has-sel .vs{opacity:.2}
+.has-sel .vs.on{opacity:1}
+.vs.on .tag circle{fill:var(--hi)}
+.vs.on .bt{stroke:#b86d00;stroke-width:1.8}
+.halo{fill:var(--hi);opacity:0}
+.vs.on .halo{animation:pulse 1.8s ease-out infinite}
+.vs.ping .halo{animation:ping .5s ease-out 3}
+@keyframes pulse{0%{r:11px;opacity:.35}100%{r:22px;opacity:0}}
+@keyframes ping{0%{r:10px;opacity:.6}100%{r:30px;opacity:0}}
+.vs:focus{outline:none}.vs:focus-visible .tag circle{stroke:var(--ink);stroke-width:3}
+.nonprod .bt{stroke:var(--ink2)}
+/* legend */
+.legend{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);margin-top:28px}
+.legend button{border:0;border-right:1px solid var(--line);background:none;padding:12px 10px;text-align:left;display:flex;flex-direction:column;gap:5px;min-width:0}
+.legend button:last-child{border-right:0}
+.legend button:hover{background:#f8faf9}
+.legend button[aria-pressed=true]{background:#fff7e8;box-shadow:inset 0 -3px 0 var(--hi)}
+.legend button[disabled]{opacity:.32;cursor:default}
+.legend .row{display:flex;align-items:center;gap:6px}
+.n{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--teal);color:#fff;font-size:10.5px;font-weight:700;font-family:var(--mono);flex:none}
+.legend button[aria-pressed=true] .n{background:var(--hi)}
+.legend b{font-size:12.5px;line-height:1.3;font-weight:600}
+.legend small{font-size:10.5px;color:var(--ink3);font-family:var(--mono)}
+.legend svg{height:24px;width:44px}
+/* panel */
+.panel{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
+.panel .pin{padding:20px 22px}
+.panel .kicker{font-size:10.5px;letter-spacing:.14em;color:var(--ink3);font-weight:700;font-family:var(--mono)}
+.panel h3{font-size:21px;margin:6px 0 0;line-height:1.25;letter-spacing:-.005em}
+.panel .bigsym{display:flex;align-items:center;gap:14px;margin:16px 0 4px;padding:12px 14px;border-radius:10px;background:#f6f8f7;border:1px solid var(--line2)}
+.panel .bigsym svg{width:76px;height:48px;flex:none}
+.panel .bigsym p{margin:0;font-size:14px;line-height:1.55;font-weight:600}
+.spec{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+.spec th{width:84px;text-align:left;color:var(--ink3);font-weight:500;padding:8px 0;border-bottom:1px solid var(--line2)}
+.spec td{padding:8px 0;border-bottom:1px solid var(--line2);font-weight:600}
+.spec td.mono{font-family:var(--mono)}
+.panel dl{margin:6px 0 0}
+.panel dt{font-size:11.5px;color:var(--ink3);margin-top:14px;font-weight:650;letter-spacing:.06em}
+.panel dd{margin:4px 0 0;font-size:13.5px;line-height:1.7}
+.plink{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 2px;padding:12px 14px;border:1px solid var(--ink);border-radius:10px;background:var(--ink);color:#fff;transition:transform .15s}.plink:hover{transform:translateY(-1px)}.plink b{display:block;font-size:13.5px}.plink small{display:block;font-size:11.5px;color:#b8c6ca;margin-top:2px}.plink i{font-style:normal;font-size:18px}
+.plist{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.plist .ph{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink3);font-weight:650;letter-spacing:.06em;margin-bottom:8px}
+.plist ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.plist li button{width:100%;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:#fafbfa;border-radius:8px;padding:6px 9px;font-size:12.5px;text-align:left}
+.plist li button:hover{border-color:var(--hi);background:#fff9ef}
+.plist li code{font-family:var(--mono);font-size:10.5px;color:var(--ink3);min-width:34px}
+.plist li em{margin-left:auto;font-style:normal;color:var(--ink3);font-size:11px}
+.pfoot{display:flex;gap:8px;padding:12px 22px;border-top:1px solid var(--line);background:#fafbfa;position:sticky;bottom:0}
+.ov p{font-size:13.5px;line-height:1.75;color:var(--ink2);margin:10px 0}
+.ov ol{padding:0;margin:12px 0 0;list-style:none;display:grid;gap:5px}
+.ov li button{width:100%;display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;text-align:left;font-size:13px}
+.ov li button:hover{border-color:var(--ink3)}
+.ov li em{margin-left:auto;font-style:normal;color:var(--ink3);font-size:11.5px;font-family:var(--mono)}
+.steps{list-style:none;margin:16px 0 0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 16px 34px;font-size:13.5px;line-height:1.65;counter-increment:s;color:var(--ink2)}
+.steps li b{color:var(--ink)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#fff4e2;color:#a35d00;font-weight:700;font-size:11.5px;display:grid;place-items:center;font-family:var(--mono)}
+.steps li:not(:last-child):after{content:"";position:absolute;left:10.5px;top:24px;bottom:2px;width:1px;background:#f3d6a6}
+/* schedule */
+.sched{overflow-x:auto}
+.sched table{width:100%;border-collapse:collapse;font-size:13px;min-width:880px}
+.sched th{font-size:11px;letter-spacing:.06em;color:var(--ink3);font-weight:650;text-align:left;padding:14px 12px 10px;border-bottom:1px solid var(--ink);white-space:nowrap}
+.sched td{padding:12px;border-bottom:1px solid var(--line2);vertical-align:middle;line-height:1.55}
+.sched tbody tr{cursor:pointer;transition:background .15s}
+.sched tbody tr:hover{background:#fafbf8}
+.sched tbody tr.on{background:#fff8ec}
+.sched td.c{text-align:center;font-family:var(--mono);font-weight:600}
+.sched td.mono{font-family:var(--mono);font-weight:600;white-space:nowrap}
+.sched td b{font-weight:650}
+.sched svg{width:44px;height:24px;display:block}
+.sched tfoot td{font-size:11.5px;color:var(--ink3);border-bottom:0;padding:14px 12px}
+/* notes */
+.notes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.note{padding:22px}
+.note .no{font-family:var(--mono);font-size:11.5px;color:var(--teal);font-weight:700}
+.note h3{margin:10px 0 8px;font-size:16px;line-height:1.4}
+.note p{margin:0;font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.note .chips{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap}
+.note .chips button{border:1px solid var(--line);background:#fff;border-radius:999px;font-size:11.5px;padding:3px 9px}
+.note .chips button:hover{border-color:var(--hi)}
+.review{padding:4px 22px;overflow-x:auto}
+.review table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}
+.review th,.review td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.6}
+.review tr:last-child td{border-bottom:0}
+.review th{font-size:11px;color:var(--ink3);font-weight:650;letter-spacing:.06em;border-bottom:1px solid var(--ink)}
+.review td:first-child{width:44px;font-family:var(--mono);color:var(--ink3)}
+.review td:nth-child(2){width:170px;font-weight:650}
+.review del{color:#b4483a}.review ins{text-decoration:none;color:var(--teal);font-weight:650}
+.kind{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:5px;margin-left:6px;font-weight:650;vertical-align:1px}
+.kind.fix{background:#e8f3ee;color:#1d7a53}.kind.sug{background:#fff1dc;color:#a35d00}
+footer{border-top:1px solid var(--line);padding:24px 0 44px;font-size:12px;color:var(--ink3);display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;line-height:1.7}
+/* embed */
+.embed .top,.embed .hero,.embed footer,.embed section.block:not(#drawings),.embed #drawings>.shead{display:none}
+.embed .wrap{padding:0 8px}.embed section.block{margin:8px 0}
+.embed .panel{top:8px;max-height:none}
+/* responsive */
+@media (max-width:1180px){nav.sec{display:none}}
+@media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none}.notes{grid-template-columns:1fr 1fr}.legend{grid-template-columns:repeat(4,1fr)}.legend button{border-bottom:1px solid var(--line)}.legend button:nth-child(4){border-right:0}.hero{grid-template-columns:1fr;gap:28px}}
+@media (max-width:720px){.wrap{padding:0 14px}.hero{padding:30px 0 20px}.notes{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,1fr)}.legend button:nth-child(2n){border-right:0}.top .ghost,.brand small{display:none}.doc dl{grid-template-columns:86px 1fr}.tb .lbt{display:none}.zv{min-width:46px}section.block{margin:40px 0}.vhint{left:14px}}
+@media print{
+  @page{size:A3 landscape;margin:10mm}
+  body{background:#fff}.top,.toolbar,.vhint,.cta,.pfoot{display:none}
+  .card{box-shadow:none}.grid{grid-template-columns:1fr 300px}.flow{display:none}.panel{position:static;max-height:none}
+  section.block{break-inside:avoid}.viewer{background:none}.legend{margin-top:0}
+}
+.seg button{white-space:nowrap}
+@media (max-width:760px){.seg button{padding:5px 9px}.top .wrap{gap:8px}.brand{min-width:0;flex:0 1 auto;font-size:14px}.brand>span{overflow:hidden;text-overflow:ellipsis}.top .sp{flex:1;min-width:0}}
+
+/* system-first intro */
+.intro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 48px;align-items:end;padding:22px 0 16px}
+.intro h1{font-size:clamp(22px,2.3vw,30px);margin:8px 0 0;line-height:1.15}
+.intro .lead{font-size:13.5px;line-height:1.65;max-width:680px;justify-self:end}
+#drawings>.shead{display:none}
+html:not(.rv) #review,html:not(.rv) nav.sec a[href="#review"]{display:none}
+/* product card + catalogue block in the valve panel */
+.pcard{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;margin:14px 0 4px;padding:8px 14px 8px 8px;border:1px solid var(--ink);border-radius:10px;background:var(--ink);color:#fff;text-align:left;cursor:pointer;transition:transform .15s}
+.pcard:hover{transform:translateY(-1px)}
+.pcard img{width:76px;height:60px;object-fit:contain;border-radius:6px;background:#fff}
+.pcard b{display:block;font-size:13.5px}.pcard small{display:block;font-size:11.5px;color:#a9b8bd;margin-top:3px;line-height:1.45}
+.pcard i{font-style:normal;font-size:18px}
+.cat{margin:12px 0 2px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.cat .ch{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:4px}
+.cat .spec{margin:0}.cat .spec th{width:40%}.cat .spec td{font-size:12.5px;line-height:1.45}
+.cat .cn{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink3)}
+.b3{font-style:normal;font:700 9.5px var(--mono);color:var(--teal);border:1px solid #b9dcd7;border-radius:4px;padding:1px 4px;margin-left:6px;vertical-align:1px}
+/* product overlay */
+@media (max-width:900px){.intro{grid-template-columns:1fr;padding:16px 0 12px}.intro .lead{justify-self:start;font-size:13px}}
+@media (max-width:720px){.intro .lead{display:none}.intro{padding:12px 0 10px}}
+
+/* 3D models */
+.g3d{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;border-color:var(--ink);white-space:nowrap}
+.g3d b{font:700 11px var(--mono);border:1px solid rgba(255,255,255,.5);border-radius:4px;padding:1px 4px}
+.g3d:hover{background:#000}
+.ov3d{margin:4px 0 14px;border:1px solid var(--line);border-radius:10px;padding:8px}
+.ov3d .ch{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:2px 4px 6px}
+.ov3d button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:left;padding:5px;border:0;background:none;border-radius:8px;cursor:pointer}
+.ov3d button:hover{background:var(--line2)}
+.ov3d img{width:52px;height:40px;object-fit:contain;border-radius:5px;background:#fff;border:1px solid var(--line)}
+.ov3d b{display:block;font-size:12.5px;line-height:1.3}.ov3d small{display:block;font:11px var(--mono);color:var(--ink3)}
+.ov3d i{font:700 10px var(--mono);font-style:normal;color:#fff;background:var(--ink);border-radius:4px;padding:2px 5px}
+@media (max-width:720px){.g3d span{display:none}.top .g3d{display:inline-flex;padding:6px 10px}}
+.m3d{padding:0;overflow:hidden}
+.m3d iframe{display:block;width:100%;height:1600px;border:0;background:#fff}
+@media (max-width:900px){.m3d iframe{min-height:0;height:1100px}}
+@media print{#models{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><i><svg width="17" height="17" viewBox="0 0 40 40"><path d="M6 11v18l28-18v18Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></i>
+    <div><span data-t="brand">河北平衡阀门</span><small data-t="brandSub">暖通阀门系统应用</small></div></div>
+  <nav class="sec"><a href="#drawings" data-t="nav1">系统图</a><a href="#schedule" data-t="nav2">阀门明细表</a><a href="#logic" data-t="nav3">设计要点</a><a href="#review" data-t="nav4">校审记录</a><a href="#models" id="navP" data-t="nav5">产品三维</a></nav>
+  <div class="sp"></div>
+  <div class="seg" role="group" aria-label="Language"><button data-lang="zh" aria-pressed="true">中文</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="ru" aria-pressed="false">RU</button></div>
+  <a class="ghost g3d" href="#models" id="g3d"><b>3D</b><span id="g3dT"></span></a>
+  <button class="ghost" id="print" data-t="print">打印 / 存 PDF</button>
+</div></header>
+
+<div class="wrap">
+  <section class="intro">
+    <div><div class="eyebrow" data-t="eyebrow">技术方案 · Valve Application</div>
+    <h1 data-t="title">暖通水系统阀门配置方案</h1></div>
+    <p class="lead" data-t="lead"></p>
+  </section>
+
+  <section class="block" id="drawings" style="margin-top:0">
+    <div class="shead"><span class="num">01</span><h2 data-t="secDraw">系统图</h2><p data-t="secDrawSub"></p></div>
+    <div class="grid">
+      <div class="card diagram">
+        <div class="toolbar">
+          <div class="tabs" role="tablist">
+            <button role="tab" data-sys="ac"><span>VA-01</span><b data-t="tabAc"></b></button>
+            <button role="tab" data-sys="heat"><span>VA-02</span><b data-t="tabHeat"></b></button>
+            <button role="tab" data-sys="node"><span>VA-03</span><b data-t="tabNode"></b></button>
+          </div>
+          <div class="sp"></div>
+          <button class="tb load" id="loadBtn" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 13h12M4 13V8m4 5V4m4 9v-6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="lbt" data-t="load">低负荷工况</span></button>
+          <button class="tb" id="flowBtn" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M1 8h10m-3-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbt" data-t="flow">水流</span></button>
+          <div class="zoomgrp"><button class="tb" id="zOut" aria-label="zoom out">−</button><button class="tb zv" id="zFit" title="fit">100%</button><button class="tb" id="zIn" aria-label="zoom in">＋</button></div>
+        </div>
+        <div class="viewer" id="viewer">
+          <svg class="sys flowing" id="svg" role="img" aria-label=""></svg>
+          <div class="tip" id="tip"></div>
+          <div class="vhint" id="vhint"></div>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <aside class="card panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="block" id="models">
+    <div class="shead"><span class="num">02</span><h2 id="mdH"></h2><p id="mdS"></p></div>
+    <div class="card m3d"><iframe id="m3dF" title="3D" allow="fullscreen"></iframe></div>
+  </section>
+
+  <section class="block" id="schedule">
+    <div class="shead"><span class="num">03</span><h2 data-t="schH">阀门明细表</h2><p data-t="schSub"></p></div>
+    <div class="card sched"><table><thead><tr id="schHead"></tr></thead><tbody id="schBody"></tbody><tfoot><tr><td colspan="8" data-t="schFoot"></td></tr></tfoot></table></div>
+  </section>
+
+  <section class="block" id="logic">
+    <div class="shead"><span class="num">04</span><h2 data-t="notesH">设计要点</h2><p data-t="notesSub"></p></div>
+    <div class="notes" id="notes"></div>
+  </section>
+
+  <section class="block" id="review">
+    <div class="shead"><span class="num">05</span><h2 data-t="revH">校审记录</h2><p data-t="revSub"></p></div>
+    <div class="card review"><table><thead><tr><th>#</th><th data-t="revC1">项目</th><th data-t="revC2">2018 原图</th><th data-t="revC3">本版处理</th></tr></thead><tbody id="reviewBody"></tbody></table></div>
+  </section>
+
+  <footer>
+    <span data-t="foot1"></span>
+    <span data-t="foot2"></span>
+  </footer>
+</div>
+
+<script>
+(()=>{
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+const params=new URLSearchParams(location.search);
+let lang=['en','ru'].includes(params.get('lang'))?params.get('lang'):'zh';
+let sys=['ac','heat','node'].includes(params.get('system'))?params.get('system'):'ac';
+let sel=+params.get('valve')||0;
+let load=params.get('load')==='1'&&sys!=='node';
+if(params.get('embed')==='1')document.documentElement.classList.add('embed');
+if(params.get('review')==='1')document.documentElement.classList.add('rv');
+const tr=(zh,en,ru)=>lang==='zh'?zh:lang==='ru'&&ru!==undefined?ru:en;
+
+/* ===================== copy ===================== */
+const T={
+zh:{brand:'河北平衡阀门',brandSub:'暖通阀门系统应用',nav1:'系统图',nav2:'阀门明细表',nav3:'设计要点',nav4:'校审记录',print:'打印 / 存 PDF',
+eyebrow:'技术方案 · Valve Application',title:'暖通水系统阀门配置方案',
+lead:'从冷热源机房到每一台空调机组、每一户散热器：七类阀门装在哪里、解决什么问题、如何选型。系统图可缩放、可点选，并演示低负荷时各阀门如何协同工作。',
+cta1:'查看系统图',cta2:'阀门明细表',docH:'文件信息',
+secDraw:'系统图',secDrawSub:'点击编号查看阀门；⌘/Ctrl + 滚轮或双指缩放；打开“低负荷工况”看阀门如何联动。',
+tabAc:'空调冷热水系统',tabHeat:'集中供暖系统',tabNode:'入口节点详图',load:'低负荷工况',flow:'水流',
+hintD:'⌘/Ctrl + 滚轮缩放 · 放大后拖动平移 · 悬停查看位置',hintT:'双指缩放 · 放大后拖动平移 · 点击编号查看',
+schH:'阀门明细表',schSub:'三张图中出现的全部阀门。点击任一行，在系统图中高亮它的所有安装位置。',
+schFoot:'“—”表示原图未标注，按订货确定。型号后缀“-16”为公称压力 PN16（1.6 MPa）；“16C”中的 C 为碳钢阀体（JB/T 308 阀门型号编制方法）。',
+notesH:'设计要点',notesSub:'四条配阀逻辑，覆盖图中全部七类阀门。',
+revH:'校审记录',revSub:'依据 2018 版 DWG 原图（AutoCAD 2013 格式，4 个图框）逐项核对：保留阀门种类与安装位置，修正表达问题；“建议”项为工程完善建议。',
+revC1:'项目',revC2:'2018 原图',revC3:'本版处理',fix:'修正',sug:'建议',
+foot1:'本图为阀门配置示意，不作施工图使用；管径、压力等级、Kv 与设定值以出厂样本和项目计算为准。',
+foot2:'依据河北平衡阀门 2018 版《各类阀门设计安装示意图》重绘 · 薯条出海 FriesGo 制作',
+acT:'空调冷热水系统',heatT:'集中供暖系统',nodeT:'入口节点详图',
+zB:'建筑末端',zP:'冷热源机房',zPh:'锅炉房',sup:'分水器',ret:'集水器',other:'接其他环路',
+ahu:'空调机组',fcu:'风机盘管',fau:'新风机组',hh:'住户',chl:'制冷机',blr:'锅炉',
+cold:'冷源：冷冻泵 + 制冷机',hot:'热源：热水泵 + 锅炉',unit:'单元入口',floorF:n=>`${n} 层`,
+nA:'A　空调机组入口',nB:'B　供暖分户入口',imp:'导压管',mv:'电动二通阀（自控）',rad:'散热器',
+from:'供水 ← 分水器',to:'回水 → 集水器',riserS:'供水立管',riserR:'回水立管',offT:'关',bypOpen:'旁通开启 · 保证冷热源最小流量',bypShut:'旁通常闭 · 压差超限时开启',lgH:'图例 LEGEND',kS:'供水',kR:'回水',lgF:'水流方向',lgV:'阀门编号',lgT:'设备位号',
+ovKick:'DRAWING OVERVIEW',
+ovac:'冷热源机房通过分水器、集水器向三类末端供水。机房支路设定流量，楼层与末端稳定压差，冷热源由旁通、限流和止回保护。',
+ovheat:'锅炉房经分集水器向各单元供暖。单元与分户入口用压差控制阀隔离调节干扰，机房支路用数字锁定平衡阀分配流量。',
+ovnode:'两个典型入口节点：沿水流方向的阀门顺序，以及自力式压差控制阀导压管的接法。',
+ovTip:'点击图中编号、图例或明细表，查看每类阀门的作用与全部安装位置。',
+pos:'处',pdH:'产品三维技术图册',pdS:'三维模型 · 样本技术参数 · 实物照片',nav5:'产品三维',spec1:'型号',spec2:'公称压力',spec3:'本图数量',where:'安装位置',why:'解决的问题',tips:'选型与安装要点',
+plH:'本图安装位置',plHint:'点击定位',back:'返回总览',none:'本图未使用',
+loadH:'低负荷工况演示',loadKick:'PART-LOAD OPERATION',loadEnd:'返回设计工况',
+schCols:['编号','图例','名称','型号','公称压力','典型安装位置','VA-01','VA-02'],
+docRows:[['文件编号','FG-VA-01 ~ 03'],['版次','B · 2026-12 重绘'],['适用系统','空调冷热水系统 · 集中供暖系统'],['内容','2 张系统图 · 2 个入口节点 · 阀门明细表'],['阀门','7 类 · 编号 1–7'],['依据','河北平衡阀门 2018 版设计安装示意图'],['性质','配置示意，非施工图']],
+tb:{cap:['项目','图名','图号','版次','依据','比例','日期','制作'],proj:'暖通水系统阀门配置方案',src:'2018 设计安装示意图',scale:'示意 NTS',notes:'说明 NOTES'}},
+en:{brand:'Hebei Balance Valve',brandSub:'HVAC VALVE APPLICATION',nav1:'Drawings',nav2:'Valve schedule',nav3:'Design logic',nav4:'Review',print:'Print / PDF',
+eyebrow:'Technical guide · Valve Application',title:'HVAC Water System Valve Application Guide',
+lead:'From the plant room to every air handler and every apartment radiator: where each of seven valve types goes, what it solves and how to select it. The drawings zoom, respond to clicks and show how the valves work together at part load.',
+cta1:'Open the drawings',cta2:'Valve schedule',docH:'Document',
+secDraw:'System drawings',secDrawSub:'Click a number to inspect a valve. Zoom with ⌘/Ctrl + wheel or pinch. Switch on “Part load” to see the valves interact.',
+tabAc:'Chilled / hot water',tabHeat:'District heating',tabNode:'Entrance details',load:'Part load',flow:'Flow',
+hintD:'⌘/Ctrl + wheel to zoom · drag to pan when zoomed · hover for position',hintT:'Pinch to zoom · drag to pan when zoomed · tap a number',
+schH:'Valve schedule',schSub:'Every valve on the three drawings. Click a row to highlight all its positions on the drawing.',
+schFoot:'“—” not specified on the source drawing; confirmed at order. Suffix “-16” denotes PN16 (1.6 MPa); the C in “16C” denotes a carbon-steel body (JB/T 308 designation).',
+notesH:'Design logic',notesSub:'Four rules that cover all seven valve types.',
+revH:'Review record',revSub:'Checked item by item against the 2018 DWG (AutoCAD 2013, four sheets). Valve types and positions are retained and presentation issues corrected; “Suggestion” items are engineering improvements.',
+revC1:'Item',revC2:'2018 drawing',revC3:'This edition',fix:'Fixed',sug:'Suggestion',
+foot1:'Schematics show valve arrangement only and are not construction drawings. Sizes, pressure class, Kv and set points follow the factory data sheet and project calculation.',
+foot2:'Redrawn from Hebei Balance Valve’s 2018 valve installation schematic · Produced by FriesGo',
+acT:'Chilled / hot water system',heatT:'District heating system',nodeT:'Entrance details',
+zB:'TERMINALS',zP:'PLANT ROOM',zPh:'BOILER ROOM',sup:'Supply header',ret:'Return header',other:'other loops',
+ahu:'Air handler',fcu:'Fan coil',fau:'Fresh-air unit',hh:'Apt.',chl:'Chiller',blr:'Boiler',
+cold:'Cooling: CHW pump + chiller',hot:'Heating: HW pump + boiler',unit:'Entrance',floorF:n=>`L${n}`,
+nA:'A  Air handler entrance',nB:'B  Apartment heating entrance',imp:'impulse tube',mv:'2-way motorised valve',rad:'radiators',
+from:'supply ← header',to:'return → header',riserS:'supply riser',riserR:'return riser',offT:'OFF',bypOpen:'bypass open · minimum flow kept',bypShut:'bypass normally closed',lgH:'LEGEND',kS:'Supply',kR:'Return',lgF:'flow direction',lgV:'valve number',lgT:'equipment tag',
+ovKick:'DRAWING OVERVIEW',
+ovac:'The plant room feeds three terminal types through the supply and return headers. Header branches set flow, floors and terminals hold differential pressure, and chillers and boilers are protected by bypass, flow-limiting and non-return valves.',
+ovheat:'The boiler room serves each building through the headers. Differential pressure valves at building and apartment entrances isolate control interference; digital lock balancing valves distribute flow at the header branches.',
+ovnode:'Two typical entrances: the valve sequence along the flow, and how the impulse tube of the differential pressure valve is connected.',
+ovTip:'Click a number on the drawing, the legend or the schedule to see what each valve does and where it goes.',
+pos:'pcs',pdH:'3D product atlas',pdS:'3D model · catalogue data · photographs',nav5:'3D products',spec1:'Model',spec2:'Pressure',spec3:'On drawing',where:'Where it goes',why:'What it solves',tips:'Selection & installation',
+plH:'Positions on this drawing',plHint:'click to locate',back:'Back to overview',none:'Not used here',
+loadH:'Part-load operation',loadKick:'PART-LOAD OPERATION',loadEnd:'Back to design load',
+schCols:['No.','Symbol','Name','Model','Pressure','Typical position','VA-01','VA-02'],
+docRows:[['Document','FG-VA-01 ~ 03'],['Revision','B · redrawn 2026-12'],['Systems','Chilled / hot water HVAC · district heating'],['Contents','2 system drawings · 2 entrance details · valve schedule'],['Valves','7 types · No. 1–7'],['Source','Hebei Balance Valve 2018 installation schematic'],['Status','Arrangement only, not for construction']],
+tb:{cap:['PROJECT','TITLE','DWG NO.','REV','SOURCE','SCALE','DATE','BY'],proj:'Valve application guide',src:'2018 installation schematic',scale:'NTS',notes:'NOTES'}},
+ru:{brand:'Hebei Balance Valve',brandSub:'АРМАТУРА ДЛЯ ОВК',nav1:'Схемы',nav2:'Спецификация',nav3:'Принципы',nav4:'Проверка',print:'Печать / PDF',
+eyebrow:'Техническое руководство · Применение арматуры',title:'Арматура водяных систем ОВК: руководство по применению',
+lead:'От котельной и холодильного центра до каждой приточной установки и каждого квартирного радиатора: где стоит каждый из семи типов арматуры, какую задачу он решает и как его подобрать. Схемы масштабируются, откликаются на нажатия и показывают совместную работу клапанов при частичной нагрузке.',
+cta1:'Открыть схемы',cta2:'Спецификация',docH:'Документ',
+secDraw:'Принципиальные схемы',secDrawSub:'Нажмите номер, чтобы открыть описание клапана. Масштаб — ⌘/Ctrl + колесо или двумя пальцами. Включите «Частичная нагрузка», чтобы увидеть взаимодействие клапанов.',
+tabAc:'Тепло- и холодоснабжение',tabHeat:'Отопление',tabNode:'Узлы ввода',load:'Частичная нагрузка',flow:'Поток',
+hintD:'⌘/Ctrl + колесо — масштаб · перетаскивание при увеличении · наведите для описания',hintT:'Масштаб двумя пальцами · перетаскивание при увеличении · нажмите номер',
+schH:'Спецификация арматуры',schSub:'Вся арматура трёх схем. Нажмите строку, чтобы подсветить все её позиции на схеме.',
+schFoot:'«—» — на исходной схеме не указано, уточняется при заказе. Суффикс «-16» означает PN16 (1,6 МПа); «C» в «16C» — корпус из углеродистой стали (обозначение по JB/T 308).',
+notesH:'Принципы проектирования',notesSub:'Четыре правила, охватывающие все семь типов арматуры.',
+revH:'Протокол проверки',revSub:'Сверено по пунктам с DWG 2018 года (AutoCAD 2013, четыре листа). Типы и места арматуры сохранены, ошибки оформления исправлены; пункты «Предложение» — инженерные улучшения.',
+revC1:'Пункт',revC2:'Схема 2018 г.',revC3:'Настоящая редакция',fix:'Исправлено',sug:'Предложение',
+foot1:'Схемы показывают только расстановку арматуры и не являются рабочими чертежами. DN, PN, Kv и уставки — по паспорту завода и расчёту проекта.',
+foot2:'Перерисовано по схеме установки арматуры Hebei Balance Valve 2018 г. · FriesGo',
+acT:'Тепло- и холодоснабжение',heatT:'Система отопления',nodeT:'Узлы ввода',
+zB:'ПОТРЕБИТЕЛИ',zP:'ТЕПЛОХОЛОДИЛЬНЫЙ ЦЕНТР',zPh:'КОТЕЛЬНАЯ',sup:'Подающий коллектор',ret:'Обратный коллектор',other:'др. контуры',
+ahu:'Приточ. уст.',fcu:'Фанкойл',fau:'Свеж. воздух',hh:'Кв.',chl:'Чиллер',blr:'Котёл',
+cold:'Охлаждение: насос + чиллер',hot:'Отопление: насос + котёл',unit:'Ввод',floorF:n=>`${n} эт.`,
+nA:'A  Ввод приточной установки',nB:'B  Квартирный ввод отопления',imp:'импульсная трубка',mv:'2-ход. клапан с приводом',rad:'радиаторы',
+from:'подача ← коллектор',to:'обратка → коллектор',riserS:'подающий стояк',riserR:'обратный стояк',offT:'ВЫКЛ',bypOpen:'перепуск открыт · мин. расход',bypShut:'перепуск нормально закрыт',lgH:'ОБОЗНАЧЕНИЯ',kS:'Подача',kR:'Обратка',lgF:'направление потока',lgV:'номер клапана',lgT:'позиция оборудования',
+ovKick:'ОБЗОР СХЕМЫ',
+ovac:'Теплохолодильный центр питает три типа потребителей через подающий и обратный коллекторы. На ветках коллектора задаётся расход, на этажах и у потребителей поддерживается перепад давления, а чиллеры и котлы защищены перепуском, регуляторами расхода и обратными клапанами.',
+ovheat:'Котельная снабжает каждый дом через коллекторы. Регуляторы перепада давления на вводах домов и квартир исключают взаимное влияние регулирования; балансировочные клапаны с фиксацией настройки распределяют расход на ветках коллектора.',
+ovnode:'Два типовых узла ввода: порядок арматуры по ходу потока и подключение импульсной трубки регулятора перепада давления.',
+ovTip:'Нажмите номер на схеме, в обозначениях или в спецификации, чтобы увидеть назначение и место каждого клапана.',
+pos:'шт.',pdH:'Технический 3D-атлас',pdS:'3D-модель · данные каталога · фото',nav5:'3D-изделия',spec1:'Модель',spec2:'Давление',spec3:'На схеме',where:'Где ставится',why:'Какую задачу решает',tips:'Подбор и монтаж',
+plH:'Позиции на этой схеме',plHint:'нажмите, чтобы найти',back:'К обзору',none:'Здесь не применяется',
+loadH:'Работа при частичной нагрузке',loadKick:'ЧАСТИЧНАЯ НАГРУЗКА',loadEnd:'Вернуться к расчётной нагрузке',
+schCols:['№','Обозн.','Наименование','Модель','Давление','Типовое место','VA-01','VA-02'],
+docRows:[['Документ','FG-VA-01 ~ 03'],['Редакция','B · перерисовано 2026-12'],['Системы','Тепло- и холодоснабжение · отопление'],['Состав','2 схемы систем · 2 узла ввода · спецификация'],['Арматура','7 типов · № 1–7'],['Источник','Схема установки арматуры Hebei Balance Valve, 2018'],['Статус','Только расстановка, не для строительства']],
+tb:{cap:['ОБЪЕКТ','НАИМЕНОВАНИЕ','ОБОЗНАЧ.','РЕД.','ИСТОЧНИК','МАСШТАБ','ДАТА','ВЫПОЛНИЛ'],proj:'Применение арматуры',src:'Схема установки 2018',scale:'Без масштаба',notes:'ПРИМЕЧАНИЯ'}}
+};
+const NOTES_SHEET={
+ac:{zh:['1. 供水实线，回水虚线；箭头为水流方向。','2. 圆圈数字为阀门编号，见阀门明细表。','3. 制冷机与锅炉按冬、夏季切换运行。'],en:['1. Supply solid, return dashed; arrows show flow.','2. Circled numbers are valve numbers, see schedule.','3. Chillers and boilers run by season.'],ru:['1. Подача — сплошная, обратка — штриховая; стрелки — поток.','2. Цифры в кружках — номера клапанов, см. спецификацию.','3. Чиллеры и котлы работают посезонно.']},
+heat:{zh:['1. 供水实线，回水虚线；箭头为水流方向。','2. 圆圈数字为阀门编号，见阀门明细表。','3. 每户设一组入口阀门，图中示意 3 层 × 3 户。'],en:['1. Supply solid, return dashed; arrows show flow.','2. Circled numbers are valve numbers, see schedule.','3. One entrance set per apartment; 3 floors × 3 shown.'],ru:['1. Подача — сплошная, обратка — штриховая; стрелки — поток.','2. Цифры в кружках — номера клапанов, см. спецификацию.','3. На квартиру — свой узел ввода; показано 3 эт. × 3 кв.']},
+node:{zh:['1. 阀门顺序以水流方向为准。','2. 导压管接同一环路的供水管。','3. 电动二通阀属自控系统，非本系列产品。'],en:['1. Valve order follows the flow direction.','2. Impulse tube connects to the same loop’s supply.','3. The motorised valve belongs to the controls package.'],ru:['1. Порядок арматуры — по ходу потока.','2. Импульсная трубка — к подаче того же контура.','3. Клапан с приводом относится к автоматике, не к этой серии.']}
+};
+const V={
+1:{pn:'—',zh:{n:'全焊接球阀',m:'',role:'管路关断与检修隔离。',where:'分水器、集水器各支路；楼层与立管分支；机组进出口。',why:'阀体整体焊接，没有中法兰泄漏点，关断严密、安全系数高，适合管井、直埋等不便维护的位置。',tips:'与管道同径选用；只作全开或全关，不作节流调节。'},
+   en:{n:'Fully welded ball valve',m:'',role:'Shut-off and isolation for maintenance.',where:'Header branches, floor and riser take-offs, unit inlets and outlets.',why:'A one-piece welded body has no body-flange leak path, giving tight, safe shut-off. Suited to shafts and buried runs.',tips:'Line size. Fully open or fully closed only, never for throttling.'},
+   ru:{n:'Цельносварной шаровой кран',m:'',role:'Отключение и изоляция для обслуживания.',where:'Ветки коллекторов, ответвления этажей и стояков, вход и выход установок.',why:'Цельносварной корпус без фланцевого разъёма исключает протечки по корпусу и обеспечивает надёжное отключение. Подходит для шахт и подземной прокладки.',tips:'По диаметру трубы. Только «полностью открыт» или «полностью закрыт», не для дросселирования.'}},
+2:{pn:'—',zh:{n:'一体式全焊接球阀过滤器',m:'',role:'关断与过滤二合一。',where:'楼层、分户、空调机组的供水进口。',why:'一个阀位同时完成过滤和关断，少一个安装位和两处连接口；关闭后即可清洗滤网，保护下游的控制阀和换热盘管。',tips:'装在控制阀和设备上游；滤网目数和清洗周期按水质确定。'},
+   en:{n:'Welded ball valve with integral strainer',m:'',role:'Shut-off and filtration in one body.',where:'Supply inlet of floors, apartments and air handlers.',why:'One valve position filters and isolates, saving a fitting and two joints. Close it to clean the screen; it protects control valves and coils downstream.',tips:'Upstream of control valves and equipment. Screen mesh and cleaning interval by water quality.'},
+   ru:{n:'Цельносварной шаровой кран с фильтром',m:'',role:'Отключение и фильтрация в одном корпусе.',where:'Подающий вход этажей, квартир и приточных установок.',why:'Одна позиция и фильтрует, и отключает — на один фитинг и два соединения меньше. Для очистки сетки кран закрывают; он защищает регулирующие клапаны и теплообменники ниже по потоку.',tips:'Перед регулирующими клапанами и оборудованием. Ячейка сетки и интервал очистки — по качеству воды.'}},
+3:{pn:'PN16',zh:{n:'自力式压差控制阀',m:'ZTY47-16',role:'保持被控环路的供回水压差恒定。',where:'楼层、单元、分户支路的回水管；导压管接同一环路的供水管。',why:'某一环路调节或关闭时，其余环路的压差不受影响，消除各回路、各户之间的调节干扰。依靠介质自身压力工作，无需外接电源。',tips:'压差设定值按被控环路设计阻力确定；与数字锁定平衡阀配合，前者稳压差、后者定流量。'},
+   en:{n:'Self-operated differential pressure control valve',m:'ZTY47-16',role:'Holds the supply–return Δp of a loop constant.',where:'Return pipe of floor, building or apartment branches; impulse tube to the same loop’s supply.',why:'When one loop throttles or closes, the others keep their Δp, removing control interference between loops and apartments. Powered by the medium itself.',tips:'Set point follows the design resistance of the loop. Pair with a digital lock balancing valve: one holds Δp, the other sets flow.'},
+   ru:{n:'Регулятор перепада давления прямого действия',m:'ZTY47-16',role:'Поддерживает постоянный перепад между подачей и обраткой контура.',where:'Обратный трубопровод веток этажей, домов или квартир; импульсная трубка — к подаче того же контура.',why:'Когда один контур прикрывается или закрывается, остальные сохраняют свой перепад: взаимное влияние контуров и квартир устраняется. Работает от энергии самой среды.',tips:'Уставка — по расчётному сопротивлению контура. В паре с балансировочным клапаном с фиксацией настройки: один держит перепад, другой задаёт расход.'}},
+4:{pn:'—',zh:{n:'自力式流量控制阀',m:'ZL4M',role:'在允许压差范围内保持通过流量恒定。',where:'锅炉、冷热源机组出口，或需要恒定流量的支路。',why:'系统工况变化时流量不随压差漂移，保证锅炉与机组的设计流量，消除干扰、平衡流量。',tips:'按设计流量确定设定值，并核对阀门的工作压差范围。'},
+   en:{n:'Self-operated flow control valve',m:'ZL4M',role:'Keeps flow constant within its working Δp range.',where:'Outlet of boilers and chillers, or any branch needing constant flow.',why:'Flow no longer drifts with system pressure, so boilers and chillers get their design flow.',tips:'Set to the design flow and check the valve’s working Δp range.'},
+   ru:{n:'Регулятор расхода прямого действия',m:'ZL4M',role:'Поддерживает постоянный расход в рабочем диапазоне перепада.',where:'Выход котлов и чиллеров или любая ветка с постоянным расходом.',why:'Расход больше не зависит от колебаний давления в системе — котлы и чиллеры получают расчётный расход.',tips:'Настройка на расчётный расход; проверьте рабочий диапазон перепада клапана.'}},
+5:{pn:'PN16',zh:{n:'数字锁定平衡阀',m:'SP45-16',role:'静态水力平衡：数字显示开度，调试后锁定。',where:'分水器各支路及支线，用于支线流量粗调。',why:'开度读数可记录、可复现；锁定后不会被随意改动，调试结果长期保持。',tips:'按设计流量和可用压差计算 Kv，再定口径和预设开度；调试时配合压差测量。'},
+   en:{n:'Digital lock balancing valve',m:'SP45-16',role:'Static balancing with a digital opening read-out, locked after commissioning.',where:'Supply header branches and sub-circuits, for branch flow setting.',why:'Openings can be recorded and reproduced; once locked they cannot be casually changed, so commissioning results last.',tips:'Calculate Kv from design flow and available Δp, then choose size and pre-setting. Measure Δp during commissioning.'},
+   ru:{n:'Балансировочный клапан с фиксацией настройки',m:'SP45-16',role:'Статическая балансировка: цифровой указатель открытия, фиксация после наладки.',where:'Ветки подающего коллектора и подветки — настройка расхода ветки.',why:'Открытие можно записать и воспроизвести; после фиксации его нельзя случайно изменить — результат наладки сохраняется.',tips:'Kv — по расчётному расходу и располагаемому перепаду, затем DN и предварительная настройка. При наладке измеряйте перепад.'}},
+6:{pn:'PN16',zh:{n:'限流止回阀',m:'LH45-16',role:'防止倒流，同时限制最大流量。',where:'并联水泵出口。',why:'停泵时阻止倒流和水击，运行时防止水泵流量过大而过载。',tips:'每台水泵出口单独设置，按泵出口口径选用。'},
+   en:{n:'Flow-limiting check valve',m:'LH45-16',role:'Prevents back-flow and limits maximum flow.',where:'Discharge of parallel pumps.',why:'Stops reverse flow and water hammer when a pump stops; prevents pump overload from excessive flow.',tips:'One per pump discharge, sized to the pump outlet.'},
+   ru:{n:'Обратный клапан с ограничением расхода',m:'LH45-16',role:'Предотвращает обратный поток и ограничивает максимальный расход.',where:'Напорные патрубки параллельных насосов.',why:'При остановке насоса предотвращает обратный поток и гидроудар; в работе защищает насос от перегрузки по расходу.',tips:'По одному на напорный патрубок насоса, DN — по выходу насоса.'}},
+7:{pn:'PN16',zh:{n:'自力式自身压差控制阀',m:'ZTY(C)47-16C',role:'供回水压差超过设定值时自动开启旁通。',where:'分水器与集水器之间的旁通管。',why:'末端大量关小时，旁通保证冷热源的最小流量，保护机组和热源。',tips:'设定值略高于正常运行压差；旁通管按机组最小流量确定。'},
+   en:{n:'Self-operated bypass differential pressure valve',m:'ZTY(C)47-16C',role:'Opens a bypass automatically when supply–return Δp exceeds its set point.',where:'Bypass between the supply and return headers.',why:'When many terminals close, the bypass keeps minimum flow through boilers and chillers.',tips:'Set slightly above normal operating Δp; size the bypass for the units’ minimum flow.'},
+   ru:{n:'Перепускной регулятор перепада давления',m:'ZTY(C)47-16C',role:'Автоматически открывает перепуск, когда перепад между подачей и обраткой превышает уставку.',where:'Перемычка между подающим и обратным коллекторами.',why:'Когда закрывается много потребителей, перепуск сохраняет минимальный расход через котлы и чиллеры.',tips:'Уставка — немного выше рабочего перепада; перемычку рассчитывайте на минимальный расход агрегатов.'}}
+};
+
+/* catalogue family data: 产品宣传手册/output/master/FriesGo_Global_EN_Master_v11.json (verified 2026-10-17) */
+const CAT={
+5:{id:'balance',img:'balance-1',
+ zh:[['样本系列','SPF45 系列'],['口径','DN32–DN600（法兰）'],['公称压力','PN16 / PN25'],['介质温度','0–150 °C'],['开度显示','0.1 圈']],
+ en:[['Catalogue series','SPF45 series'],['Sizes','DN32–DN600 (flanged)'],['Nominal pressure','PN16 / PN25'],['Medium temperature','0–150 °C'],['Opening readout','0.1 turn']],
+ ru:[['Серия по каталогу','Серия SPF45'],['Диаметры','DN32–DN600 (фланцевые)'],['Номинальное давление','PN16 / PN25'],['Температура среды','0–150 °C'],['Индикация открытия','0,1 оборота']]},
+3:{id:'dp',img:'dp-1',
+ zh:[['样本系列','ZTY47 系列（ZY47）'],['口径','DN20–DN700'],['公称压力','PN16 / PN25'],['介质温度','0–150 °C'],['控制精度','±7.5 %（样本）'],['压差设定','供暖入口 5–80 kPa；空调 / 换热站 10–200 kPa']],
+ en:[['Catalogue series','ZTY47 series (ZY47)'],['Sizes','DN20–DN700'],['Nominal pressure','PN16 / PN25'],['Medium temperature','0–150 °C'],['Control accuracy','±7.5 % (catalogue)'],['Δp setpoint','Heating entry 5–80 kPa; HVAC / substations 10–200 kPa']],
+ ru:[['Серия по каталогу','Серия ZTY47 (ZY47)'],['Диаметры','DN20–DN700'],['Номинальное давление','PN16 / PN25'],['Температура среды','0–150 °C'],['Точность регулирования','±7,5 % (по каталогу)'],['Настройка перепада','Вводы в здания 5–80 кПа; кондиционирование / тепловые пункты 10–200 кПа']]},
+4:{id:'flow',img:'flow-1',
+ zh:[['样本系列','ZL-4M 系列（ZL47F）'],['口径','DN20–DN700'],['公称压力','PN16 / PN25'],['介质温度','0–150 °C'],['控制精度','≤ 5.5 %（实测，GB/T 29735 要求 ≤ 7 %）'],['阀门工作压差','20–600 kPa']],
+ en:[['Catalogue series','ZL-4M series (ZL47F)'],['Sizes','DN20–DN700'],['Nominal pressure','PN16 / PN25'],['Medium temperature','0–150 °C'],['Control accuracy','≤ 5.5 % (measured; GB/T 29735 limit 7 %)'],['Valve differential','20–600 kPa']],
+ ru:[['Серия по каталогу','Серия ZL-4M (ZL47F)'],['Диаметры','DN20–DN700'],['Номинальное давление','PN16 / PN25'],['Температура среды','0–150 °C'],['Точность регулирования','≤ 5,5 % (измерено; допуск GB/T 29735 — 7 %)'],['Перепад давления на клапане','20–600 кПа']]}
+};
+const CATX={
+zh:{h:'样本参数',open:'三维模型与完整参数',sub:'可旋转的三维模型 · 尺寸表 · 压力试验',sec:'含剖面',note:'样本系列参数；公称压力与温度不是组合工况额定值，具体口径、法兰标准和设定值按订货确认。',full:'新窗口打开 ↗',tag:'3D'},
+en:{h:'Catalogue data',open:'3D model & full data',sub:'Rotatable 3D model · dimension table · pressure tests',sec:'with section',note:'Catalogue family data. PN and temperature are not a combined operating rating; size, flange standard and setpoint are confirmed per order.',full:'Open in new tab ↗',tag:'3D'},
+ru:{h:'Данные каталога',open:'3D-модель и полные данные',sub:'Вращаемая 3D-модель · таблица размеров · испытания давлением',sec:'с разрезом',note:'Данные каталога по серии. PN и температура — не совместный рабочий режим; DN, стандарт фланцев и уставка подтверждаются при заказе.',full:'Открыть в новой вкладке ↗',tag:'3D'}
+};
+const MODX={
+zh:{h:'产品三维与实测性能',s:'展厅站三维模型原样沿用，可旋转、看零件编号，流量控制阀可切剖面；三维下方是第三方检测报告的实测曲线。编号与上面系统图一致。',open:'打开三维',sec:'外观 + 剖面',ext:'外观',btn:'三维模型',side:'三维模型'},
+en:{h:'3D models & measured performance',s:'The showroom 3D models, unchanged: rotate them and see the numbered parts; the flow control valve also has a section. Measured curves from third-party test reports follow under each model. Numbers match the drawings above.',open:'Open 3D',sec:'exterior + section',ext:'exterior',btn:'3D models',side:'3D models'},
+ru:{h:'3D-модели и измеренные характеристики',s:'3D-модели из шоурума без изменений: вращение и нумерация деталей; у регулятора расхода есть разрез. Под каждой моделью — кривые из протоколов независимых испытаний. Номера совпадают со схемами выше.',open:'Открыть 3D',sec:'вид + разрез',ext:'вид',btn:'3D-модели',side:'3D-модели'}
+};
+const MORDER=[5,3,4];
+let m3d=null;
+const m3dSrc=id=>`products/?product=${id}&lang=${lang}&embed=1&tabs=1`;
+function renderModels(){const x=MODX[lang];$('#mdH').textContent=x.h;$('#mdS').textContent=x.s;$('#g3dT').textContent=x.btn;
+  const f=$('#m3dF');const id=m3d||'balance';
+  if(!f.dataset.on){f.dataset.on=1;f.dataset.lang=lang;
+    const go=()=>{if(!f.getAttribute('src'))f.src=m3dSrc(m3d||'balance')};
+    if('IntersectionObserver' in window&&!m3d){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:'600px'});io.observe(f)}else go();
+  }else if(f.dataset.lang!==lang){f.dataset.lang=lang;if(f.src&&f.src!=='about:blank')f.src=m3dSrc(id)}}
+const pURL=(id,embed)=>`products/?product=${id}&lang=${lang}${embed?'&embed=1':''}`;
+function openProduct(v){const c=CAT[v];if(!c)return;m3d=c.id;const f=$('#m3dF');
+  if(f.getAttribute('src')&&f.dataset.lang===lang&&f.contentWindow){f.contentWindow.postMessage({type:'valve-atlas:product',id:c.id},location.origin)}
+  else{f.dataset.on=1;f.dataset.lang=lang;f.src=m3dSrc(c.id)}
+  $('#models').scrollIntoView({behavior:'smooth',block:'start'})}
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;
+  if(e.data.type==='valve-atlas:pheight'){$('#m3dF').style.height=e.data.h?e.data.h+'px':''}
+  if(e.data.type==='valve-atlas:scroll'){const f=$('#m3dF');scrollTo({top:f.getBoundingClientRect().top+scrollY+e.data.y-72,behavior:'smooth'})}});
+const LOAD={
+zh:{ac:'空调机组 AHU-1、AHU-2 与风机盘管 FCU-3、FCU-4 的电动阀关闭（图中灰色）。',heat:'住户 301、302、203 室温达标，温控阀关闭（图中灰色）。',
+steps:[['其余环路不受影响','仍在运行的楼层和住户由自力式压差控制阀 ③ 自动关小阀芯，本环路供回水压差保持不变，流量不跟着变。'],
+['总压差升高','末端关小后系统总流量下降，分水器与集水器之间的压差升高。'],
+['旁通自动开启','压差超过设定值，自力式自身压差控制阀 ⑦ 打开，部分供水经旁通直接回到集水器。'],
+['冷热源保持最小流量','机组流量不会骤降，流量控制阀 ④ 与限流止回阀 ⑥ 继续保护机组和水泵；负荷恢复后旁通自动关闭。']]},
+en:{ac:'Motorised valves of AHU-1, AHU-2, FCU-3 and FCU-4 close (grey on the drawing).',heat:'Apartments 301, 302 and 203 reach set temperature and their thermostatic valves close (grey).',
+steps:[['Other loops stay stable','Loops still running are held by differential pressure valves ③, which throttle automatically so their Δp and flow do not change.'],
+['System Δp rises','With less total flow, the pressure difference between the headers rises.'],
+['Bypass opens by itself','Above its set point the bypass Δp valve ⑦ opens and part of the supply returns straight to the return header.'],
+['Sources keep minimum flow','Chillers and boilers do not lose flow suddenly; flow control valves ④ and flow-limiting check valves ⑥ keep protecting units and pumps. At full load the bypass closes again.']]},
+ru:{ac:'Клапаны с приводом AHU-1, AHU-2, FCU-3 и FCU-4 закрываются (на схеме серым).',heat:'В квартирах 301, 302 и 203 достигнута заданная температура, термостатические клапаны закрываются (серым).',
+steps:[['Остальные контуры стабильны','Работающие контуры удерживаются регуляторами перепада ③: они автоматически прикрываются, и их перепад и расход не меняются.'],
+['Перепад в системе растёт','Общий расход снижается, и перепад между коллекторами растёт.'],
+['Перепуск открывается сам','При превышении уставки перепускной регулятор ⑦ открывается, и часть подачи уходит прямо в обратный коллектор.'],
+['Источники сохраняют минимальный расход','Чиллеры и котлы не теряют расход скачком; регуляторы расхода ④ и обратные клапаны-ограничители ⑥ продолжают защищать агрегаты и насосы. При полной нагрузке перепуск снова закрывается.']]}
+};
+const NOTES={
+zh:[['01','先关断，再过滤，后控制','每个分支先用全焊接球阀隔离，再用过滤球阀保护下游的控制阀和盘管。维修时只关一个支路，系统其余部分照常运行。',[1,2]],
+['02','分两层做水力平衡','机房支路用数字锁定平衡阀设定“分多少”，楼层、单元和分户用压差控制阀保证“互不干扰”。调节一处，不会牵动全楼。',[5,3]],
+['03','保护冷热源','流量控制阀保证锅炉和机组的设计流量，限流止回阀防止水泵倒流和过载，分集水器之间的自身压差阀在低负荷时旁通，保证最小流量。',[4,6,7]],
+['04','同径优先，按 Kv 复核','原图建议“尽量不变径选用阀门”，可减少变径件和局部阻力。平衡阀和控制阀仍应按设计流量、压差范围复核 Kv 后定型。',[5,3,4]]],
+en:[['01','Isolate, filter, then control','Each branch starts with a welded ball valve for isolation and a strainer ball valve that protects control valves and coils downstream. One branch can be serviced while the rest keeps running.',[1,2]],
+['02','Balance in two layers','Digital lock balancing valves at header branches decide how much each branch gets; differential pressure valves at floors, buildings and apartments stop branches disturbing each other.',[5,3]],
+['03','Protect the sources','Flow control valves secure design flow through boilers and chillers, flow-limiting check valves stop pump back-flow and overload, and the bypass Δp valve keeps minimum flow at low load.',[4,6,7]],
+['04','Line size first, Kv check always','The 2018 drawing recommends line-size valves to avoid reducers and extra resistance. Balancing and control valves must still be checked by Kv against design flow and Δp range.',[5,3,4]]],
+ru:[['01','Отключить, отфильтровать, затем регулировать','Каждая ветка начинается с цельносварного крана для отключения и крана с фильтром, защищающего регулирующие клапаны и теплообменники. Одну ветку можно обслуживать, пока остальная система работает.',[1,2]],
+['02','Балансировка в два уровня','Балансировочные клапаны с фиксацией настройки на ветках коллектора определяют расход каждой ветки; регуляторы перепада на этажах, домах и квартирах исключают взаимное влияние веток.',[5,3]],
+['03','Защита источников','Регуляторы расхода обеспечивают расчётный расход через котлы и чиллеры, обратные клапаны-ограничители защищают насосы от обратного потока и перегрузки, а перепускной регулятор сохраняет минимальный расход при малой нагрузке.',[4,6,7]],
+['04','DN по трубе, Kv — проверять всегда','Схема 2018 года рекомендует арматуру по диаметру трубы — без переходов и лишнего сопротивления. Балансировочные и регулирующие клапаны всё равно проверяются по Kv для расчётного расхода и диапазона перепада.',[5,3,4]]]
+};
+const REVIEW={
+zh:[['fix','产品名称','同一产品有多种叫法：“全焊接过滤一体球阀 / 一体式全焊接球阀过滤器”“自力式自身压差阀 / 自力式自身压差控制阀”“LH45 / LH45-16”','统一为图例名称和完整型号'],
+['fix','错字','“消除<del>个</del>盘管之间的调节干扰”','“消除<ins>各</ins>盘管之间的调节干扰”'],
+['fix','文字重叠','ZTY47-16、ZTY47-16C、ZL4M 等标注与说明文字压在一起，打印后无法辨认','改为编号标签；说明移入侧栏和明细表'],
+['fix','供回水区分','供水、回水同色同线型，看不出水流方向','按制图惯例供水实线、回水虚线，并以颜色和箭头区分'],
+['fix','图例','图例只有名称，没有型号与压力等级','补齐型号与公称压力，形成阀门明细表'],
+['fix','图框与图签','无图号、版次和依据说明','加图框分区与图签（图号、版次、依据、比例）'],
+['fix','设备位号','设备只有名称，无法逐台对应','加位号：CH / B / P / AHU / FCU / FAU / RH / SH'],
+['fix','导压管','总图中压差控制阀的导压管接法不清楚','入口节点详图中单独画出导压管接法'],
+['sug','冷冻泵出口','只在热水泵出口标注限流止回阀','并联冷冻泵出口同样设置 ⑥，防止停泵倒流'],
+['sug','选阀口径','“建议尽量不变径选用阀门”','保留原则，并注明平衡阀与控制阀按 Kv 复核']],
+en:[['fix','Product names','One product carried up to three names (strainer ball valve, bypass Δp valve, LH45 vs LH45-16)','Unified to the legend name and full model'],
+['fix','Typo','Character error in the fan-coil callout','Corrected'],
+['fix','Overlapping text','ZTY47-16, ZTY47-16C and ZL4M callouts overlap their descriptions and are unreadable in print','Numbered tags; descriptions moved to the panel and schedule'],
+['fix','Supply vs return','Same colour and line type; no flow direction','Supply solid, return dashed per drafting convention, plus colour and arrows'],
+['fix','Legend','Names only, no model or pressure class','Models and pressure class added as a valve schedule'],
+['fix','Frame & title block','No drawing number, revision or source','Zoned frame and title block (number, revision, source, scale)'],
+['fix','Equipment tags','Equipment named but not numbered','Tags added: CH / B / P / AHU / FCU / FAU / RH / SH'],
+['fix','Impulse tube','Connection of the Δp valve impulse tube unclear','Drawn explicitly in the entrance details'],
+['sug','CHW pump discharge','Flow-limiting check valve shown on hot-water pumps only','Add ⑥ on parallel chilled-water pumps as well'],
+['sug','Valve sizing','“Use line-size valves where possible”','Kept, with a note to check balancing and control valves by Kv']],
+ru:[['fix','Названия изделий','Одно изделие имело до трёх названий (кран с фильтром, перепускной клапан, LH45 и LH45-16)','Приведено к названию из обозначений и полной модели'],
+['fix','Опечатка','Ошибка в иероглифе в выноске фанкойла','Исправлено'],
+['fix','Наложение текста','Выноски ZTY47-16, ZTY47-16C и ZL4M накладываются на описания и нечитаемы при печати','Номерные позиции; описания перенесены в панель и спецификацию'],
+['fix','Подача и обратка','Одинаковый цвет и тип линии; нет направления потока','Подача — сплошная, обратка — штриховая по правилам оформления, плюс цвет и стрелки'],
+['fix','Условные обозначения','Только названия, без модели и PN','Модели и PN сведены в спецификацию'],
+['fix','Рамка и штамп','Нет обозначения, редакции и источника','Рамка с зонами и штамп (обозначение, редакция, источник, масштаб)'],
+['fix','Позиции оборудования','Оборудование названо, но не пронумеровано','Добавлены позиции: CH / B / P / AHU / FCU / FAU / RH / SH'],
+['fix','Импульсная трубка','Неясно подключение импульсной трубки регулятора перепада','Показано явно в узлах ввода'],
+['sug','Насосы холодной воды','Обратный клапан-ограничитель показан только на насосах горячей воды','Добавить ⑥ и на параллельных насосах холодной воды'],
+['sug','Подбор DN','«По возможности — арматура по диаметру трубы»','Сохранено, с примечанием о проверке балансировочных и регулирующих клапанов по Kv']]
+};
+const t=k=>T[lang][k]??k;
+const SH={ac:{H:980,no:'FG-VA-01',off:['AHU-1','AHU-2','FCU-3','FCU-4']},heat:{H:980,no:'FG-VA-02',off:['301','302','203']},node:{H:640,no:'FG-VA-03',off:[]}};
+
+/* ===================== svg helpers ===================== */
+const svg=$('#svg');
+function el(tag,attrs={},parent=svg,text){const e=document.createElementNS(NS,tag);for(const k in attrs)if(attrs[k]!=null)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;parent.appendChild(e);return e}
+function symbol(g,type){
+  if(type==='m'){el('path',{d:'M-10,-7L10,7L10,-7L-10,7Z',class:'bt'},g);el('line',{x1:0,y1:0,x2:0,y2:-11,class:'ln'},g);el('circle',{cx:0,cy:-16,r:5,class:'bt'},g);el('text',{x:0,y:-15.5,'font-size':7,'text-anchor':'middle','dominant-baseline':'central',fill:'#14232a'},g,'M');return}
+  if(type===6){el('path',{d:'M-10,-7L10,7L10,-7L-10,7Z',class:'bt'},g);el('path',{d:'M-10,-7L0,0L-10,7Z',class:'fk'},g);el('line',{x1:10,y1:-9,x2:10,y2:9,class:'ln'},g);return}
+  el('path',{d:'M-10,-7L10,7L10,-7L-10,7Z',class:'bt'},g);
+  if(type===1||type===2)el('circle',{cx:0,cy:0,r:3,class:'fk'},g);
+  if(type===2){el('path',{d:'M1,4L7,13',class:'ln'},g);el('path',{d:'M3.5,15.5L10.5,10.5',class:'ln'},g)}
+  if(type===3||type===7){el('line',{x1:0,y1:0,x2:0,y2:-11,class:'ln'},g);el('path',{d:'M-7,-11A7,6 0 0 1 7,-11Z',class:'bt'},g)}
+  if(type===7)el('path',{d:'M-4,-19l2,-3l2,3l2,-3l2,3',class:'ln'},g);
+  if(type===4){el('line',{x1:0,y1:0,x2:0,y2:-10,class:'ln'},g);el('rect',{x:-7,y:-19,width:14,height:9,rx:1.5,class:'bt'},g);el('line',{x1:-4,y1:-14.5,x2:4,y2:-14.5,class:'ln'},g)}
+  if(type===5){el('line',{x1:0,y1:0,x2:0,y2:-13,class:'ln'},g);el('line',{x1:-8,y1:-13,x2:8,y2:-13,class:'ln','stroke-linecap':'round','stroke-width':2},g);el('rect',{x:-5,y:-21,width:10,height:5,rx:1,class:'dsp'},g)}
+}
+function symbolSvg(type,w=44,h=24){const o=document.createElementNS(NS,'svg');o.setAttribute('viewBox','-23 -24 46 36');o.setAttribute('width',w);o.setAttribute('height',h);const g=el('g',{class:'vs'},o);el('line',{x1:-22,y1:0,x2:22,y2:0,stroke:'#86959a','stroke-width':2},g);symbol(g,type);return o}
+
+/* ===================== drawing model ===================== */
+let M;
+const pipe=(k,pts,w='m',grp)=>M.pipes.push({k,pts,w,grp});
+const valve=(type,x,y,dir,loc,side)=>M.valves.push({type,x,y,dir,loc,side});
+const draw=f=>M.draw.push(f);
+function offMark(x,y,grp){const m=el('g',{class:'offmk','data-grp':grp,transform:`translate(${x},${y})`});el('rect',{x:-26,y:-8,width:28,height:15,rx:7.5},m);el('text',{x:-12,y:0,'text-anchor':'middle','dominant-baseline':'central'},m,t('offT'))}
+function box(x,y,w,h,label,tag,kind,grp){draw(()=>{const g=el('g',{class:'eq','data-grp':grp});el('rect',{x,y,width:w,height:h,rx:3},g);
+  const coil=kind==='coil';
+  if(coil){el('path',{d:`M${x+w*.4},${y}L${x+w*.62},${y+h}M${x+w*.62},${y}L${x+w*.4},${y+h}`,class:'thin'},g);el('line',{x1:x+w*.4,y1:y,x2:x+w*.4,y2:y+h,class:'thin'},g);el('line',{x1:x+w*.62,y1:y,x2:x+w*.62,y2:y+h,class:'thin'},g);el('circle',{cx:x+w*.81,cy:y+h/2,r:Math.min(9,h/2-5),class:'thin'},g)}
+  if(kind==='rad'){for(let i=1;i<8;i++)el('line',{x1:x+w*i/8,y1:y+3,x2:x+w*i/8,y2:y+h-3,class:'thin'},g)}
+  const cx=coil?x+w*.2:x+w/2;
+  if(label&&tag&&h>=36){el('text',{x:cx,y:y+h/2-6,'text-anchor':'middle','dominant-baseline':'central'},g,t(label));el('text',{x:cx,y:y+h/2+9,'text-anchor':'middle','dominant-baseline':'central',class:'tg'},g,tag)}
+  else if(label){el('text',{x:cx-(tag?14:0),y:y+h/2+1,'text-anchor':'middle','dominant-baseline':'central','font-size':11.5},g,t(label));if(tag)el('text',{x:x+w-6,y:y+h/2+1,'text-anchor':'end','dominant-baseline':'central',class:'tg'},g,tag)}
+  if(grp)offMark(x+30,y-2,grp);
+})}
+function text(x,y,str,cls='lbl',anchor='start',grp){draw(()=>el('text',{x,y,class:cls,'text-anchor':anchor,'data-grp':grp},svg,str))}
+function frame(x,y,w,h,label,lx=14){draw(()=>{el('rect',{x,y,width:w,height:h,rx:10,class:'frame'});el('text',{x:x+lx,y:y+20,class:'zone'},svg,label)})}
+function pump(x,y,tag){draw(()=>{const g=el('g',{class:'eq'});el('circle',{cx:x,cy:y,r:9,class:'body'},g);el('path',{d:`M${x-5},${y-6}L${x+7},${y}L${x-5},${y+6}`,class:'thin'},g);el('text',{x,y:y+19,class:'ptag'},svg,tag)})}
+function header(x,y,w,label,tag){draw(()=>{el('rect',{x,y,width:w,height:40,rx:20,class:'hdr'});el('text',{x:x+w/2,y:y+21,'text-anchor':'middle','dominant-baseline':'central','font-size':14,'font-weight':650,fill:'#14232a'},svg,t(label));el('text',{x:x+w-30,y:y+21,'text-anchor':'middle','dominant-baseline':'central',class:'ptag'},svg,tag)})}
+function endArrow(x,y,up,k){draw(()=>el('path',{d:up?`M${x-5},${y+6}L${x},${y-2}L${x+5},${y+6}Z`:`M${x-5},${y-2}L${x},${y+6}L${x+5},${y-2}Z`,class:'arrow '+k}))}
+
+function plant(rows,zone){
+  frame(40,545,1120,340,zone,440);
+  header(140,650,280,'ret','RH');header(780,650,280,'sup','SH');
+  pipe('r',[[90,190],[90,565],[200,565],[200,650]]);
+  pipe('s',[[1020,650],[1020,565],[1110,565],[1110,70]]);
+  for(const x of [280,360]){pipe('r',[[x,588],[x,650]]);endArrow(x,588,false,'r')}
+  for(const x of [860,940]){pipe('s',[[x,650],[x,588]]);endArrow(x,584,true,'s')}
+  text(320,582,t('other'),'lbl sub','middle');text(900,578,t('other'),'lbl sub','middle');
+  [200,280,360].forEach((x,i)=>{const b=i?tr(`集水器回水支路 R${i+1}（其他环路）`,`Return branch R${i+1} (other loop)`,`Обратная ветка R${i+1} (др. контур)`):tr('集水器回水支路 R1（本楼）','Return branch R1 (this building)','Обратная ветка R1 (этот дом)');valve(3,x,604,'v',b);valve(1,x,632,'v',b)});
+  [860,940,1020].forEach((x,i)=>{const b=i<2?tr(`分水器供水支路 S${i+1}（其他环路）`,`Supply branch S${i+1} (other loop)`,`Подающая ветка S${i+1} (др. контур)`):tr('分水器供水支路 S3（本楼）','Supply branch S3 (this building)','Подающая ветка S3 (этот дом)');valve(5,x,604,'v',b);valve(1,x,632,'v',b)});
+  pipe('s',[[780,670],[420,670]],'m','byp');valve(7,600,670,'h',tr('分水器—集水器旁通管','Header bypass','Перемычка между коллекторами'));
+  draw(()=>{el('text',{x:600,y:698,class:'bl','text-anchor':'middle','data-grp':'byp'},svg,t('bypOpen'));el('text',{x:600,y:698,class:'bc','text-anchor':'middle','data-grp':'byp'},svg,t('bypShut'))});
+  draw(()=>{const g=el('g',{transform:'translate(880,770)'});el('text',{x:0,y:-14,class:'zone'},g,t('lgH'));
+    el('line',{x1:0,y1:6,x2:40,y2:6,class:'pipe s m'},g);el('text',{x:52,y:10,class:'lbl sub'},g,t('kS'));
+    el('line',{x1:0,y1:30,x2:40,y2:30,class:'pipe r m'},g);el('text',{x:52,y:34,class:'lbl sub'},g,t('kR'));
+    el('line',{x1:0,y1:54,x2:40,y2:54,class:'pipe i'},g);el('text',{x:52,y:58,class:'lbl sub'},g,t('imp'));
+    el('path',{d:'M14,73L26,78L14,83Z',class:'arrow s'},g);el('text',{x:52,y:82,class:'lbl sub'},g,t('lgF'));
+    const tg=el('g',{class:'tag',transform:'translate(160,30)'},g);el('circle',{r:8.5},tg);el('text',{},tg,'5');el('text',{x:174,y:34,class:'lbl sub'},g,t('lgV'));
+    el('text',{x:160,y:10,class:'ptag'},g,'P-1');el('text',{x:174,y:10,class:'lbl sub'},g,t('lgT'))});
+  const n=rows.length,ys=rows.map((r,i)=>n===4?752+i*38:772+i*60),last=ys[n-1];
+  pipe('r',[[380,690],[380,722],[470,722],[470,last]]);
+  pipe('s',[[720,last],[720,722],[820,722],[820,690]]);
+  let ci=0,bi=0;
+  rows.forEach((r,i)=>{const y=ys[i];const tag=r==='chl'?`CH-${++ci}`:`B-${++bi}`;const p=`P-${i+1}`;
+    pipe('r',[[470,y],[575,y]]);pipe('s',[[665,y],[720,y]]);pump(500,y,p);
+    valve(6,546,y,'h',tr(`水泵 ${p} 出口`,`Pump ${p} discharge`,`Насос ${p}, напор`),'l');
+    if(r==='blr')valve(4,700,y,'h',tr(`锅炉 ${tag} 出口`,`Boiler ${tag} outlet`,`Котёл ${tag}, выход`),'l');
+    box(575,y-13,90,26,r,tag)});
+  if(rows.includes('chl'))text(455,ys[0]+23,t('cold'),'lbl sub','end');
+  text(455,ys[rows.indexOf('blr')]+(n===4?23:5),t('hot'),'lbl sub','end');
+}
+function floors(spec){
+  frame(40,30,1120,490,t('zB'),70);
+  spec.forEach((f,i)=>{const ys=[70,220,370][i],yr=ys+120,fl=3-i;
+    const sx=f.units.map(c=>c+f.off),rx=f.units.map(c=>c-f.off);
+    pipe('s',[[1110,ys],[Math.min(...sx),ys]]);
+    pipe('r',[[Math.max(...rx),yr],[90,yr]]);
+    f.units.forEach((c,j)=>{const tag=f.kind==='hh'?`${fl}0${j+1}`:`${f.kind.toUpperCase()}-${j+1}`;
+      pipe('s',[[sx[j],ys],[sx[j],ys+40]],'b',tag);pipe('r',[[rx[j],ys+80],[rx[j],yr]],'b',tag);
+      const name=f.kind==='hh'?tr(`住户 ${tag}`,`Apt. ${tag}`,`Кв. ${tag}`):tag;
+      if(f.kind==='hh'){
+        pipe('s',[[sx[j],ys+40],[c+f.w/2-18,ys+40]],'b',tag);
+        draw(()=>{el('rect',{x:c-f.w/2,y:ys+32,width:f.w,height:56,rx:6,class:'hh'});
+          const g=el('g',{class:'eq','data-grp':tag});
+          for(const rx0 of [c-f.w/2+18,c+f.w/2-80]){el('rect',{x:rx0,y:ys+46,width:62,height:28,rx:3},g);for(let k=1;k<8;k++)el('line',{x1:rx0+62*k/8,y1:ys+49,x2:rx0+62*k/8,y2:ys+71,class:'thin'},g)}
+          el('text',{x:c,y:ys+61,'text-anchor':'middle','dominant-baseline':'central','font-size':11},g,`${t('hh')} ${tag}`);
+          offMark(c-f.w/2+32,ys+32,tag)});}
+      else box(c-f.w/2,ys+40,f.w,40,f.kind,tag,f.kind==='fcu'?null:'coil',tag);
+      if(f.sv)valve(f.sv,sx[j],ys+20,'v',tr(`${name} 供水进口`,`${name} supply inlet`,`${name}: вход подачи`));
+      if(f.rv)valve(f.rv,rx[j],yr-20,'v',tr(`${name} 回水出口`,`${name} return outlet`,`${name}: выход обратки`));});
+    valve(f.fs,1065,ys,'h',tr(`${fl} 层供水分支`,`Level ${fl} supply take-off`,`Ответвление подачи, ${fl} эт.`));
+    f.fr.forEach((v,k)=>valve(v,135+k*36,yr,'h',tr(`${fl} 层回水分支`,`Level ${fl} return take-off`,`Ответвление обратки, ${fl} эт.`)));
+    text(1150,ys+64,T[lang].floorF(fl),'zone','end');
+  });
+}
+function buildAC(){
+  floors([{kind:'ahu',units:[430,790],w:170,off:55,sv:2,rv:3,fs:1,fr:[1]},
+          {kind:'fcu',units:[330,530,730,930],w:100,off:32,fs:2,fr:[3,1]},
+          {kind:'fau',units:[430,790],w:170,off:55,sv:2,rv:1,fs:1,fr:[3,1]}]);
+  plant(['chl','chl','blr','blr'],t('zP'));
+}
+function buildHeat(){
+  floors([0,1,2].map(()=>({kind:'hh',units:[300,600,900],w:240,off:96,sv:2,rv:3,fs:1,fr:[1]})));
+  valve(2,1110,470,'v',tr('单元入口 · 供水','Building entrance · supply','Ввод дома · подача'));
+  valve(3,90,522,'v',tr('单元入口 · 回水','Building entrance · return','Ввод дома · обратка'));valve(1,90,548,'v',tr('单元入口 · 回水','Building entrance · return','Ввод дома · обратка'));
+  text(1098,500,t('unit'),'lbl sub','end');text(104,537,t('unit'),'lbl sub','start');
+  plant(['blr','blr'],t('zPh'));
+}
+function buildNode(){
+  frame(40,30,545,520,t('nA'));
+  pipe('s',[[70,110],[560,110]]);pipe('r',[[560,470],[70,470]]);
+  text(70,98,t('from'),'lbl sub');text(560,492,t('to'),'lbl sub','end');
+  pipe('s',[[190,110],[190,300],[245,300]],'b');
+  box(245,255,190,90,'ahu','AHU-1','coil');
+  pipe('r',[[435,300],[480,300],[480,470]],'b');
+  valve(1,190,150,'v',tr('A · 供水进口（第 1 道）','A · supply inlet (1st)','A · вход подачи (1-й)'));valve(2,190,205,'v',tr('A · 供水进口（第 2 道）','A · supply inlet (2nd)','A · вход подачи (2-й)'));
+  valve('m',480,340,'v');valve(3,480,395,'v',tr('A · 回水出口（第 1 道）','A · return outlet (1st)','A · выход обратки (1-й)'));valve(1,480,440,'v',tr('A · 回水出口（第 2 道）','A · return outlet (2nd)','A · выход обратки (2-й)'));
+  pipe('i',[[497,395],[520,395],[520,248],[190,248]]);
+  text(526,322,t('imp'),'lbl sub','start');
+  text(340,378,t('mv'),'lbl sub','middle');
+  frame(615,30,545,520,t('nB'));
+  pipe('s',[[1120,500],[1120,80]]);pipe('r',[[655,80],[655,500]]);
+  text(1108,92,t('riserS'),'lbl sub','end');text(667,92,t('riserR'),'lbl sub','start');
+  pipe('s',[[1120,190],[1040,190],[1040,300],[990,300]],'b');
+  draw(()=>el('rect',{x:770,y:250,width:220,height:100,rx:8,class:'hh'}));
+  box(790,272,80,30,null,null,'rad');box(890,272,80,30,null,null,'rad');
+  text(880,330,`${t('hh')} · ${t('rad')}`,'lbl sub','middle');
+  pipe('r',[[770,300],[710,300],[710,420],[655,420]],'b');
+  valve(1,1092,190,'h',tr('B · 供水进口（第 1 道）','B · supply inlet (1st)','B · вход подачи (1-й)'));valve(2,1062,190,'h',tr('B · 供水进口（第 2 道）','B · supply inlet (2nd)','B · вход подачи (2-й)'));
+  valve(3,710,355,'v',tr('B · 回水出口（第 1 道）','B · return outlet (1st)','B · выход обратки (1-й)'));valve(1,683,420,'h',tr('B · 回水出口（第 2 道）','B · return outlet (2nd)','B · выход обратки (2-й)'));
+  pipe('i',[[727,355],[750,355],[750,385],[1060,385],[1060,300],[1040,300]]);
+  text(900,402,t('imp'),'lbl sub','middle');
+  const a=tr(['顺序：球阀 → 过滤球阀 → 机组 → 电动阀 → 压差控制阀 → 球阀','导压管接在过滤球阀之后的供水管上'],['Order: ball valve → strainer → AHU → motorised valve → Δp valve → ball valve','Impulse tube tees into supply after the strainer'],['Порядок: кран → фильтр → AHU → клапан с приводом → рег. перепада → кран','Импульсная трубка — к подаче после фильтра']);
+  const b=tr(['顺序：球阀 → 过滤球阀 → 散热器 → 压差控制阀 → 球阀','导压管接在同一户的供水管上'],['Order: ball valve → strainer → radiators → Δp valve → ball valve','Impulse tube connects to the same apartment’s supply'],['Порядок: кран → фильтр → радиаторы → рег. перепада → кран','Импульсная трубка — к подаче той же квартиры']);
+  a.forEach((s,i)=>text(60,512+i*17,s,'lbl sub'));b.forEach((s,i)=>text(635,512+i*17,s,'lbl sub'));
+}
+const BUILD={ac:buildAC,heat:buildHeat,node:buildNode};
+function build(key){const keep=M;M={pipes:[],valves:[],draw:[]};BUILD[key]();const out=M;M=keep;return out}
+
+/* sheet frame + title block */
+function sheet(H){
+  const W=1200,g=el('g',{});
+  el('rect',{x:4,y:4,width:W-8,height:H-8,class:'sheet-o'},g);el('rect',{x:18,y:18,width:W-36,height:H-36,class:'sheet-i'},g);
+  const cols=8,rows=Math.round((H-36)/160),ln={stroke:'#14232a','stroke-width':.7};
+  for(let i=0;i<cols;i++){const x=18+(W-36)*(i+.5)/cols;el('text',{x,y:11,class:'zonemk'},g,i+1);el('text',{x,y:H-11,class:'zonemk'},g,i+1);
+    if(i){const xx=18+(W-36)*i/cols;el('line',{x1:xx,y1:4,x2:xx,y2:18,...ln},g);el('line',{x1:xx,y1:H-18,x2:xx,y2:H-4,...ln},g)}}
+  for(let i=0;i<rows;i++){const y=18+(H-36)*(i+.5)/rows,L=String.fromCharCode(65+i);el('text',{x:11,y,class:'zonemk'},g,L);el('text',{x:W-11,y,class:'zonemk'},g,L);
+    if(i){const yy=18+(H-36)*i/rows;el('line',{x1:4,y1:yy,x2:18,y2:yy,...ln},g);el('line',{x1:W-18,y1:yy,x2:W-4,y2:yy,...ln},g)}}
+  const tb=el('g',{class:'tblk'},g),y0=H-80,y1=H-18,x0=18,xs=560,x1=W-18;
+  el('rect',{x:x0,y:y0,width:x1-x0,height:y1-y0,fill:'#fff',stroke:'none'},tb);
+  el('line',{x1:x0,y1:y0,x2:x1,y2:y0},tb);el('line',{x1:xs,y1:y0,x2:xs,y2:y1},tb);
+  el('text',{x:x0+10,y:y0+14,class:'cap'},tb,T[lang].tb.notes);
+  NOTES_SHEET[sys][lang].forEach((s,i)=>el('text',{x:x0+10,y:y0+29+i*13,class:'nt'},tb,s));
+  const ws=[200,170,132],cx=[xs];ws.forEach(w=>cx.push(cx[cx.length-1]+w));
+  el('line',{x1:xs,y1:y0+31,x2:x1,y2:y0+31},tb);
+  for(let i=1;i<4;i++)el('line',{x1:cx[i],y1:y0,x2:cx[i],y2:y1},tb);
+  const cap=T[lang].tb.cap,vals=[[T[lang].tb.proj,t(sys+'T'),SH[sys].no,'B'],[T[lang].tb.src,T[lang].tb.scale,'2026-12','FriesGo']];
+  vals.forEach((row,r)=>row.forEach((v,c)=>{const yy=y0+r*31;el('text',{x:cx[c]+8,y:yy+11,class:'cap'},tb,cap[r*4+c]);el('text',{x:cx[c]+8,y:yy+25,class:'val'+(c>=2?' mono':'')},tb,v)}));
+}
+
+/* ===================== zoom / pan ===================== */
+let base=[0,0,1200,980],vb=base.slice(),animId=0;
+const zoomed=()=>base[2]/vb[2]>1.01;
+function setVB(v){vb=v;svg.setAttribute('viewBox',v.map(n=>n.toFixed(2)).join(' '));svg.classList.toggle('zoomed',zoomed());svg.style.touchAction=zoomed()?'none':'pan-y';$('#zFit').textContent=Math.round(base[2]/v[2]*100)+'%'}
+function clampVB([x,y,w,h]){const min=base[2]/6;if(w>base[2]){h*=base[2]/w;w=base[2]}if(w<min){h*=min/w;w=min}x=Math.min(Math.max(x,base[0]),base[0]+base[2]-w);y=Math.min(Math.max(y,base[1]),base[1]+base[3]-h);return [x,y,w,h]}
+function zoomFrom(v,f,[cx,cy]){const [x,y,w,h]=v,nw=w/f,nh=h/f;return clampVB([cx-(cx-x)*nw/w,cy-(cy-y)*nh/h,nw,nh])}
+function animVB(target,ms=420){cancelAnimationFrame(animId);const from=vb.slice(),t0=performance.now();const step=n=>{let k=Math.min(1,(n-t0)/ms);k=1-Math.pow(1-k,3);setVB(from.map((f,i)=>f+(target[i]-f)*k));if(k<1)animId=requestAnimationFrame(step)};animId=requestAnimationFrame(step)}
+function toSvg(x,y){const r=svg.getBoundingClientRect();return [vb[0]+(x-r.left)/r.width*vb[2],vb[1]+(y-r.top)/r.height*vb[3]]}
+const center=()=>[vb[0]+vb[2]/2,vb[1]+vb[3]/2];
+$('#zIn').onclick=()=>animVB(zoomFrom(vb,1.6,center()));
+$('#zOut').onclick=()=>animVB(zoomFrom(vb,1/1.6,center()));
+$('#zFit').onclick=()=>animVB(base);
+svg.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();cancelAnimationFrame(animId);setVB(zoomFrom(vb,Math.exp(-e.deltaY*.0045),toSvg(e.clientX,e.clientY)))},{passive:false});
+const ptrs=new Map();let pan=null,pinch=null;
+svg.addEventListener('pointerdown',e=>{if(e.target.closest('.vs[data-type]'))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===1)pan={c:[e.clientX,e.clientY],v:vb.slice()};
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,v:vb.slice(),m:toSvg((a[0]+b[0])/2,(a[1]+b[1])/2)};pan=null}
+  if(ptrs.size===2||zoomed()){try{svg.setPointerCapture(e.pointerId)}catch(_){}}});
+svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];cancelAnimationFrame(animId);setVB(zoomFrom(pinch.v,Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d,pinch.m));return}
+  if(pan&&zoomed()){const r=svg.getBoundingClientRect();const dx=(e.clientX-pan.c[0])/r.width*pan.v[2],dy=(e.clientY-pan.c[1])/r.height*pan.v[3];setVB(clampVB([pan.v[0]-dx,pan.v[1]-dy,pan.v[2],pan.v[3]]));svg.classList.add('panning')}});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size){pan=null;svg.classList.remove('panning')}};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+function locate(i){const v=M.valves[i];const w=base[2]/2.6,h=w*base[3]/base[2];animVB(clampVB([v.x-w/2,v.y-h/2,w,h]));
+  const g=svg.querySelector(`.vs[data-idx="${i}"]`);if(g){g.classList.remove('ping');void g.getBBox();g.classList.add('ping');setTimeout(()=>g.classList.remove('ping'),1600)}
+  if(innerWidth<1100)$('#viewer').scrollIntoView({behavior:'smooth',block:'center'})}
+
+/* ===================== render ===================== */
+function render(){
+  M=build(sys);svg.innerHTML='';
+  const H=SH[sys].H;base=[0,0,1200,H];setVB(base.slice());svg.style.aspectRatio=`1200/${H}`;
+  sheet(H);
+  M.draw.forEach(f=>f());
+  M.pipes.forEach(p=>{const d='M'+p.pts.map(q=>q.join(',')).join('L');
+    el('path',{d,class:`pipe ${p.k} ${p.w}`,'data-grp':p.grp});if(p.k==='i')return;
+    el('path',{d,class:'flow','data-grp':p.grp});
+    let best=0,bi=0;for(let i=1;i<p.pts.length;i++){const l=Math.hypot(p.pts[i][0]-p.pts[i-1][0],p.pts[i][1]-p.pts[i-1][1]);if(l>best){best=l;bi=i}}
+    if(best>70){const [x0,y0]=p.pts[bi-1],[x1,y1]=p.pts[bi],a=Math.atan2(y1-y0,x1-x0)*180/Math.PI;
+      const near=f=>M.valves.some(v=>Math.hypot(v.x-(x0+(x1-x0)*f),v.y-(y0+(y1-y0)*f))<28);
+      const f=[.5,.3,.7,.4,.6].find(f=>!near(f))??.5;
+      el('path',{d:'M-6,-5L5,0L-6,5Z',class:'arrow '+p.k,'data-grp':p.grp,transform:`translate(${x0+(x1-x0)*f},${y0+(y1-y0)*f}) rotate(${a})`})}});
+  M.valves.forEach((v,i)=>{
+    const g=el('g',{class:'vs'+(v.type==='m'?' nonprod':''),transform:`translate(${v.x},${v.y})`});
+    if(v.type!=='m'){g.dataset.type=v.type;g.dataset.idx=i;g.setAttribute('tabindex',0);g.setAttribute('role','button');g.setAttribute('aria-label',`${v.type} ${V[v.type][lang].n} · ${v.loc}`)}
+    el('circle',{r:11,class:'halo'},g);
+    const s=el('g',{transform:v.dir==='v'?'rotate(90)':null},g);el('rect',{x:-12,y:-12,width:24,height:24,class:'hit'},s);
+    el('line',{x1:-11,y1:0,x2:11,y2:0,stroke:'#fff','stroke-width':6},s);symbol(s,v.type);
+    if(v.type!=='m'){const tg=el('g',{class:'tag',transform:v.side==='l'?'translate(-23,0)':v.dir==='v'?'translate(-23,0)':'translate(0,-24)'},g);el('circle',{r:8.5},tg);el('text',{},tg,v.type)}});
+  svg.setAttribute('aria-label',t(sys+'T'));
+  applyState();
+}
+const counts=m=>{const c={};for(const v of m.valves)if(v.type!=='m')c[v.type]=(c[v.type]||0)+1;return c};
+function applyState(){
+  const off=load?SH[sys].off:[];
+  svg.querySelectorAll('[data-grp]').forEach(e=>{const g=e.dataset.grp;e.classList.toggle('off',off.includes(g));e.classList.toggle('idle',g==='byp'&&!load);e.classList.toggle('active',g==='byp'&&load)});
+  const hi=load?[3,7]:sel?[sel]:[];
+  svg.classList.toggle('has-sel',hi.length>0);
+  svg.querySelectorAll('.vs[data-type]').forEach(g=>g.classList.toggle('on',hi.includes(+g.dataset.type)));
+  $('#loadBtn').setAttribute('aria-pressed',load);$('#loadBtn').disabled=sys==='node';
+  renderLegend();renderPanel();renderSchedule();
+  const u=new URL(location);sel&&!load?u.searchParams.set('valve',sel):u.searchParams.delete('valve');u.searchParams.set('system',sys);
+  lang!=='zh'?u.searchParams.set('lang',lang):u.searchParams.delete('lang');load?u.searchParams.set('load','1'):u.searchParams.delete('load');history.replaceState(null,'',u);
+  postHeight();
+}
+function pick(v){load=false;sel=sel===v?0:v;applyState()}
+function renderLegend(){const c=counts(M);const L=$('#legend');L.innerHTML='';
+  for(let i=1;i<=7;i++){const d=V[i][lang];const b=document.createElement('button');b.setAttribute('aria-pressed',!load&&sel===i);if(!c[i])b.disabled=true;
+    b.innerHTML=`<span class="row"><span class="n">${i}</span></span><b>${d.n}</b><small>${d.m||'&nbsp;'}</small>`;
+    b.firstChild.appendChild(symbolSvg(i));b.onclick=()=>pick(i);L.appendChild(b)}}
+function renderPanel(){const P=$('#panel');const c=counts(M);
+  if(load){const L=LOAD[lang];
+    P.innerHTML=`<div class="pin"><div class="kicker">${t('loadKick')} · ${SH[sys].no}</div><h3>${t('loadH')}</h3><p style="font-size:13.5px;line-height:1.7;color:var(--ink2);margin:12px 0 0">${L[sys]}</p><ol class="steps">${L.steps.map(([h,p])=>`<li><b>${h}</b><br>${p}</li>`).join('')}</ol></div><div class="pfoot"><button class="tb" id="loadOff">← ${t('loadEnd')}</button></div>`;
+    P.querySelector('#loadOff').onclick=()=>{load=false;applyState()};return}
+  if(!sel){P.innerHTML=`<div class="pin ov"><div class="kicker">${t('ovKick')} · ${SH[sys].no}</div><h3>${t(sys+'T')}</h3><p>${t('ov'+sys)}</p><p style="color:var(--ink3);font-size:12.5px">${t('ovTip')}</p><div class="ov3d"><div class="ch">${MODX[lang].side}</div>${MORDER.map(v=>`<button data-m="${v}"><img src="products/assets/photos/${CAT[v].img}.jpg" alt="" loading="lazy"><span><b>${V[v][lang].n}</b><small>${CAT[v][lang][0][1]}</small></span><i>3D</i></button>`).join('')}</div><ol>${Object.keys(c).sort().map(k=>`<li><button data-v="${k}"><span class="n">${k}</span>${V[k][lang].n}${CAT[k]?`<i class="b3">3D</i>`:''}<em>×${c[k]}</em></button></li>`).join('')}</ol></div>`;
+    P.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>pick(+b.dataset.v));P.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>openProduct(+b.dataset.m));return}
+  const d=V[sel][lang];const list=M.valves.map((v,i)=>({...v,i})).filter(v=>v.type===sel);
+  P.innerHTML=`<div class="pin"><div class="kicker">VALVE No.${sel} · ${SH[sys].no}</div><h3>${d.n}</h3>
+  <div class="bigsym"></div>
+  <table class="spec"><tr><th>${t('spec1')}</th><td class="mono">${d.m||'—'}</td></tr><tr><th>${t('spec2')}</th><td class="mono">${V[sel].pn}</td></tr><tr><th>${t('spec3')}</th><td>${list.length?list.length+' '+t('pos'):t('none')}</td></tr></table>
+  ${CAT[sel]?`<button class="pcard" id="p3d"><img src="products/assets/photos/${CAT[sel].img}.jpg" alt="" loading="lazy"><span><b>${CATX[lang].open}</b><small>${CATX[lang].sub}${sel===4?' · '+CATX[lang].sec:''}</small></span><i>→</i></button>
+  <div class="cat"><div class="ch">${CATX[lang].h}</div><table class="spec">${CAT[sel][lang].map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table></div>`:''}
+  <dl><dt>${t('where')}</dt><dd>${d.where}</dd><dt>${t('why')}</dt><dd>${d.why}</dd><dt>${t('tips')}</dt><dd>${d.tips}</dd></dl>
+  ${list.length?`<div class="plist"><div class="ph"><span>${t('plH')}</span><span>${t('plHint')}</span></div><ul>${list.map((v,k)=>`<li><button data-i="${v.i}"><code>${sel}-${String(k+1).padStart(2,'0')}</code>${v.loc}<em>⌖</em></button></li>`).join('')}</ul></div>`:''}</div>
+  <div class="pfoot"><button class="tb" id="back">← ${t('back')}</button></div>`;
+  const bs=P.querySelector('.bigsym');bs.appendChild(symbolSvg(sel,76,48));const p=document.createElement('p');p.textContent=d.role;bs.appendChild(p);
+  P.querySelector('#back').onclick=()=>{sel=0;applyState()};
+  {const b=P.querySelector('#p3d');if(b)b.onclick=()=>openProduct(sel);}
+  P.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>locate(+b.dataset.i));
+}
+let CNT={};
+function renderSchedule(){const cols=T[lang].schCols;$('#schHead').innerHTML=cols.map((c,i)=>`<th${i>=6?' style="text-align:center"':''}>${c}</th>`).join('');
+  const B=$('#schBody');B.innerHTML='';
+  for(let i=1;i<=7;i++){const d=V[i][lang];const row=document.createElement('tr');if(!load&&sel===i)row.className='on';
+    row.innerHTML=`<td><span class="n">${i}</span></td><td></td><td><b>${d.n}</b></td><td class="mono">${d.m||'—'}</td><td class="mono">${V[i].pn}</td><td>${d.where}</td><td class="c">${CNT.ac[i]||'—'}</td><td class="c">${CNT.heat[i]||'—'}</td>`;
+    row.children[1].appendChild(symbolSvg(i));
+    row.onclick=()=>{load=false;sel=i;if(sys==='node'&&!counts(M)[i]){sys='ac';renderAll()}else applyState();$('#drawings').scrollIntoView({behavior:'smooth'})};B.appendChild(row)}}
+function renderStatic(){
+  document.documentElement.lang={zh:'zh-CN',en:'en',ru:'ru'}[lang];
+  
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
+  document.title=tr('暖通水系统阀门配置方案 · 河北平衡阀门','HVAC Water System Valve Application Guide · Hebei Balance Valve','Арматура водяных систем ОВК · Hebei Balance Valve');
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  document.querySelectorAll('[data-sys]').forEach(b=>b.setAttribute('aria-selected',b.dataset.sys===sys));
+  if($('#docinfo'))$('#docinfo').innerHTML=T[lang].docRows.map(([a,b],i)=>`<dt>${a}</dt><dd>${b}${i===6?`<span class="pill">${tr('示意','Schematic','Схема')}</span>`:''}</dd>`).join('');
+  $('#vhint').textContent=matchMedia('(hover:none)').matches?t('hintT'):t('hintD');
+  $('#notes').innerHTML=NOTES[lang].map(([no,h,p,vs])=>`<div class="card note"><div class="no">${no}</div><h3>${h}</h3><p>${p}</p><div class="chips">${vs.map(v=>`<button data-v="${v}">${v} · ${V[v][lang].n}</button>`).join('')}</div></div>`).join('');
+  $('#notes').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;load=false;sel=v;if(sys==='node'&&![1,2,3].includes(v)){sys='ac';renderAll()}else applyState();$('#drawings').scrollIntoView({behavior:'smooth'})});
+  renderModels();
+  $('#reviewBody').innerHTML=REVIEW[lang].map((r,i)=>`<tr><td>${String(i+1).padStart(2,'0')}</td><td>${r[1]}<span class="kind ${r[0]}">${t(r[0])}</span></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+  CNT={ac:counts(build('ac')),heat:counts(build('heat'))};
+}
+function renderAll(){renderStatic();render()}
+
+/* tooltip & events */
+const tip=$('#tip'),viewer=$('#viewer');
+svg.addEventListener('pointerover',e=>{const g=e.target.closest('.vs[data-type]');if(!g||e.pointerType!=='mouse')return;const v=M.valves[+g.dataset.idx],d=V[v.type][lang];
+  tip.innerHTML=`<b>${v.type} · ${d.n}</b>${d.m?' <span class="mono">'+d.m+'</span>':''}<small>${v.loc}</small>`;
+  const r=g.getBoundingClientRect(),vr=viewer.getBoundingClientRect();tip.style.left=(r.left-vr.left+r.width/2)+'px';tip.style.top=(r.top-vr.top)+'px';tip.classList.add('show')});
+svg.addEventListener('pointerout',e=>{if(e.target.closest('.vs[data-type]'))tip.classList.remove('show')});
+svg.addEventListener('click',e=>{const g=e.target.closest('.vs[data-type]');if(g)pick(+g.dataset.type)});
+svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.vs[data-type]')){e.preventDefault();pick(+e.target.dataset.type)}});
+document.querySelectorAll('[data-sys]').forEach(b=>b.onclick=()=>{sys=b.dataset.sys;if(sys==='node')load=false;tip.classList.remove('show');renderAll()});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;const keep=vb.slice();renderAll();setVB(keep)});
+$('#flowBtn').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);svg.classList.toggle('flowing',on)};
+$('#loadBtn').onclick=()=>{load=!load;if(load){sel=0;$('#flowBtn').setAttribute('aria-pressed',true);svg.classList.add('flowing')}applyState()};
+$('#print').onclick=()=>print();
+function postHeight(){if(parent!==window)parent.postMessage({type:'valve-atlas:height',height:document.documentElement.scrollHeight},'*')}
+addEventListener('resize',postHeight);
+renderAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>产品三维技术图册 · 河北平衡阀门制造有限公司</title>
+<meta name="description" content="数字锁定平衡阀 SP45-16、自力式压差控制阀 ZTY47-16、自力式流量控制阀：三维模型、剖面 A–A、铭牌数据与实物照片。中文 / English / Русский。">
+<meta name="theme-color" content="#e8ebee">
+<link rel="modulepreload" href="assets/three.r160.min.js">
+<style>
+:root{
+ --paper:#e8ebee;--sheet:#fff;--ink:#13202d;--ink2:#4a5866;--ink3:#7d8995;--line:#cfd6dd;--line2:#e3e8ec;
+ --blue:#1f5fd6;--cut:#d2ad76;--vp:#f2f4f6;
+ --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,"Helvetica Neue",sans-serif;
+ color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+.mono{font-family:var(--mono)}
+/* header */
+.top{height:56px;display:flex;align-items:center;gap:16px;padding:0 24px;background:var(--sheet);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand i{width:30px;height:30px;border:1.5px solid var(--ink);display:grid;place-items:center;flex:none}
+.brand b{display:block;font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-size:10.5px;color:var(--ink3);letter-spacing:.08em;white-space:nowrap}
+.sp{flex:1}
+.lnk{font-size:12.5px;color:var(--ink2);border-bottom:1px solid var(--line);padding:2px 0;white-space:nowrap}
+.lnk:hover{color:var(--ink);border-color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--ink);flex:none}
+.seg button{padding:5px 11px;font-size:12px;color:var(--ink2);white-space:nowrap}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+/* sheet */
+.sheet{position:relative;margin:16px;background:var(--sheet);border:1px solid var(--ink);padding:22px;height:calc(100vh - 56px - 32px);height:calc(100svh - 56px - 32px);min-height:660px;box-shadow:0 1px 2px rgba(19,32,45,.06),0 8px 30px rgba(19,32,45,.06)}
+.zones{position:absolute;inset:0;pointer-events:none;font:10px var(--mono);color:var(--ink3)}
+.zones span{position:absolute;display:grid;place-items:center}
+.zones i{position:absolute;background:var(--ink)}
+.frame{height:100%;border:1.5px solid var(--ink);display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+/* product tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1.5px solid var(--ink)}
+.tab{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;text-align:left;padding:10px 16px;border-right:1px solid var(--ink);min-width:0}
+.tab:last-child{border-right:0}
+.tab .n{grid-row:span 2;font:600 20px var(--mono);color:var(--ink3)}
+.tab b{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab small{font:11.5px var(--mono);color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab:hover{background:#f4f6f8}
+.tab[aria-pressed=true]{background:var(--ink);color:#fff}
+.tab[aria-pressed=true] .n,.tab[aria-pressed=true] small{color:#9fb0c2}
+/* main */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 390px;min-height:0}
+.vp{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 57%,#343538 0,#232427 30%,#151618 57%,#101113 80%)}
+canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
+svg#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#ov .bl{pointer-events:auto;cursor:pointer}
+#ov .bl circle{fill:#fff;stroke:#fff;stroke-width:1.3}
+#ov .bl text{font:600 11px var(--mono);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+#ov .bl.on circle{fill:var(--blue);stroke:var(--blue)}
+#ov .bl.on text{fill:#fff}
+#ov .ld{stroke:rgba(255,255,255,.72);stroke-width:1}
+#ov .dt{fill:#fff}
+#ov .on-l{stroke:#6ea0ff} #ov .on-d{fill:#6ea0ff}
+.vbar{position:absolute;left:14px;top:14px;display:flex;gap:8px;flex-wrap:wrap;z-index:3;max-width:calc(100% - 28px)}
+.grp{display:inline-flex;background:#fff;border:1px solid var(--ink)}
+.grp button{padding:6px 11px;font-size:12px;white-space:nowrap;color:var(--ink2)}
+.grp button+button{border-left:1px solid var(--line)}
+.grp button:hover{color:var(--ink);background:#f4f6f8}
+.grp button[aria-pressed=true]{background:var(--ink);color:#fff}
+.grp.mode button[aria-pressed=true]{background:var(--blue)}
+.grp button:disabled{opacity:.4;cursor:default}
+.tools{position:absolute;right:14px;top:14px;display:flex;gap:6px;z-index:3}
+.tools button{width:32px;height:32px;display:grid;place-items:center;background:#fff;border:1px solid var(--ink);color:var(--ink2)}
+.tools button:hover{color:var(--ink)}
+.tools button[aria-pressed=true]{background:var(--ink);color:#fff}
+.vlabel{position:absolute;left:16px;bottom:14px;z-index:2;pointer-events:none}
+.vlabel b{display:block;font:700 15px var(--mono);letter-spacing:.06em;color:#eef1f4}
+.vlabel span{font:11px var(--mono);color:#8e969f}
+#triad{position:absolute;right:14px;bottom:12px;width:70px;height:70px;z-index:2;pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;z-index:4;pointer-events:none;font:12px var(--mono);color:var(--ink2);letter-spacing:.08em;background:rgba(16,17,19,.55);color:#cfd5db;transition:opacity .3s}
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:11px;color:#80878f;z-index:2;pointer-events:none;white-space:nowrap}
+/* side panel */
+.side{border-left:1.5px solid var(--ink);overflow:auto;min-height:0;display:flex;flex-direction:column}
+.blk{padding:16px 18px;border-bottom:1px solid var(--line)}
+.blk:last-child{border-bottom:0}
+.h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:600 10.5px var(--mono);letter-spacing:.12em;color:var(--ink3);margin-bottom:10px;text-transform:uppercase}
+.pname{font-size:21px;font-weight:700;line-height:1.25;margin:0 0 4px;letter-spacing:-.01em}
+.pmodel{font:600 15px var(--mono);color:var(--ink2)}
+.kv{width:100%;border-collapse:collapse;font-size:12.5px}
+.kv td{padding:6px 0;border-bottom:1px solid var(--line2);vertical-align:top}
+.kv tr:last-child td{border-bottom:0}
+.kv td:first-child{color:var(--ink3);width:42%;padding-right:10px}
+.kv td:last-child{font-weight:600;line-height:1.45}
+.h.sub{margin:16px 0 8px}
+.dim{width:100%;border-collapse:collapse;font:12px var(--mono);text-align:right}
+.dim th{font-weight:600;color:var(--ink3);padding:4px 6px;border-bottom:1px solid var(--ink)}
+.dim td{padding:4px 6px;border-bottom:1px solid var(--line2)}
+.dim th:first-child,.dim td:first-child{text-align:left;padding-left:0}
+.dim tr.hi td{background:#eaf1fd;color:var(--blue);font-weight:700}
+details.all{margin-top:12px}
+details.all summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--ink2);padding:4px 0}
+details.all[open] summary{margin-bottom:6px}
+.parts{width:100%;border-collapse:collapse;font-size:12.5px}
+.parts th{font:600 10px var(--mono);letter-spacing:.08em;color:var(--ink3);text-align:left;padding:0 0 6px;border-bottom:1px solid var(--ink)}
+.parts td{padding:7px 0;border-bottom:1px solid var(--line2);cursor:pointer}
+.parts td:first-child{width:34px}
+.parts td:last-child{text-align:right;font:10.5px var(--mono);color:var(--ink3);white-space:nowrap;padding-left:8px}
+.parts .no{display:inline-grid;place-items:center;width:20px;height:20px;border:1.2px solid var(--ink);border-radius:50%;font:600 10px var(--mono)}
+.parts tr:hover td{background:#f6f8fa}
+.parts tr.on td{color:var(--blue)}
+.parts tr.on .no{background:var(--blue);border-color:var(--blue);color:#fff}
+.basis{font-size:12px;line-height:1.7;color:var(--ink2);margin:0}
+.note{font-size:11.5px;color:var(--ink3);margin:8px 0 0;line-height:1.6}
+/* title block */
+.tb{display:grid;grid-template-columns:1.5fr 1fr 1fr .8fr 1.1fr .7fr 2fr;border-top:1.5px solid var(--ink)}
+.tb div{padding:7px 12px;border-right:1px solid var(--ink);min-width:0}
+.tb div:last-child{border-right:0}
+.tb small{display:block;font:9.5px var(--mono);letter-spacing:.1em;color:var(--ink3);text-transform:uppercase}
+.tb b{display:block;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.tb .co b{font-size:13px}
+/* below the sheet */
+.more{margin:0 16px 16px;display:grid;gap:16px}
+.card{background:var(--sheet);border:1px solid var(--ink);padding:22px 24px}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:16px;flex-wrap:wrap}
+.ch h2{margin:0;font-size:18px;letter-spacing:-.005em}
+.ch span{font:11px var(--mono);color:var(--ink3)}
+.photos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.photos figure{margin:0;cursor:zoom-in}
+.photos img{display:block;width:100%;aspect-ratio:354/300;object-fit:cover;border:1px solid var(--line);background:#fff}
+.photos figcaption{font-size:12px;padding-top:7px;color:var(--ink2);display:flex;gap:7px}
+.photos figcaption .mono{color:var(--ink3)}
+.aa{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.aa .dwg{border:1px solid var(--line);background:#fff}
+.aa .dwg img{display:block;width:100%;max-width:760px;margin:0 auto}
+.aa p{font-size:12.5px;line-height:1.75;color:var(--ink2);margin:0 0 12px}
+.btn{display:inline-block;border:1px solid var(--ink);padding:8px 14px;font-size:12.5px;font-weight:600}
+.btn:hover{background:var(--ink);color:#fff}
+footer{margin:0 16px 24px;font-size:11.5px;color:var(--ink3);line-height:1.7;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(19,32,45,.86);display:none;place-items:center;padding:24px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-width:min(1000px,100%);max-height:88vh;background:#fff}
+/* responsive */
+@media (max-width:1100px){.main{grid-template-columns:minmax(0,1fr) 330px}.tb{grid-template-columns:1.4fr 1fr 1fr .8fr 1fr .7fr}.tb .co{display:none}}
+@media (max-width:900px){
+ .top{padding:0 14px;gap:10px}.lnk,.brand small{display:none}
+ .sheet{margin:8px;padding:0;height:auto;min-height:0}
+ .zones{display:none}
+ .frame{border:0}
+ .tabs{grid-template-columns:repeat(3,minmax(150px,1fr));overflow-x:auto}
+ .tab{padding:9px 12px}.tab .n{font-size:16px}
+ .main{grid-template-columns:minmax(0,1fr)}
+ .vp{height:64vh;height:64svh}
+ .side{border-left:0;border-top:1.5px solid var(--ink);overflow:visible}
+ .tb{grid-template-columns:1fr 1fr}.tb div{border-bottom:1px solid var(--ink)}.tb div:nth-child(2n){border-right:0}.tb .co{display:block;grid-column:span 2;border-bottom:0}
+ .more{margin:0 8px 8px}.card{padding:16px}
+ .photos{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .aa{grid-template-columns:minmax(0,1fr)}
+ .vlabel{bottom:12px}.hint{display:none}
+ footer{margin:0 8px 20px}
+}
+@media (max-width:520px){.brand>span{display:none}.tabs{grid-template-columns:repeat(3,minmax(230px,1fr))}.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.grp button{padding:6px 8px}.seg button{padding:5px 8px}.brand b{font-size:13px}}
+/* embedded in the system atlas overlay */
+.embed .top,.embed:not(.withtabs) #tabs,.embed footer{display:none}
+.embed .sheet{margin:0;border:0;box-shadow:none;padding:14px;height:720px;min-height:0}
+.embed .more{margin:14px}
+.embed .lb{position:absolute;inset:auto 0 auto 0;height:640px}
+.embed .zones{display:none}
+@media (max-width:900px){.embed .sheet{padding:0;height:auto}.embed .vp{height:440px}}
+/* measured curves + report */
+.chart{position:relative;margin:8px 0 2px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .gl{stroke:var(--line2);stroke-width:1}.chart .ax{stroke:var(--ink3);stroke-width:1}
+.chart .ty{font:10.5px var(--mono);fill:var(--ink3);text-anchor:end;dominant-baseline:central}
+.chart .tx{font:10.5px var(--mono);fill:var(--ink3);text-anchor:middle}
+.chart .al{font:10.5px var(--mono);fill:var(--ink2);text-anchor:middle}
+.chart .dl{font:600 11px var(--mono);fill:var(--ink)}
+.chart .band{fill:rgba(19,32,45,.09);stroke:rgba(19,32,45,.28);stroke-width:1}
+.chart .hit{fill:transparent;cursor:default}
+.ctip{position:absolute;display:none;pointer-events:none;transform:translate(-50%,calc(-100% - 6px));background:var(--ink);color:#fff;font:11.5px var(--mono);padding:5px 8px;white-space:nowrap;z-index:2}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--ink2);margin:4px 0 8px}
+.lg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.lg i.o{width:9px;height:9px;border-radius:50%;border:2px solid;background:#fff}
+.lg i.b{width:10px;height:12px;border-radius:2px;background:rgba(19,32,45,.09);border:1px solid rgba(19,32,45,.28)}
+.lab{margin:2px 0 6px;font-size:12px;line-height:1.5;color:var(--ink2)}
+.kv.rep td:nth-child(2){font-weight:500}
+.kv.rep td.ok{width:18px;text-align:right;color:#008a17;font-weight:700}
+.allok{margin:6px 0 0;font-size:12px;font-weight:650;color:#008a17}
+/* performance section */
+.perf .ch{margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--ink);margin:0 0 24px}
+.stats.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats div{padding:14px 18px;border-right:1px solid var(--line);min-width:0}
+.stats div:last-child{border-right:0}
+.stats small{display:block;font:600 11px var(--mono);letter-spacing:.02em;color:var(--ink3);line-height:1.4}
+.pchart>.h{text-transform:none;letter-spacing:.04em}
+.stats b{display:block;font:700 22px var(--mono);letter-spacing:-.01em;margin-top:6px;white-space:nowrap}
+.stats div:last-child b{color:#008a17}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:start}
+.pgrid.nochart{grid-template-columns:minmax(0,1fr)}
+.pgrid.nochart .pside{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px}
+.pside{display:grid;gap:26px}
+.pchart .lg{margin:0 0 6px}
+.chart{min-height:260px}
+.chart .cv svg{display:block}
+.chart .vl{font:600 11.5px var(--mono);fill:var(--ink2)}
+.chart .dl{font:700 12px var(--mono);fill:var(--ink)}
+.chart .ty,.chart .tx{font-size:11.5px}.chart .al{font-size:11.5px}
+.pchart .dim{margin-top:14px}
+.gop{display:flex;justify-content:space-between;align-items:center;width:100%;margin:14px 0 4px;padding:10px 12px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-size:13px;font-weight:600;text-align:left}
+.gop i{font-style:normal;font-family:var(--mono)}
+.gop:hover{background:#000}
+@media (max-width:1100px){.pgrid{grid-template-columns:minmax(0,1fr);gap:28px}.pgrid.nochart .pside{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.stats,.stats.n3{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-bottom:1px solid var(--line)}.stats div:nth-child(2n){border-right:0}.stats b{font-size:17px;white-space:normal;overflow-wrap:anywhere}.stats div{padding:12px 14px}.stats.n3 div:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="../index.html" id="home"><i><svg width="16" height="16" viewBox="0 0 40 40"><path d="M6 11v18l28-18v18Z" fill="none" stroke="#13202d" stroke-width="4" stroke-linejoin="round"/></svg></i><span><b data-t="brand"></b><small data-t="sub"></small></span></a>
+ <span class="sp"></span>
+ <a class="lnk" id="sysLink" href="../index.html" data-t="sys"></a>
+ <div class="seg" role="group" aria-label="Language"><button data-lang="zh">中文</button><button data-lang="en">EN</button><button data-lang="ru">RU</button></div>
+</header>
+
+<main>
+<section class="sheet" id="sheet">
+ <div class="zones" id="zones"></div>
+ <div class="frame">
+  <nav class="tabs" id="tabs"></nav>
+  <div class="main">
+   <div class="vp" id="vp">
+    <canvas id="gl" tabindex="0"></canvas>
+    <svg id="ov"></svg>
+    <div class="vbar">
+     <div class="grp mode" id="modeGrp"><button data-mode="ext"></button><button data-mode="sec"></button></div>
+     <div class="grp" id="viewGrp"><button data-view="iso"></button><button data-view="front"></button><button data-view="side"></button><button data-view="top"></button></div>
+    </div>
+    <div class="tools">
+     <button id="blBtn" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10.5" cy="5.5" r="3.5"/><path d="M8 8L2.5 13.5"/><circle cx="2.5" cy="13.5" r=".8" fill="currentColor"/></svg></button>
+     <button id="spinBtn" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2v3h-3"/></svg></button>
+     <button id="resetBtn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="2"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/></svg></button>
+     <button id="fsBtn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg></button>
+    </div>
+    <div class="vlabel"><b id="vName"></b><span id="vSub"></span></div>
+    <svg id="triad" viewBox="-35 -35 70 70"></svg>
+    <div class="hint" data-t="hint"></div>
+    <div class="load" id="load"></div>
+   </div>
+   <aside class="side">
+    <div class="blk"><div class="h"><span id="pNo"></span><span id="pGeo"></span></div><h1 class="pname" id="pName"></h1><div class="pmodel" id="pModel"></div></div>
+    <div class="blk" id="dataBlk"></div>
+    <div class="blk"><div class="h"><span data-t="parts"></span><span id="partHint"></span></div><table class="parts" id="parts"></table></div>
+   </aside>
+  </div>
+  <div class="tb" id="tb"></div>
+ </div>
+</section>
+
+<div class="more">
+ <section class="card perf" id="perf"></section>
+ <section class="card" id="aaCard" hidden>
+  <div class="ch"><h2 data-t="aaH"></h2><span>SECTION A–A · X = 0</span></div>
+  <div class="aa"><div class="dwg"><img src="assets/flow-cad/section-aa.svg" alt="A–A" id="aaImg"></div>
+   <div><p data-t="aaP2"></p><a class="btn" href="assets/flow-cad/section-aa.svg" download="flow-control-valve_section-A-A.svg" data-t="aaDl"></a></div></div>
+ </section>
+ <section class="card">
+  <div class="ch"><h2 data-t="phH"></h2><span id="phSub"></span></div>
+  <div class="photos" id="photos"></div>
+  <p class="note" id="phNote"></p>
+ </section>
+</div>
+<footer><span data-t="foot"></span><span id="copy"></span></footer>
+<div class="lb" id="lb"><img alt=""></div>
+
+<script type="module">
+import * as T from './assets/three.r160.min.js';
+import {OrbitControls} from './assets/OrbitControls.js';
+import {buildPhotoProduct} from './src/photo-products.js';
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const Q=new URLSearchParams(location.search);
+if(Q.get('embed')==='1'){document.documentElement.classList.add('embed');if(Q.get('tabs')==='1')document.documentElement.classList.add('withtabs')}
+const NL=(navigator.languages&&navigator.languages[0]||navigator.language||'en').toLowerCase();
+let lang=['zh','en','ru'].includes(Q.get('lang'))?Q.get('lang'):NL.startsWith('zh')?'zh':NL.startsWith('ru')?'ru':'en';
+let pid=['balance','dp','flow'].includes(Q.get('product'))?Q.get('product'):'balance';
+
+/* ---------- copy. Technical values: manufacturer's catalogue as verified in the EN master v11 (2026-10-17). No nameplate claims, no CE. ---------- */
+const L={
+zh:{brand:'河北平衡阀门制造有限公司',sub:'产品三维技术图册',sys:'系统应用方案',hint:'拖动旋转 · 滚轮缩放 · 点击部件查看',
+ mExt:'外观',mSec:'剖面 A–A',vIso:'轴测',vFront:'正视',vSide:'侧视',vTop:'俯视',
+ tBl:'部件编号',tSpin:'自动旋转',tReset:'复位',tFs:'全屏',
+ parts:'部件',basis:'三维模型',cat:'样本技术参数',dim:'DN50 外形尺寸',dimAll:'全部口径（样本）',test:'样品压力试验',qual:'资质',
+ k:{type:'类型',dn:'口径',pn:'公称压力',t:'介质温度',read:'开度显示',body:'阀体材料',trim:'内件 / 密封',char:'流量特性',acc:'控制精度',set:'压差设定范围',ver:'型式',dpv:'阀门工作压差',geo:'几何',shown:'所示规格',sec:'剖面',env:'外形包络',plane:'剖切平面',std:'标准',sample:'送检样品',shell:'壳体试验',seat:'密封试验',rep:'报告'},
+ v:{photoGeo:'实物照片重建（比例推定）',noSec:'无（照片仅反映外部）',cadGeo:'STEP CAD，20 个实体',plane:'A–A，X = 0',pass:'合格',flanged:'法兰'},
+ geoPhoto:'照片重建',geoCad:'CAD 实体',scale:'NTS 不按比例',sheet:'页',
+ tb:{title:'图名',model:'型号',view:'视图',scale:'比例',geo:'几何',sheet:'页'},
+ views:{iso:'轴测图',front:'正视图',side:'侧视图',top:'俯视图',sec:'中心剖面 A–A'},
+ inSec:'剖面可见',extOnly:'外观',
+ loading:'正在载入模型',fail:'模型未能载入，请刷新重试。',noGL:'当前浏览器不支持 WebGL。',
+ aaH:'中心剖面 A–A · 二维图',aaP1:'由 CAD 几何在 X = 0 平面截交生成：剖面线表示截面，颜色只用于区分零件；未在该平面相交的结构不填充。',aaP2:'与上方三维视图的「剖面 A–A」为同一剖切位置。',aaDl:'下载 SVG',
+ phH:'实物照片',
+ testNote:'依据 GB/T 13927-2022，仅限该送检样品及所列项目；不代表全系列、控制精度或 PN25 认证。',
+ limits:'公称压力与温度范围为系列目录值，不等于任意组合下的许用工况。法兰连接标准、压力—温度额定及目的国准入按订单确认。',
+ qualRows:[['ISO 9001','99225Q00464R0S · 有效期至 2028-07-13（证载）'],['TS','TS2713120-2029 · 中国压力管道金属阀门 B 级']],
+ foot:'技术参数取自厂家样本及第三方检测报告。订货与施工以厂家确认的图纸和合同为准。',
+ flowPh:'产品照片',sameType:'同类产品',
+ P:{
+  balance:{name:'数字锁定平衡阀',model:'SPF45 系列',tab:'SPF45 · DN50',
+
+   spec:[['type','手动平衡阀，机械开度显示与锁定'],['dn','DN32–DN600（法兰）'],['pn','PN16 / PN25'],['t','0–150 °C'],['read','0.1 圈'],['body','球墨铸铁或碳素钢（按版本）'],['trim','不锈钢 / 铜合金；PTFE（按版本）'],['char','近似等百分比（样本）']],
+   dimNote:'SPF45-16 法兰型，单位 mm。D 法兰外径 · D1 螺栓孔中心圆 · D2 密封面直径 · L 结构长度 · H 管道轴线至手轮顶。',
+   parts:['铸造阀体','两端法兰','背面端盖','斜置阀盖','开度刻度与锁定端','红色手轮','铭牌','阀体铸字 DN50 · 16'],
+   photos:['侧视图 A','侧视图 B','手轮端正视图','背面视图','俯视图','铭牌特写']},
+  dp:{name:'自力式压差控制阀',model:'ZTY47 系列（ZY47）',tab:'ZTY47 · DN50',
+
+   spec:[['type','自力式压差控制，无需外部能源'],['dn','DN20–DN700'],['pn','PN16 / PN25'],['t','0–150 °C'],['acc','±7.5 %（样本值）'],['set','供热入户 5–80 kPa；空调 / 换热站 10–200 kPa'],['ver','G：控制下游回路压差，通常装供水管 · H：控制上游回路压差，通常装回水管'],['body','灰铸铁、碳素铸钢、球墨铸铁、不锈钢']],
+   dimNote:'单位 mm；Kv 单位 m³/h（参考水、阀门压差 1 bar）。',
+   parts:['铸造阀体','两端法兰','端盖','圆形控制盖','黄铜接口与调节端','铜导压管与接头','铭牌','阀体铸字 DN50 · 16'],
+   photos:['侧视图 A','侧视图 B','控制端正视图','端盖正视图','俯视图','铭牌特写']},
+  flow:{name:'自力式流量控制阀',model:'ZL-4M 系列（ZL47F）',tab:'ZL-4M · 外观 + 剖面',
+
+   spec:[['type','自力式定流量控制，预设并锁定流量'],['dn','DN20–DN700'],['pn','PN16 / PN25'],['t','0–150 °C'],['acc','≤ 5.5 %（实测，GB/T 29735 要求 ≤ 7 %）'],['dpv','20–600 kPa'],['body','灰铸铁、碳素铸钢、锻压铜合金']],
+   dimNote:'单位 mm；流量范围 m³/h。',
+   parts:{0:'阀体',1:'下部壳体',2:'上部连接件',19:'下盖连接环',15:'上部调节组件外壳',18:'上部杆件',4:'内部筒形件',6:'内部阀芯组件',11:'螺旋弹簧'},
+   photos:['侧视图 A','侧视图 B','调节端正视图','端盖正视图','俯视图','铭牌特写']}
+ }},
+en:{brand:'Hebei Balance Valve Co., Ltd.',sub:'3D PRODUCT TECHNICAL ATLAS',sys:'System applications',hint:'Drag to rotate · scroll to zoom · click a part',
+ mExt:'Exterior',mSec:'Section A–A',vIso:'Iso',vFront:'Front',vSide:'Side',vTop:'Top',
+ tBl:'Part balloons',tSpin:'Auto rotate',tReset:'Reset',tFs:'Fullscreen',
+ parts:'Parts',basis:'3D model',cat:'Catalogue data',dim:'DN50 dimensions',dimAll:'All sizes (catalogue)',test:'Sample pressure test',qual:'Quality & licences',
+ k:{type:'Type',dn:'Sizes',pn:'Nominal pressure',t:'Medium temperature',read:'Opening readout',body:'Body material',trim:'Trim / seal',char:'Flow characteristic',acc:'Control accuracy',set:'Δp setpoint range',ver:'Versions',dpv:'Valve differential pressure',geo:'Geometry',shown:'Size shown',sec:'Section',env:'Envelope',plane:'Section plane',std:'Standard',sample:'Sample',shell:'Shell test',seat:'Seat test',rep:'Report'},
+ v:{photoGeo:'Reconstructed from product photographs (proportions estimated)',noSec:'None (photographs show the exterior only)',cadGeo:'STEP CAD, 20 solids',plane:'A–A at X = 0',pass:'pass',flanged:'flanged'},
+ geoPhoto:'Photo-based',geoCad:'CAD solids',scale:'NTS',sheet:'Sheet',
+ tb:{title:'Title',model:'Model',view:'View',scale:'Scale',geo:'Geometry',sheet:'Sheet'},
+ views:{iso:'Isometric',front:'Front view',side:'Side view',top:'Top view',sec:'Centre section A–A'},
+ inSec:'in section',extOnly:'exterior',
+ loading:'Loading model',fail:'The model could not load. Please refresh.',noGL:'This browser does not support WebGL.',
+ aaH:'Centre section A–A · 2D drawing',aaP1:'Generated by intersecting the CAD geometry with the plane X = 0. Hatching marks cut faces; colours only separate parts. Structures not crossing this plane are not filled.',aaP2:'Same cutting position as “Section A–A” in the 3D view above.',aaDl:'Download SVG',
+ phH:'Product photographs',
+ testNote:'Per GB/T 13927-2022, for the submitted sample and listed tests only. Not a certification of the whole range, of control accuracy or of PN25.',
+ limits:'PN and temperature are catalogue range values, not a combined operating rating. Flange standard, pressure–temperature rating and approvals for the destination country are confirmed per order.',
+ qualRows:[['ISO 9001','99225Q00464R0S · printed expiry 2028-07-13'],['TS (China)','TS2713120-2029 · Class B metallic pressure-piping valves']],
+ foot:'Technical data from the manufacturer’s catalogue and third-party test reports. Drawings and contract confirmed by the manufacturer govern for ordering and installation.',
+ flowPh:'Product photographs',sameType:'Same product type',
+ P:{
+  balance:{name:'Digital lock balancing valve',model:'SPF45 series',tab:'SPF45 · DN50',
+
+   spec:[['type','Manual balancing valve with mechanical opening readout and lock'],['dn','DN32–DN600 (flanged)'],['pn','PN16 / PN25'],['t','0–150 °C'],['read','0.1 turn'],['body','Ductile iron or carbon steel (by version)'],['trim','Stainless steel / copper alloy; PTFE (by version)'],['char','Approx. equal-percentage (catalogue)']],
+   dimNote:'SPF45-16 flanged, mm. D flange OD · D1 bolt circle · D2 raised-face diameter · L face-to-face · H pipe axis to top of handwheel.',
+   parts:['Cast body','End flanges','Rear cover','Inclined bonnet','Setting scale & lock','Handwheel','Nameplate','Cast marking DN50 · 16'],
+   photos:['Side A','Side B','Handwheel end','Rear','Top','Nameplate']},
+  dp:{name:'Self-operated differential pressure control valve',model:'ZTY47 series (ZY47)',tab:'ZTY47 · DN50',
+
+   spec:[['type','Self-operated Δp control, no external power'],['dn','DN20–DN700'],['pn','PN16 / PN25'],['t','0–150 °C'],['acc','±7.5 % (catalogue)'],['set','Building entry (heating) 5–80 kPa; HVAC / substations 10–200 kPa'],['ver','G: controls downstream circuit Δp, usually on supply · H: controls upstream circuit Δp, usually on return'],['body','Grey cast iron, cast carbon steel, ductile iron, stainless steel']],
+   dimNote:'mm; Kv in m³/h (water, 1 bar across the valve).',
+   parts:['Cast body','End flanges','End cover','Round control head','Brass ports & setting end','Copper impulse tube','Nameplate','Cast marking DN50 · 16'],
+   photos:['Side A','Side B','Control end','End cover','Top','Nameplate']},
+  flow:{name:'Self-operated flow control valve',model:'ZL-4M series (ZL47F)',tab:'ZL-4M · exterior + section',
+
+   spec:[['type','Self-operated constant-flow control; flow preset and locked'],['dn','DN20–DN700'],['pn','PN16 / PN25'],['t','0–150 °C'],['acc','≤ 5.5 % (measured; GB/T 29735 limit 7 %)'],['dpv','20–600 kPa'],['body','Grey cast iron, cast carbon steel, forged copper alloy']],
+   dimNote:'mm; flow range in m³/h.',
+   parts:{0:'Body',1:'Lower housing',2:'Upper connector',19:'Lower cover ring',15:'Upper adjustment housing',18:'Upper stem',4:'Inner cylinder',6:'Inner plug assembly',11:'Coil spring'},
+   photos:['Side A','Side B','Adjusting end','End cover','Top','Nameplate']}
+ }},
+ru:{brand:'Hebei Balance Valve Co., Ltd.',sub:'ТЕХНИЧЕСКИЙ 3D-АТЛАС ПРОДУКЦИИ',sys:'Применение в системах',hint:'Вращение — перетаскивание · масштаб — колесо · щелчок по детали',
+ mExt:'Внешний вид',mSec:'Разрез А–А',vIso:'Изометрия',vFront:'Спереди',vSide:'Сбоку',vTop:'Сверху',
+ tBl:'Позиции деталей',tSpin:'Автовращение',tReset:'Сброс',tFs:'Полный экран',
+ parts:'Детали',basis:'3D-модель',cat:'Данные каталога',dim:'Размеры DN50',dimAll:'Все типоразмеры (каталог)',test:'Гидроиспытание образца',qual:'Сертификаты и лицензии',
+ k:{type:'Тип',dn:'Диаметры',pn:'Номинальное давление',t:'Температура среды',read:'Индикация открытия',body:'Материал корпуса',trim:'Внутр. детали / уплотнение',char:'Расходная характеристика',acc:'Точность регулирования',set:'Настройка перепада',ver:'Исполнения',dpv:'Перепад давления на клапане',geo:'Геометрия',shown:'Показанный типоразмер',sec:'Разрез',env:'Габариты',plane:'Плоскость разреза',std:'Стандарт',sample:'Образец',shell:'Прочность корпуса',seat:'Герметичность затвора',rep:'Протокол'},
+ v:{photoGeo:'Восстановлена по фотографиям изделия (пропорции оценочные)',noSec:'Нет (на фото только наружная часть)',cadGeo:'STEP CAD, 20 тел',plane:'А–А, X = 0',pass:'выдержал',flanged:'фланцевый'},
+ geoPhoto:'По фото',geoCad:'Тела CAD',scale:'Без масштаба',sheet:'Лист',
+ tb:{title:'Наименование',model:'Модель',view:'Вид',scale:'Масштаб',geo:'Геометрия',sheet:'Лист'},
+ views:{iso:'Изометрия',front:'Вид спереди',side:'Вид сбоку',top:'Вид сверху',sec:'Центральный разрез А–А'},
+ inSec:'в разрезе',extOnly:'снаружи',
+ loading:'Загрузка модели',fail:'Модель не загрузилась. Обновите страницу.',noGL:'Браузер не поддерживает WebGL.',
+ aaH:'Центральный разрез А–А · 2D-чертёж',aaP1:'Получен пересечением геометрии CAD с плоскостью X = 0. Штриховка — плоскости сечения, цвет только различает детали; конструкции, не пересекающие плоскость, не заполнены.',aaP2:'То же положение разреза, что и «Разрез А–А» в 3D-виде выше.',aaDl:'Скачать SVG',
+ phH:'Фотографии изделия',
+ testNote:'По GB/T 13927-2022, только для представленного образца и перечисленных испытаний. Не подтверждает весь ряд, точность регулирования или PN25.',
+ limits:'PN и температура — значения ряда по каталогу, а не совместный рабочий режим. Стандарт фланцев, P–T характеристика и допуск на рынок страны назначения подтверждаются при заказе.',
+ qualRows:[['ISO 9001','99225Q00464R0S · срок по сертификату до 13.07.2028'],['TS (Китай)','TS2713120-2029 · металлическая арматура трубопроводов под давлением, класс B']],
+ foot:'Технические данные — из каталога завода и протоколов независимых испытаний. Для заказа и монтажа действуют чертежи и договор, подтверждённые заводом.',
+ flowPh:'Фотографии изделия',sameType:'Изделие того же типа',
+ P:{
+  balance:{name:'Балансировочный клапан с фиксацией настройки',model:'Серия SPF45',tab:'SPF45 · DN50',
+
+   spec:[['type','Ручной балансировочный клапан с индикацией и фиксацией открытия'],['dn','DN32–DN600 (фланцевый)'],['pn','PN16 / PN25'],['t','0–150 °C'],['read','0,1 оборота'],['body','Высокопрочный чугун или углеродистая сталь (по исполнению)'],['trim','Нержавеющая сталь / медный сплав; ПТФЭ (по исполнению)'],['char','Близкая к равнопроцентной (по каталогу)']],
+   dimNote:'SPF45-16 фланцевый, мм. D — наружный диаметр фланца · D1 — окружность центров отверстий · D2 — уплотнительная поверхность · L — строительная длина · H — от оси трубопровода до верха маховика.',
+   parts:['Литой корпус','Фланцы','Задняя крышка','Наклонная крышка','Шкала настройки и фиксатор','Маховик','Табличка','Литая маркировка DN50 · 16'],
+   photos:['Сторона A','Сторона B','Со стороны маховика','Сзади','Сверху','Табличка']},
+  dp:{name:'Регулятор перепада давления прямого действия',model:'Серия ZTY47 (ZY47)',tab:'ZTY47 · DN50',
+
+   spec:[['type','Регулятор перепада прямого действия, без внешнего питания'],['dn','DN20–DN700'],['pn','PN16 / PN25'],['t','0–150 °C'],['acc','±7,5 % (по каталогу)'],['set','Вводы в здания 5–80 кПа; кондиционирование / тепловые пункты 10–200 кПа'],['ver','G — перепад в контуре после клапана, обычно на подающем · H — перепад в контуре до клапана, обычно на обратном'],['body','Серый чугун, литая углеродистая сталь, высокопрочный чугун, нержавеющая сталь']],
+   dimNote:'мм; Kv в м³/ч (вода, перепад на клапане 1 бар).',
+   parts:['Литой корпус','Фланцы','Торцевая крышка','Круглая крышка блока управления','Латунные штуцеры и узел настройки','Медная импульсная трубка','Табличка','Литая маркировка DN50 · 16'],
+   photos:['Сторона A','Сторона B','Блок управления','Торцевая крышка','Сверху','Табличка']},
+  flow:{name:'Регулятор расхода прямого действия',model:'Серия ZL-4M (ZL47F)',tab:'ZL-4M · вид + разрез',
+
+   spec:[['type','Регулятор постоянного расхода прямого действия; расход задаётся и фиксируется'],['dn','DN20–DN700'],['pn','PN16 / PN25'],['t','0–150 °C'],['acc','≤ 5,5 % (измерено; допуск GB/T 29735 — 7 %)'],['dpv','20–600 кПа'],['body','Серый чугун, литая углеродистая сталь, кованый медный сплав']],
+   dimNote:'мм; диапазон расхода в м³/ч.',
+   parts:{0:'Корпус',1:'Нижний корпус',2:'Верхняя соединительная деталь',19:'Кольцо нижней крышки',15:'Корпус верхнего узла настройки',18:'Верхний шток',4:'Внутренний цилиндр',6:'Внутренний узел затвора',11:'Винтовая пружина'},
+   photos:['Сторона A','Сторона B','Узел настройки','Торцевая крышка','Сверху','Табличка']}
+ }}
+};
+const t=()=>L[lang];
+const ORDER=['balance','dp','flow'];
+/* catalogue tables (EN master v11; doubtful source rows withheld there and here) */
+const DIM={
+ balance:{head:['DN','D','D1','D2','L','H'],rows:[[32,140,100,76,180,130],[40,150,110,84,200,140],[50,165,125,102,230,195],[65,185,145,122,290,220],[80,200,160,130,310,230],[100,220,180,158,350,260],[125,250,210,184,400,290],[150,285,240,212,480,330],[200,340,295,268,495,530],[250,405,355,320,622,560],[300,460,410,370,698,590],[350,520,470,435,787,780],[400,580,525,485,914,830],[500,705,650,608,978,880],[600,840,770,718,1295,965]],hi:50},
+ dp:{head:['DN','L','H','Kv'],rows:[[20,90,125,'0.07–5.4'],[25,110,128,'0.1–8.5'],[32,180,270,'0.3–13.2'],[40,200,280,'0.5–25'],[50,230,219,'0.7–39'],[65,290,254,'1.2–58.4'],[80,310,279,'1.8–80.4'],[100,350,287,'3.0–118'],[150,480,347,'8.0–285'],[200,495,720,'10–603'],[250,622,790,'20–901'],[300,698,873,'25–1390'],[350,787,923,'30–1740'],[400,978,935,'35–2800'],[450,978,1030,'40–3600'],[500,1016,1025,'45–4400'],[600,1295,1310,'55–6400'],[700,1448,1407,'70–8200']],hi:50},
+ flow:{head:['DN','L','Q m³/h'],rows:[[20,110,'0.1–1.5'],[25,125,'0.2–2'],[32,180,'0.5–4'],[40,200,'1–6'],[50,230,'2–10'],[65,290,'3–15'],[80,310,'5–25'],[100,350,'10–35'],[125,400,'15–50'],[150,480,'20–80'],[200,495,'40–160'],[250,622,'75–300'],[300,698,'100–450'],[350,787,'200–650'],[400,978,'250–900'],[450,978,'280–1100'],[500,1016,'320–1400'],[600,1295,'380–1750'],[700,1448,'450–1900']],hi:null}
+};
+/* third-party test reports, Jianke EET Co., Ltd. (National Center of Quality Inspection and Testing
+   for Air Conditioning Equipment, CNAS L1045), report date 2026-11-25, samples DN50 PN16 */
+const REP={
+ balance:{no:'NCSA-2026HF-0001',std:'GB/T 28636-2012',date:'2026-11-09',
+  name:{zh:'《采暖与空调系统水力平衡阀》',en:' (hydraulic balancing valves for heating and air conditioning)',ru:' (балансировочные клапаны для отопления и кондиционирования)'},
+  items:{zh:[['外观和动作','开度数字显示 1/10 圈，关闭归零，开度限位需专用工具'],['阀体强度','2.4 MPa · 15 s，无损伤、无渗漏'],['上密封','1.8 MPa · 15 s，无可见渗漏'],['密封性能','1.8 MPa · 15 s，无渗漏'],['最大流通能力','偏差 0.2 %（要求 ≤ ±10 %）'],['流量调节性能','20 / 50 / 80 % 开度：28.7 / 62.7 / 88.0 % Kvs'],['回差','0.6 %（要求 ≤ 10 %）']],
+   en:[['Appearance & operation','Digital opening readout 0.1 turn, zero when closed, limit stop set with a special tool'],['Body strength','2.4 MPa · 15 s, no damage or leakage'],['Stem seal','1.8 MPa · 15 s, no visible leakage'],['Seat tightness','1.8 MPa · 15 s, no leakage'],['Maximum flow capacity','Deviation 0.2 % (limit ±10 %)'],['Flow regulation','At 20 / 50 / 80 % opening: 28.7 / 62.7 / 88.0 % of Kvs'],['Hysteresis','0.6 % (limit ≤ 10 %)']],
+   ru:[['Внешний вид и работа','Цифровая индикация открытия 0,1 оборота, ноль в закрытом положении, ограничитель открытия — только спецключом'],['Прочность корпуса','2,4 МПа · 15 с, без повреждений и протечек'],['Уплотнение штока','1,8 МПа · 15 с, без видимых протечек'],['Герметичность затвора','1,8 МПа · 15 с, без протечек'],['Макс. пропускная способность','Отклонение 0,2 % (допуск ±10 %)'],['Регулировочная характеристика','При открытии 20 / 50 / 80 %: 28,7 / 62,7 / 88,0 % Kvs'],['Гистерезис','0,6 % (допуск ≤ 10 %)']]}},
+ flow:{no:'NCSA-2026HF-0002',std:'GB/T 29735-2013',date:'2026-11-09',
+  name:{zh:'《采暖空调用自力式流量控制阀》',en:' (self-operated flow control valves for heating and air conditioning)',ru:' (регуляторы расхода прямого действия для отопления и кондиционирования)'},
+  items:{zh:[['外观','合格'],['阀体强度和密封','2.4 MPa · 15 s，无损伤、无渗漏'],['流量控制精确性','最大相对误差 4.4 / 5.5 / 5.5 %（要求 ≤ 7 %）']],
+   en:[['Appearance','Conforms'],['Body strength & tightness','2.4 MPa · 15 s, no damage or leakage'],['Flow control accuracy','Max. deviation 4.4 / 5.5 / 5.5 % (limit ≤ 7 %)']],
+   ru:[['Внешний вид','Соответствует'],['Прочность и герметичность корпуса','2,4 МПа · 15 с, без повреждений и протечек'],['Точность поддержания расхода','Макс. отклонение 4,4 / 5,5 / 5,5 % (допуск ≤ 7 %)']]}},
+ dp:{no:'NCSA-2026HF-0003',std:'JG/T 383-2012',date:'2026-11-10',
+  name:{zh:'《采暖空调用自力式压差控制阀》',en:' (self-operated differential pressure control valves for heating and air conditioning)',ru:' (регуляторы перепада давления прямого действия для отопления и кондиционирования)'},
+  items:{zh:[['外观','合格；导压管及压差调节装置为铜制件'],['阀体强度和密封','2.4 MPa · 15 s，无损伤、无渗漏']],
+   en:[['Appearance','Conforms; impulse tube and Δp setting device in copper alloy'],['Body strength & tightness','2.4 MPa · 15 s, no damage or leakage']],
+   ru:[['Внешний вид','Соответствует; импульсная трубка и узел настройки перепада — медный сплав'],['Прочность и герметичность корпуса','2,4 МПа · 15 с, без повреждений и протечек']]}}
+};
+const REPX={
+ zh:{h:'第三方检测报告',lab:'建科环能科技有限公司（国家空调设备质量检验检测中心）· CNAS L1045',std:'检测依据',sample:'样品',date:'检测日期',all:n=>`共 ${n} 项，全部合格`,
+  kvH:'Kv 曲线 · 实测',kvX:'相对开度 %',kvY:'Kv  m³/h',kvM:'实测 Kv',kvB:'GB/T 28636 允许范围',kvR:'回程 50 %（回差 0.6 %）',kvCols:['开度 %','压差 kPa','流量 m³/h','Kv m³/h','% Kvs'],
+  flH:'流量—压差特性 · 实测',flX:'阀门工作压差 kPa',flY:'流量 m³/h',dial:'刻度',set:'设定',avg:'均值',dev:'最大误差',flCols:['刻度','设定 m³/h','实测均值 m³/h','最大误差']},
+ en:{h:'Third-party test report',lab:'Jianke EET Co., Ltd. — National Center of Quality Inspection and Testing for Air Conditioning Equipment · CNAS L1045',std:'Standard',sample:'Sample',date:'Test date',all:n=>`${n} items, all passed`,
+  kvH:'Kv curve · measured',kvX:'Relative opening, %',kvY:'Kv, m³/h',kvM:'Measured Kv',kvB:'GB/T 28636 permitted range',kvR:'50 % on return (hysteresis 0.6 %)',kvCols:['Opening %','Δp kPa','Flow m³/h','Kv m³/h','% Kvs'],
+  flH:'Flow vs differential pressure · measured',flX:'Valve differential, kPa',flY:'Flow, m³/h',dial:'Dial',set:'set',avg:'mean',dev:'max. dev.',flCols:['Dial','Set m³/h','Measured mean m³/h','Max. deviation']},
+ ru:{h:'Протокол независимых испытаний',lab:'Jianke EET Co., Ltd. — Национальный центр контроля качества и испытаний оборудования кондиционирования · CNAS L1045',std:'Методика',sample:'Образец',date:'Дата испытаний',all:n=>`${n} пунктов, все соответствуют`,
+  kvH:'Кривая Kv · измерено',kvX:'Относительное открытие, %',kvY:'Kv, м³/ч',kvM:'Измеренный Kv',kvB:'Допуск GB/T 28636',kvR:'50 % на обратном ходе (гистерезис 0,6 %)',kvCols:['Открытие %','Δp кПа','Расход м³/ч','Kv м³/ч','% Kvs'],
+  flH:'Расход в зависимости от перепада · измерено',flX:'Перепад на клапане, кПа',flY:'Расход, м³/ч',dial:'Шкала',set:'уставка',avg:'среднее',dev:'макс. откл.',flCols:['Шкала','Уставка м³/ч','Среднее м³/ч','Макс. откл.']}
+};
+/* NCSA-2026HF-0001 p.3: opening %, Δp kPa, flow m³/h, Kv m³/h, % of Kvs */
+const KV={kvs:50.092,pts:[[20,100.1,14.415,14.397,28.7],[50,99.7,31.372,31.397,62.7],[80,99.7,44.027,44.061,88.0],[100,101.0,50.378,50.092,100]],ret:[50,100.1,31.741,31.702],
+ band:[[20,5,30],[50,20,65],[80,60,90]]};
+/* NCSA-2026HF-0002 p.3-5: dial, set m³/h, mean, max deviation %, points [Δp MPa, flow m³/h] in test order */
+const FL=[
+ [34,10,10.267,4.4,[[0.0305,9.965],[0.1002,10.587],[0.1697,10.592],[0.2406,10.287],[0.3015,10.036],[0.3022,10.053],[0.2403,10.264],[0.1711,10.517],[0.1001,10.554],[0.0314,9.816]]],
+ [17,6,6.152,5.5,[[0.0298,6.153],[0.1009,6.307],[0.1713,6.387],[0.2415,5.987],[0.3007,5.854],[0.3015,5.812],[0.2412,5.947],[0.1713,6.332],[0.1012,6.463],[0.0332,6.276]]],
+ [3,2,2.340,5.5,[[0.0308,2.244],[0.1006,2.425],[0.1711,2.468],[0.2412,2.318],[0.3004,2.298],[0.3008,2.262],[0.2406,2.251],[0.1709,2.419],[0.1011,2.462],[0.0312,2.256]]]];
+const SER=['#257de0','#f47230','#00b894'];
+const PERFX={
+ zh:{h:'性能曲线与第三方检测',go:{balance:'Kv 曲线与检测报告',flow:'流量曲线与检测报告',dp:'第三方检测报告'}},
+ en:{h:'Performance & third-party test',go:{balance:'Kv curve & test report',flow:'Flow curve & test report',dp:'Third-party test report'}},
+ ru:{h:'Характеристики и независимые испытания',go:{balance:'Кривая Kv и протокол испытаний',flow:'Кривая расхода и протокол испытаний',dp:'Протокол независимых испытаний'}}};
+/* headline figures, all taken from the NCSA-2026HF reports */
+const STATS={
+ balance:{zh:[['实测 Kvs','50.09 m³/h'],['最大流通能力偏差','0.2 %'],['回差','0.6 %'],['检测项目','7 / 7 合格']],
+  en:[['Measured Kvs','50.09 m³/h'],['Max. flow capacity deviation','0.2 %'],['Hysteresis','0.6 %'],['Test items','7 / 7 passed']],
+  ru:[['Измеренный Kvs','50,09 м³/ч'],['Отклонение макс. пропускной способности','0,2 %'],['Гистерезис','0,6 %'],['Пункты испытаний','7 / 7 соответствуют']]},
+ flow:{zh:[['流量控制误差','≤ 5.5 %'],['实测压差范围','30–300 kPa'],['设定档位','3 档 · 30 点'],['检测项目','3 / 3 合格']],
+  en:[['Flow control deviation','≤ 5.5 %'],['Tested differential','30–300 kPa'],['Settings tested','3 · 30 points'],['Test items','3 / 3 passed']],
+  ru:[['Отклонение расхода','≤ 5,5 %'],['Испытанный перепад','30–300 кПа'],['Настройки','3 · 30 точек'],['Пункты испытаний','3 / 3 соответствуют']]},
+ dp:{zh:[['阀体强度与密封','2.4 MPa · 15 s'],['检测依据','JG/T 383-2012'],['检测项目','2 / 2 合格']],
+  en:[['Body strength & tightness','2.4 MPa · 15 s'],['Standard','JG/T 383-2012'],['Test items','2 / 2 passed']],
+  ru:[['Прочность и герметичность','2,4 МПа · 15 с'],['Методика','JG/T 383-2012'],['Пункты испытаний','2 / 2 соответствуют']]}};
+function axes(W,H,m,xs,ys,xt,yt,xl,yl){let g='';
+ yt.forEach(v=>{const y=ys(v);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" class="gl"/><text x="${m.l-8}" y="${y}" class="ty">${num(String(v))}</text>`});
+ xt.forEach(v=>{const x=xs(v);g+=`<line x1="${x}" x2="${x}" y1="${H-m.b}" y2="${H-m.b+4}" class="ax"/><text x="${x}" y="${H-m.b+18}" class="tx">${v}</text>`});
+ g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" class="ax"/>`;
+ g+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" class="al">${xl}</text><text x="${m.l}" y="12" class="al" text-anchor="start">${yl}</text>`;return g}
+function kvSvg(W){const X=REPX[lang],H=W<520?260:330,m={l:42,r:20,t:30,b:44};
+ const xs=v=>m.l+v/100*(W-m.l-m.r),ys=v=>H-m.b-v/55*(H-m.t-m.b),bw=W<520?14:20;let g=axes(W,H,m,xs,ys,[0,20,40,60,80,100],[0,10,20,30,40,50],X.kvX,X.kvY);
+ KV.band.forEach(([o,lo,hi])=>{const x=xs(o),y1=ys(hi/100*KV.kvs),y2=ys(lo/100*KV.kvs);g+=`<rect x="${x-bw/2}" y="${y1}" width="${bw}" height="${y2-y1}" class="band" rx="3"/>`});
+ g+=`<polyline points="${KV.pts.map(p=>xs(p[0])+','+ys(p[3])).join(' ')}" fill="none" stroke="${SER[0]}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>`;
+ const r=KV.ret;g+=`<circle cx="${xs(r[0])}" cy="${ys(r[3])}" r="7" fill="#fff" stroke="${SER[1]}" stroke-width="2"/>`;
+ KV.pts.forEach(p=>{g+=`<circle cx="${xs(p[0])}" cy="${ys(p[3])}" r="5" fill="${SER[0]}" stroke="#fff" stroke-width="2"/>`});
+ KV.pts.slice(0,3).forEach(p=>{g+=`<text x="${xs(p[0])+(W<520?9:13)}" y="${ys(p[3])+4}" class="vl">${num(p[3].toFixed(1))}</text>`});
+ g+=`<text x="${xs(100)-10}" y="${ys(KV.pts[3][3])-12}" class="dl" text-anchor="end">Kvs ${num('50.09')}</text>`;
+ KV.pts.forEach(p=>{g+=`<circle class="hit" cx="${xs(p[0])}" cy="${ys(p[3])}" r="14" data-tip="${p[0]} % · Kv ${num(p[3].toFixed(3))} m³/h · ${num(p[4].toFixed(1))} % Kvs"/>`});
+ g+=`<circle class="hit" cx="${xs(r[0])+10}" cy="${ys(r[3])+2}" r="8" data-tip="${X.kvR} · Kv ${num(r[3].toFixed(3))} m³/h"/>`;
+ KV.band.forEach(([o,lo,hi])=>{g+=`<rect class="hit" x="${xs(o)-bw/2}" y="${ys(hi/100*KV.kvs)}" width="${bw}" height="${ys(lo/100*KV.kvs)-ys(hi/100*KV.kvs)}" data-tip="${o} %: ${lo}–${hi} % Kvs"/>`});
+ return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${X.kvH}">${g}</svg>`}
+function flSvg(W){const X=REPX[lang],H=W<520?260:330,m={l:42,r:54,t:30,b:44};
+ const xs=v=>m.l+v/320*(W-m.l-m.r),ys=v=>H-m.b-v/12*(H-m.t-m.b);let g=axes(W,H,m,xs,ys,[0,50,100,150,200,250,300],[0,2,4,6,8,10,12],X.flX,X.flY);
+ FL.forEach(([d,s,avg],i)=>{g+=`<line x1="${xs(25)}" x2="${xs(310)}" y1="${ys(avg)}" y2="${ys(avg)}" stroke="${SER[i]}" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${xs(310)+8}" y="${ys(avg)}" class="dl" dominant-baseline="central">${num(avg.toFixed(2))}</text>`});
+ FL.forEach(([d,s,avg,dev,pts],i)=>pts.forEach(([dp,q])=>{g+=`<circle cx="${xs(dp*1000)}" cy="${ys(q)}" r="4.5" fill="${SER[i]}" stroke="#fff" stroke-width="2"/>`}));
+ FL.forEach(([d,s,avg,dev,pts],i)=>pts.forEach(([dp,q])=>{g+=`<circle class="hit" cx="${xs(dp*1000)}" cy="${ys(q)}" r="10" data-tip="${X.dial} ${d} · ${num((dp*1000).toFixed(1))} kPa · ${num(q.toFixed(3))} m³/h"/>`}));
+ return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${X.flH}">${g}</svg>`}
+function bindTips(c){const tip=c.querySelector('.ctip');
+ c.querySelectorAll('.hit').forEach(h=>{h.addEventListener('pointerenter',()=>{const b=h.getBoundingClientRect(),cb=c.getBoundingClientRect();tip.textContent=h.dataset.tip;
+   let x=b.left+b.width/2-cb.left;tip.style.display='block';const tw=tip.offsetWidth;x=Math.max(tw/2,Math.min(cb.width-tw/2,x));tip.style.left=x+'px';tip.style.top=(b.top-cb.top)+'px'});
+  h.addEventListener('pointerleave',()=>{tip.style.display='none'})})}
+let chartW=0;
+function drawChart(force){const c=$('#perfChart');if(!c)return;const W=Math.round(c.clientWidth);if(!W||(!force&&W===chartW))return;chartW=W;
+ c.querySelector('.cv').innerHTML=pid==='balance'?kvSvg(W):flSvg(W);bindTips(c)}
+function renderPerf(){const x=t(),R=REP[pid],X=REPX[lang],PX=PERFX[lang],it=R.items[lang];let chart='';
+ if(pid==='balance'){
+  const lg=`<div class="lg"><span><i style="background:${SER[0]}"></i>${X.kvM}</span><span><i class="o" style="border-color:${SER[1]}"></i>${X.kvR}</span><span><i class="b"></i>${X.kvB}</span></div>`;
+  const r=KV.ret,tb=`<table class="dim"><thead><tr>${X.kvCols.map(c=>`<th>${num(c)}</th>`).join('')}</tr></thead><tbody>${KV.pts.map(p=>`<tr>${p.map((c,j)=>`<td>${num(j===0?String(c):c.toFixed([0,1,3,3,1][j]))}</td>`).join('')}</tr>`).join('')}<tr><td>50 ↩</td>${r.slice(1).map((c,j)=>`<td>${num(c.toFixed([1,3,3][j]))}</td>`).join('')}<td>—</td></tr></tbody></table>`;
+  chart=`<div class="pchart"><div class="h"><span>${X.kvH}</span><span>DN50 · PN16</span></div>${lg}<div class="chart" id="perfChart"><div class="cv"></div><div class="ctip"></div></div>${tb}</div>`}
+ else if(pid==='flow'){
+  const lg=`<div class="lg">${FL.map(([d,s],i)=>`<span><i style="background:${SER[i]}"></i>${X.dial} ${d} · ${X.set} ${num(String(s))} m³/h</span>`).join('')}</div>`;
+  const tb=`<table class="dim"><thead><tr>${X.flCols.map(c=>`<th>${num(c)}</th>`).join('')}</tr></thead><tbody>${FL.map(([d,s,avg,dev])=>`<tr><td>${d}</td><td>${num(String(s))}</td><td>${num(avg.toFixed(3))}</td><td>${num(String(dev))} %</td></tr>`).join('')}</tbody></table>`;
+  chart=`<div class="pchart"><div class="h"><span>${X.flH}</span><span>DN50 · PN16</span></div>${lg}<div class="chart" id="perfChart"><div class="cv"></div><div class="ctip"></div></div>${tb}</div>`}
+ const rep=`<div class="prep"><div class="h"><span>${X.h}</span><span>${R.no}</span></div><p class="lab">${X.lab}</p><table class="kv">${kvRows([[X.std,R.std+R.name[lang]],[X.sample,'DN50 · PN16'],[X.date,R.date]])}</table>
+  <table class="kv rep">${it.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td><td class="ok">✓</td></tr>`).join('')}</table><p class="allok">${X.all(it.length)}</p></div>`;
+ const qual=`<div class="pqual"><div class="h"><span>${x.qual}</span></div><table class="kv">${x.qualRows.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></div>`;
+ $('#perf').innerHTML=`<div class="ch"><h2>${PX.h}</h2><span>${R.no}</span></div><div class="stats n${STATS[pid][lang].length}">${STATS[pid][lang].map(([a,b])=>`<div><small>${a}</small><b>${num(b).replace(/(\d) /g,'$1\u00a0')}</b></div>`).join('')}</div><div class="pgrid${chart?'':' nochart'}">${chart}<div class="pside">${rep}${qual}</div></div>`;
+ drawChart(true)}
+function goPerf(){const el=$('#perf');if(document.documentElement.classList.contains('embed')&&parent!==window)parent.postMessage({type:'valve-atlas:scroll',y:el.offsetTop},location.origin);else el.scrollIntoView({behavior:'smooth',block:'start'})}
+if('ResizeObserver' in window)addEventListener('load',()=>{const o=new ResizeObserver(()=>drawChart(false));o.observe($('#perf'))});
+const num=s=>lang==='ru'?String(s).replace(/(\d)\.(\d)/g,'$1,$2').replace('m³/h','м³/ч').replace(/MPa/g,'МПа').replace(/ s\b/g,' с'):String(s);
+const FLOW_ORDER=[0,1,2,19,15,18,4,6,11];
+const FLOW_EXT=new Set([0,1,2,19,15,18]);
+
+/* ---------- static UI ---------- */
+function zones(){
+ const z=$('#zones'),W=8,H=6;let h='';
+ for(let i=0;i<W;i++){const l=(i+.5)/W*100;h+=`<span style="left:calc(22px + (100% - 44px)*${(i+.5)/W});top:0;width:20px;height:22px;transform:translateX(-50%)">${i+1}</span><span style="left:calc(22px + (100% - 44px)*${(i+.5)/W});bottom:0;width:20px;height:22px;transform:translateX(-50%)">${i+1}</span>`;if(i)h+=`<i style="left:calc(22px + (100% - 44px)*${i/W});top:0;width:1px;height:8px"></i><i style="left:calc(22px + (100% - 44px)*${i/W});bottom:0;width:1px;height:8px"></i>`}
+ for(let j=0;j<H;j++){const c='ABCDEF'[j];h+=`<span style="top:calc(22px + (100% - 44px)*${(j+.5)/H});left:0;width:22px;height:20px;transform:translateY(-50%)">${c}</span><span style="top:calc(22px + (100% - 44px)*${(j+.5)/H});right:0;width:22px;height:20px;transform:translateY(-50%)">${c}</span>`;if(j)h+=`<i style="top:calc(22px + (100% - 44px)*${j/H});left:0;height:1px;width:8px"></i><i style="top:calc(22px + (100% - 44px)*${j/H});right:0;height:1px;width:8px"></i>`}
+ z.innerHTML=h;
+}
+function partsList(){
+ const P=t().P[pid];
+ if(pid==='flow')return FLOW_ORDER.map(id=>({id,name:P.parts[id],tag:FLOW_EXT.has(id)?t().extOnly+' · '+t().inSec:t().inSec}));
+ return P.parts.map((name,id)=>({id,name,tag:''}));
+}
+function kvRows(rows){const k=t().k;return rows.map(([a,b])=>`<tr><td>${k[a]||a}</td><td>${num(b)}</td></tr>`).join('')}
+function dimTable(all){
+ const d=DIM[pid],rows=all?d.rows:d.rows.filter(r=>r[0]===d.hi),head=d.head.map(h=>num(h));
+ return `<table class="dim"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr${all&&r[0]===d.hi?' class="hi"':''}>${r.map(c=>`<td>${num(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function renderData(){
+ const x=t(),P=x.P[pid],d=DIM[pid];
+ let h=`<div class="h"><span>${x.cat}</span><span>${P.model}</span></div><table class="kv">${kvRows(P.spec)}</table>`;
+ if(d.hi)h+=`<div class="h sub"><span>${x.dim}</span></div>${dimTable(false)}`;
+ h+=`<details class="all"${d.hi?'':' open'}><summary>${x.dimAll}</summary>${dimTable(true)}</details><p class="note">${P.dimNote}</p>`;
+ h=h.replace('</table>',`</table><button class="gop" id="goPerf">${PERFX[lang].go[pid]}<i>↓</i></button>`);
+ $('#dataBlk').innerHTML=h;$('#goPerf').onclick=goPerf;
+ renderPerf();
+}
+function renderUI(){
+ const x=t(),P=x.P[pid],no=ORDER.indexOf(pid)+1;
+ document.documentElement.lang={zh:'zh-CN',en:'en',ru:'ru'}[lang];
+ document.title=P.name+' · '+P.model+' · '+x.brand;
+ $$('[data-t]').forEach(el=>{const v=x[el.dataset.t];if(typeof v==='string')el.textContent=v});
+ $$('.seg [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ $('#tabs').innerHTML=ORDER.map((id,i)=>`<button class="tab" data-p="${id}" aria-pressed="${id===pid}"><span class="n">0${i+1}</span><b>${x.P[id].name}</b><small>${x.P[id].tab}</small></button>`).join('');
+ $$('#tabs .tab').forEach(b=>b.onclick=()=>selectProduct(b.dataset.p));
+ $('[data-mode=ext]').textContent=x.mExt;$('[data-mode=sec]').textContent=x.mSec;$('#modeGrp').hidden=pid!=='flow';
+ for(const [v,k] of [['iso','vIso'],['front','vFront'],['side','vSide'],['top','vTop']])$(`[data-view=${v}]`).textContent=x[k];
+ $('#blBtn').title=x.tBl;$('#spinBtn').title=x.tSpin;$('#resetBtn').title=x.tReset;$('#fsBtn').title=x.tFs;
+ $('#pNo').textContent=`${x.sheet} 0${no} / 03`;$('#pGeo').textContent='';
+ $('#pName').textContent=P.name;$('#pModel').textContent=P.model;
+ renderData();
+ $('#parts').innerHTML=`<thead><tr><th>NO.</th><th>${x.parts.toUpperCase?x.parts:''}</th><th></th></tr></thead><tbody>`+partsList().map((p,i)=>`<tr data-id="${p.id}"><td><span class="no">${i+1}</span></td><td>${p.name}</td><td>${p.tag}</td></tr>`).join('')+'</tbody>';
+ $$('#parts tbody tr').forEach(r=>r.onclick=()=>select(+r.dataset.id===selected?null:+r.dataset.id));
+
+ $('#photos').innerHTML=P.photos.map((c,i)=>`<figure data-src="assets/photos/${pid}-${i+1}.jpg"><img src="assets/photos/${pid}-${i+1}.jpg" alt="${P.name} · ${c}" loading="lazy"><figcaption><span class="mono">0${i+1}</span>${c}</figcaption></figure>`).join('');
+ $$('#photos figure').forEach(f=>f.onclick=()=>{$('#lb img').src=f.dataset.src;if(document.documentElement.classList.contains('embed'))$('#lb').style.top=Math.max(0,f.closest('.card').offsetTop-80)+'px';$('#lb').classList.add('on')});
+ $('#phSub').textContent=pid==='flow'?x.sameType:P.tab;$('#phNote').textContent=pid==='flow'?x.flowPh:'';$('#copy').textContent='© '+x.brand;
+ $('#aaCard').hidden=pid!=='flow';
+ const q='?lang='+lang;$('#home').href='../index.html'+q;$('#sysLink').href='../index.html'+q;
+ $('#load').textContent=x.loading+' …';
+ updateLabels();markSel();
+}
+function updateLabels(){
+ const x=t();$('#vName').textContent=(mode==='sec'?x.views.sec:x.views[view]||x.views.iso).toUpperCase();$('#vSub').textContent=x.scale;
+ $$('#modeGrp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ $$('#viewGrp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+ const P=x.P[pid];
+ $('#tb').innerHTML=[[x.tb.title,P.name],[x.tb.model,P.model],[x.tb.view,mode==='sec'?'A–A':x.views[view]],[x.tb.scale,'NTS'],[x.tb.sheet,`0${ORDER.indexOf(pid)+1} / 03`]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')+`<div class="co"><small>${lang==='zh'?'制造商':lang==='ru'?'Изготовитель':'Manufacturer'}</small><b>${x.brand}</b></div>`;
+ $('#partHint').textContent=pid==='flow'&&mode==='ext'?'':'';
+}
+
+/* ---------- 3D ---------- */
+const vp=$('#vp'),canvas=$('#gl'),ov=$('#ov');
+let renderer,scene,camera,controls,rig;let mode='ext',view='iso',selected=null,motion=null,cutMotion=null,cutAmount=0,dirty=true,showBl=true;
+const photo={},photoP={};let flowReady=false,flowP=null;
+const roots={},flowMats=new Map(),flowSecMesh={},flowBox=new T.Box3();
+const cutPlane=new T.Plane(new T.Vector3(0,0,-1),1.6);
+const DIRS={balance:[-.75,.28,1.18],dp:[-1.45,.28,1.0],flow:[.38,.25,1]};
+const FLOW_MK={ext:{0:[-.74,.35,1.05],15:[.02,2.02,.57],1:[.02,-2.08,1.04]},sec:{0:[-1.22,.09,.025],4:[.42,-.46,.025],11:[.31,-2.19,.025],18:[.05,1.34,.025]}};
+const flowSecAnchor={},flowFit={};
+function fitPoints(root){
+ rig.updateMatrixWorld(true);const inv=rig.matrixWorld.clone().invert(),pts=[];
+ root.traverse(o=>{if(!o.isMesh)return;const g=o.geometry;g.computeBoundingBox();const b=g.boundingBox,m=inv.clone().multiply(o.matrixWorld);
+  for(const x of[b.min.x,b.max.x])for(const y of[b.min.y,b.max.y])for(const z of[b.min.z,b.max.z])pts.push(new T.Vector3(x,y,z).applyMatrix4(m))});
+ return pts;
+}
+// showroom: the flow valve rests tilted on wide screens and turns upright for the section
+const baseRot=()=>vp.clientWidth<700?-.18:-1.17;
+
+function flowMaterial(id,cap,sheet){ // identical colours and hatch to the showroom section
+ const key=id+':'+cap;if(flowMats.has(key))return flowMats.get(key);
+ let color,metalness,roughness;
+ if(cap){color=id===0?0xd2ad76:id===1?0x939ea9:[0xa8b4c1,0x8babbf,0xc09e70][id%3];metalness=.18;roughness=.65}
+ else if([0,1,2,19].includes(id)){color=0x064cc8;metalness=.14;roughness=.3}
+ else if([5,9,10,17].includes(id)||sheet){color=0x484b50;metalness=.18;roughness=.62}
+ else{color=0xbfc7ce;metalness=.94;roughness=.2}
+ const painted=[0,1,2,19].includes(id)&&!cap;
+ const m=new T.MeshPhysicalMaterial({color,metalness,roughness,clearcoat:painted?.55:cap?0:.2,clearcoatRoughness:painted?.18:.25,envMapIntensity:cap?.65:1.25,side:T.DoubleSide,clippingPlanes:[cutPlane],polygonOffset:sheet,polygonOffsetFactor:sheet?-1:0});
+ if(cap){m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vCutUV;').replace('#include <begin_vertex>','#include <begin_vertex>\nvCutUV=position.xy;');sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vCutUV;').replace('#include <color_fragment>',`#include <color_fragment>
+  float hatchCoord=(vCutUV.x+vCutUV.y)*14.0;float hatchWidth=max(fwidth(hatchCoord),0.04);float hatch=1.0-smoothstep(0.07,0.07+hatchWidth,abs(fract(hatchCoord)-0.5));diffuseColor.rgb*=1.0-hatch*0.24;`)};m.customProgramCacheKey=()=>'cad-cut-hatch-v1'}
+ flowMats.set(key,m);return m;
+}
+async function loadFlow(){
+ if(flowReady)return;if(flowP)return flowP;
+ return flowP=(async()=>{
+  const man=await (await fetch('assets/flow-cad/model.json')).json();let bin=null;
+  if(typeof DecompressionStream==='function'){try{const r=await fetch('assets/flow-cad/'+man.binary+'.gz');if(r.ok){const b=await r.arrayBuffer(),s=new Uint8Array(b,0,2);bin=s[0]===31&&s[1]===139?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():b}}catch(_){bin=null}}
+  if(!bin){const r=await fetch('assets/flow-cad/'+man.binary);if(!r.ok)throw Error('mesh '+r.status);bin=await r.arrayBuffer()}
+  for(const e of man.entries){
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(bin,e.offset,e.vertices*3),3));
+   if(e.normalOffset!==undefined)g.setAttribute('normal',new T.BufferAttribute(new Int16Array(bin,e.normalOffset,e.vertices*3),3,true));else g.computeVertexNormals();
+   for(const gr of e.groups){const i=gr.cap?1:0,p=g.groups[g.groups.length-1];if(p&&p.materialIndex===i&&p.start+p.count===gr.start)p.count+=gr.count;else g.addGroup(gr.start,gr.count,i)}
+   const mesh=new T.Mesh(g,[flowMaterial(e.part,false,e.sheet),flowMaterial(e.part,true,e.sheet)]);mesh.userData.part=e.part;roots[e.mode==='section'?'sec':'ext'].add(mesh);
+   if(e.mode==='section'&&e.groups.some(x=>x.cap)){
+    const cg=new T.BufferGeometry();cg.setAttribute('position',g.attributes.position);cg.setAttribute('normal',g.attributes.normal);for(const x of e.groups.filter(x=>x.cap))cg.addGroup(x.start,x.count,0);roots.caps.add(new T.Mesh(cg,flowMaterial(e.part,true,e.sheet)));
+    (flowSecMesh[e.part]??=[]).push({g,groups:e.groups.filter(x=>x.cap)});
+   }
+  }
+  roots.ext.updateMatrixWorld(true);flowBox.setFromObject(roots.ext);flowFit.ext=fitPoints(roots.ext);flowFit.sec=fitPoints(roots.sec);
+  for(const id of FLOW_ORDER)if(!FLOW_MK.sec[id])flowSecAnchor[id]=capAnchor(id);
+  flowReady=true;
+ })().catch(e=>{flowP=null;throw e});
+}
+// a point on the cut face of a part (right half), used to place its balloon in section
+function capAnchor(id){
+ const list=flowSecMesh[id];if(!list)return null;const pts=[],a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3();
+ for(const {g,groups} of list){const pos=g.attributes.position,idx=g.index;for(const gr of groups)for(let i=gr.start;i<gr.start+gr.count;i+=3){const ia=idx?idx.getX(i):i,ib=idx?idx.getX(i+1):i+1,ic=idx?idx.getX(i+2):i+2;a.fromBufferAttribute(pos,ia);b.fromBufferAttribute(pos,ib);c.fromBufferAttribute(pos,ic);const m=a.clone().add(b).add(c).multiplyScalar(1/3);if(m.x>.05&&Math.abs(m.z)<.03){const ar=b.clone().sub(a).cross(c.clone().sub(a)).length();if(ar>1e-6)pts.push([m,ar])}}}
+ if(!pts.length)return null;const avg=new T.Vector3();let s=0;for(const [m,ar] of pts){avg.addScaledVector(m,ar);s+=ar}avg.multiplyScalar(1/s);
+ let best=pts[0][0],bd=1e9;for(const [m] of pts){const d=m.distanceToSquared(avg);if(d<bd){bd=d;best=m}}return best.clone().setZ(.025);
+}
+async function loadPhoto(id){
+ if(photo[id])return;if(photoP[id])return photoP[id];
+ return photoP[id]=buildPhotoProduct(id).then(m=>{m.root.visible=false;rig.add(m.root);m.root.updateMatrixWorld(true);m.box=new T.Box3().setFromObject(m.root,true);m.fit=fitPoints(m.root);photo[id]=m}).catch(e=>{delete photoP[id];throw e});
+}
+function activeBox(){const r=pid==='flow'?roots[mode]:photo[pid].root;r.updateMatrixWorld(true);return new T.Box3().setFromObject(r)}
+function dirFor(v){
+ if(mode==='sec')return {iso:[.08,.05,1],front:[0,0,1],side:[1,0,.001],top:[0,1,.001]}[v];
+ if(v==='iso')return DIRS[pid];
+ return {front:[0,0,1],side:pid==='flow'?[1,0,.001]:[-1,0,.001],top:[0,1,.001]}[v];
+}
+// same framing rule as the showroom's home(): fit every model point to the viewport, target at the origin
+function fit(dirArr=dirFor(view||'iso')){
+ const pts=pid==='flow'?flowFit[mode==='sec'?'sec':'ext']:photo[pid].fit,M=new T.Matrix4().makeRotationZ(pid==='flow'&&mode!=='sec'?baseRot():0);
+ const d=new T.Vector3(...dirArr).normalize(),right=new T.Vector3().crossVectors(new T.Vector3(0,1,0),d).normalize(),up=new T.Vector3().crossVectors(d,right).normalize();
+ const tan=Math.tan(T.MathUtils.degToRad(camera.fov/2)),mg=showBl?.84:.9,p=new T.Vector3();let dist=0;
+ for(const q of pts){p.copy(q).applyMatrix4(M);dist=Math.max(dist,p.dot(d)+Math.max(Math.abs(p.dot(right))/(tan*camera.aspect*mg),Math.abs(p.dot(up))/(tan*mg)))}
+ return {c:new T.Vector3(),d:dist+.15};
+}
+function goView(v,animate=true){
+ view=v;const da=dirFor(v),{c,d}=fit(da),dir=new T.Vector3(...da).normalize(),to=c.clone().addScaledVector(dir,d);
+ controls.maxDistance=Math.max(24,d*1.8);controls.minDistance=Math.min(6.5,d*.6);
+ if(!animate||matchMedia('(prefers-reduced-motion: reduce)').matches){camera.position.copy(to);controls.target.copy(c);controls.update();motion=null}
+ else motion={t0:performance.now(),dur:1100,fp:camera.position.clone(),ft:controls.target.clone(),tp:to,tt:c.clone()};
+ updateLabels();dirty=true;
+}
+function setMode(m){
+ if(pid!=='flow'||m===mode)return;mode=m;select(null);
+ cutMotion={from:cutAmount,to:m==='sec'?1:0,t0:performance.now(),dur:1400};goView('iso');
+}
+function updateCut(now){
+ if(pid!=='flow'){roots.ext.visible=roots.sec.visible=roots.caps.visible=false;rig.rotation.z=0;return}
+ if(cutMotion){const k=Math.min(1,(now-cutMotion.t0)/cutMotion.dur),e=k*k*(3-2*k);cutAmount=cutMotion.from+(cutMotion.to-cutMotion.from)*e;if(k>=1)cutMotion=null;dirty=true}
+ cutPlane.constant=1.6*(1-cutAmount)+1e-6;rig.rotation.z=baseRot()*(1-cutAmount);rig.updateMatrixWorld(true);const settled=cutAmount>=.999999;
+ roots.ext.visible=!settled;roots.sec.visible=settled;roots.caps.visible=!settled&&cutAmount>.72;
+ const op=T.MathUtils.smoothstep(cutAmount,.72,1);for(const [k,m] of flowMats)if(k.endsWith(':true')){m.transparent=op<1;m.opacity=op;m.depthWrite=op>=1}
+}
+async function selectProduct(next){
+ if(next===pid&&renderer&&(next==='flow'?flowReady:photo[next]))return;
+ pid=next;mode='ext';view='iso';cutAmount=0;cutMotion=null;select(null);
+ const u=new URL(location.href);u.searchParams.set('product',pid);history.replaceState(null,'',u);
+ renderUI();if(!renderer)return;
+ $('#load').hidden=false;
+ try{if(pid==='flow')await loadFlow();else await loadPhoto(pid)}catch(e){console.error(e);$('#load').textContent=t().fail;return}
+ if(next!==pid)return;
+ for(const [id,m] of Object.entries(photo))m.root.visible=id===pid;
+ updateCut(performance.now());$('#load').hidden=true;goView('iso',false);
+ const {c}=fit();camera.position.sub(c).multiplyScalar(1.25).add(c);goView('iso');
+}
+function highlight(){
+ const maps=[flowMats,...Object.values(photo).map(p=>p.materials)];
+ for(const mp of maps)for(const [k,m] of mp)m.emissive?.setHex(selected!==null&&+k.split(':')[0]===selected&&(mp===flowMats?pid==='flow':photo[pid]&&mp===photo[pid].materials)?0x1b3f7a:0);
+ dirty=true;
+}
+function markSel(){$$('#parts tbody tr').forEach(r=>r.classList.toggle('on',+r.dataset.id===selected))}
+function select(id){selected=id;markSel();if(renderer){highlight();paintBalloons()}}
+function anchors(){
+ if(pid==='flow'){if(!flowReady)return[];const src=mode==='sec'?{...flowSecAnchor,...FLOW_MK.sec}:FLOW_MK.ext;return Object.entries(src).filter(([,p])=>p).map(([id,p])=>({id:+id,p:Array.isArray(p)?new T.Vector3(...p):p}))}
+ const m=photo[pid];return m?m.markers.map(k=>({id:k.id,p:new T.Vector3(...k.p)})):[];
+}
+let ovKey='',stillSince=0,occ=null;
+function camKey(){return camera.position.toArray().concat(controls.target.toArray()).map(v=>v.toFixed(4)).join()+'|'+pid+mode+showBl+vp.clientWidth+'x'+vp.clientHeight}
+function computeBalloons(){
+ const w=vp.clientWidth,h=vp.clientHeight,list=partsList().map(p=>p.id),eye=camera.position.clone().sub(controls.target).normalize(),out=[];
+ if(!showBl||(mode==='sec'&&eye.z<.2))return out;
+ const B=activeBox();let x0=1e9,x1=-1e9;for(const X of[B.min.x,B.max.x])for(const Y of[B.min.y,B.max.y])for(const Z of[B.min.z,B.max.z]){const v=new T.Vector3(X,Y,Z).project(camera),x=(v.x+1)/2*w;x0=Math.min(x0,x);x1=Math.max(x1,x)}
+ const cx=(x0+x1)/2,side={L:[],R:[]},ray=new T.Raycaster(),root=pid==='flow'?roots[mode]:photo[pid]?.root;
+ for(const a of anchors()){const n=list.indexOf(a.id);if(n<0)continue;const wp=a.p.clone().applyMatrix4(rig.matrixWorld),v=wp.clone().project(camera);if(v.z>1)continue;const x=(v.x+1)/2*w,y=(1-v.y)/2*h;if(x<0||x>w||y<0||y>h)continue;
+  if(root&&!(pid==='flow'&&mode==='sec')){const d=wp.distanceTo(camera.position);ray.set(camera.position,wp.clone().sub(camera.position).normalize());ray.far=d+.05;const hit=ray.intersectObjects(root.children,true)[0];if(hit&&hit.distance<d-.06&&hit.object.userData.part!==a.id)continue}
+  side[x<cx?'L':'R'].push({id:a.id,n,x,y})}
+ const colL=Math.max(26,x0-34),colR=Math.min(w-26,x1+34);
+ for(const k of['L','R']){const arr=side[k].sort((a,b)=>a.y-b.y);let last=34;for(const b of arr){b.by=Math.max(b.y,last+28);last=b.by}const over=last-(h-24);if(over>0)for(const b of arr)b.by-=over;for(const b of arr){b.k=k;b.bx=k==='L'?colL:colR;out.push(b)}}
+ return out;
+}
+function paintBalloons(){
+ const w=vp.clientWidth,h=vp.clientHeight;ov.setAttribute('viewBox',`0 0 ${w} ${h}`);let s='';
+ for(const b of occ||[]){const on=b.id===selected,L=b.k==='L',ex=b.bx+(L?11:-11);
+  s+=`<path class="ld${on?' on-l':''}" d="M${b.x} ${b.y}L${ex+(L?10:-10)} ${b.by}H${ex}" fill="none"/><circle class="dt${on?' on-d':''}" cx="${b.x}" cy="${b.y}" r="2.2"/><g class="bl${on?' on':''}" data-id="${b.id}"><circle cx="${b.bx}" cy="${b.by}" r="11"/><text x="${b.bx}" y="${b.by}">${b.n+1}</text></g>`}
+ ov.innerHTML=s;
+}
+function overlay(now){
+ const k=camKey();
+ if(k!==ovKey){ovKey=k;stillSince=now;if(occ){occ=null;ov.innerHTML=''}
+  const q=camera.quaternion.clone().invert();let tr='';
+  for(const [ax,c,lb] of [[[1,0,0],'#ff5a63','X'],[[0,1,0],'#4fd27c','Y'],[[0,0,1],'#6ea0ff','Z']]){const v=new T.Vector3(...ax).applyQuaternion(q);tr+=`<line x1="0" y1="0" x2="${v.x*22}" y2="${-v.y*22}" stroke="${c}" stroke-width="2"/><text x="${v.x*30}" y="${-v.y*30}" font-size="9" font-family="monospace" font-weight="700" fill="${c}" text-anchor="middle" dominant-baseline="central">${lb}</text>`}
+  $('#triad').innerHTML=tr+'<circle r="2.5" fill="#fff"/>';return}
+ if(!occ&&now-stillSince>160&&!cutMotion&&(pid==='flow'?flowReady:photo[pid])){occ=computeBalloons();paintBalloons()}
+}
+ov.addEventListener('click',e=>{const g=e.target.closest('.bl');if(g)select(+g.dataset.id===selected?null:+g.dataset.id)});
+function resize(){if(!renderer)return;const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();dirty=true}
+function tick(now){
+ requestAnimationFrame(tick);
+ if(motion){const k=Math.min(1,(now-motion.t0)/motion.dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;camera.position.lerpVectors(motion.fp,motion.tp,e);controls.target.lerpVectors(motion.ft,motion.tt,e);if(k>=1)motion=null;dirty=true}
+ updateCut(now);if(controls.update())dirty=true;if(controls.autoRotate)dirty=true;
+ if(dirty){dirty=false;renderer.render(scene,camera)}overlay(now);
+}
+async function init(){
+ try{renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){$('#load').textContent=t().noGL;return}
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.localClippingEnabled=true;renderer.setClearColor(0,0);
+ scene=new T.Scene();camera=new T.PerspectiveCamera(32,1,.05,200);
+ controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.07;controls.enablePan=false;controls.autoRotateSpeed=.8;
+ controls.addEventListener('start',()=>{motion=null;view='';updateLabels()});controls.addEventListener('change',()=>dirty=true);
+ scene.add(new T.HemisphereLight(0xeef3ff,0x636b7e,.68));
+ const key=new T.DirectionalLight(0xfff7ed,2.25);key.position.set(-3,6,8);scene.add(key);
+ const fill=new T.DirectionalLight(0xc9dcff,1.2);fill.position.set(5,1,-4);scene.add(fill);
+ const rim=new T.DirectionalLight(0xe7edff,2.1);rim.position.set(2,4,-5);scene.add(rim);
+ const st=new T.Scene();st.background=new T.Color(0x111723);
+ for(const [x,y,z,w,h,i] of [[-5,4,4,4,9,3.0],[4,3,3,1.5,7,5.5],[0,7,0,7,4,3.8],[0,-2,5,7,1,1.5],[2,1,-6,3,7,2.2]]){const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color().setScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);st.add(m)}
+ const pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromScene(st,0).texture;pm.dispose();
+ rig=new T.Group();scene.add(rig);roots.ext=new T.Group();roots.sec=new T.Group();roots.caps=new T.Group();rig.add(roots.ext,roots.sec,roots.caps);
+ resize();new ResizeObserver(resize).observe(vp);
+ // picking
+ let down=null;canvas.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+ canvas.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5||cutMotion)return;const r=canvas.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);
+  const root=pid==='flow'?roots[mode]:photo[pid]?.root;if(!root)return;const hit=ray.intersectObjects(root.children,true).find(h=>{if(pid!=='flow')return true;return cutPlane.distanceToPoint(h.point)>=-1e-4});
+  let id=hit?hit.object.userData.part:null;if(pid==='flow'&&id!==null&&!FLOW_ORDER.includes(id))id=null;select(id===selected?null:id??null)});
+ $$('#modeGrp button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+ $$('#viewGrp button').forEach(b=>b.onclick=()=>goView(b.dataset.view));
+ $('#blBtn').onclick=()=>{showBl=!showBl;$('#blBtn').setAttribute('aria-pressed',showBl);dirty=true};
+ $('#spinBtn').onclick=()=>{controls.autoRotate=!controls.autoRotate;$('#spinBtn').setAttribute('aria-pressed',controls.autoRotate)};
+ $('#resetBtn').onclick=()=>{controls.autoRotate=false;$('#spinBtn').setAttribute('aria-pressed','false');goView('iso')};
+ $('#fsBtn').onclick=()=>document.fullscreenElement?document.exitFullscreen():vp.requestFullscreen?.();
+ requestAnimationFrame(tick);
+ window.__v={T,scene,camera,controls,roots,photo,get pid(){return pid},get mode(){return mode},goView,setMode,selectProduct};
+ const first=pid;pid=null;await selectProduct(first);
+}
+$$('.seg [data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);renderUI()});
+$('#lb').onclick=()=>$('#lb').classList.remove('on');
+zones();renderUI();init();
+if(document.documentElement.classList.contains('embed')&&parent!==window){
+ addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type==='valve-atlas:product'&&window.__v)window.__v.selectProduct(e.data.id)});
+ const ph=()=>parent.postMessage({type:'valve-atlas:pheight',h:Math.ceil(document.body.getBoundingClientRect().height)},location.origin);
+ new ResizeObserver(ph).observe(document.body);addEventListener('resize',ph);
+}
+</script>
+</body>
+</html>
