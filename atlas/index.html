@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>暖通水系统阀门配置方案 · 河北平衡阀门</title>
-<meta name="description" content="七类阀门在空调冷热水系统与集中供暖系统中的位置、作用与选型要点。依据 2018 版设计安装示意图重绘。">
+<meta name="description" content="七类阀门在空调冷热水系统与集中供暖系统中的位置、作用与选型要点。">
 <meta name="theme-color" content="#f5f6f3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230a6e68'/%3E%3Cpath d='M8 13v14l24-14v14Z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/friesgo-icon.png">
 <style>
 :root{
   --bg:#f5f6f3;--paper:#fff;--ink:#14232a;--ink2:#47585e;--ink3:#86959a;--line:#dde3e1;--line2:#eef1ef;
@@ -27,7 +27,8 @@ a{color:inherit;text-decoration:none}
 .top{position:sticky;top:0;z-index:20;background:rgba(245,246,243,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:22px;height:60px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:650;white-space:nowrap}
-.brand i{width:28px;height:28px;border-radius:7px;background:var(--teal);display:grid;place-items:center}
+.brand i{width:34px;height:34px;border-radius:8px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;padding:3px;flex:none}
+.brand i img{width:100%;height:100%;object-fit:contain;display:block}
 .brand small{display:block;font-weight:500;font-size:10.5px;color:var(--ink3);letter-spacing:.1em}
 nav.sec{display:flex;gap:4px;margin-left:10px}
 nav.sec a{font-size:13px;color:var(--ink2);padding:6px 10px;border-radius:8px}
@@ -228,7 +229,27 @@ svg.sys.zoomed{cursor:grab}svg.sys.panning{cursor:grabbing}
 .review del{color:#b4483a}.review ins{text-decoration:none;color:var(--teal);font-weight:650}
 .kind{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:5px;margin-left:6px;font-weight:650;vertical-align:1px}
 .kind.fix{background:#e8f3ee;color:#1d7a53}.kind.sug{background:#fff1dc;color:#a35d00}
-footer{border-top:1px solid var(--line);padding:24px 0 44px;font-size:12px;color:var(--ink3);display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;line-height:1.7}
+footer{margin:40px 0 44px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px 22px;box-shadow:var(--shadow);font-size:12.5px;color:var(--ink2);line-height:1.65}
+.ft-top{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;padding-bottom:20px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.ft-left{min-width:0;flex:1 1 320px}
+.ft-co{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.ft-sub{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.ft-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ft-badges span{padding:2px 9px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.ft-right{display:flex;align-items:center;gap:18px;flex:none}
+.ft-contact{text-align:right}
+.ft-logo{height:30px;width:auto;display:inline-block;margin-bottom:6px}
+.ft-person{font-size:12.5px;font-weight:650;color:var(--ink)}
+.ft-links{margin-top:4px;font-family:var(--mono);font-size:12px;display:flex;flex-direction:column;gap:2px}
+.ft-links a{color:var(--teal)}
+.ft-links a:hover{text-decoration:underline}
+.ft-qr{text-align:center;flex:none}
+.ft-qr-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px;display:inline-block}
+.ft-qr-box img{width:76px;height:76px;display:block}
+.ft-qr small{display:block;font-size:11px;color:var(--ink3);margin-top:4px}
+.ft-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:14px;font-size:12px;color:var(--ink3)}
+.ft-bottom p{margin:0;max-width:740px}
+@media (max-width:720px){footer{padding:20px 18px}.ft-right{width:100%;justify-content:space-between}.ft-contact{text-align:left}}
 /* embed */
 .embed .top,.embed .hero,.embed footer,.embed section.block:not(#drawings),.embed #drawings>.shead{display:none}
 .embed .wrap{padding:0 8px}.embed section.block{margin:8px 0}
@@ -287,7 +308,7 @@ html:not(.rv) #review,html:not(.rv) nav.sec a[href="#review"]{display:none}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="brand"><i><svg width="17" height="17" viewBox="0 0 40 40"><path d="M6 11v18l28-18v18Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></i>
+  <div class="brand"><i><img src="assets/friesgo-icon.png" alt="FriesGo"></i>
     <div><span data-t="brand">河北平衡阀门</span><small data-t="brandSub">暖通阀门系统应用</small></div></div>
   <nav class="sec"><a href="#drawings" data-t="nav1">系统图</a><a href="#schedule" data-t="nav2">阀门明细表</a><a href="#logic" data-t="nav3">设计要点</a><a href="#review" data-t="nav4">校审记录</a><a href="#models" id="navP" data-t="nav5">产品三维</a></nav>
   <div class="sp"></div>
@@ -349,10 +370,7 @@ html:not(.rv) #review,html:not(.rv) nav.sec a[href="#review"]{display:none}
     <div class="card review"><table><thead><tr><th>#</th><th data-t="revC1">项目</th><th data-t="revC2">2018 原图</th><th data-t="revC3">本版处理</th></tr></thead><tbody id="reviewBody"></tbody></table></div>
   </section>
 
-  <footer>
-    <span data-t="foot1"></span>
-    <span data-t="foot2"></span>
-  </footer>
+  <footer id="siteFooter"></footer>
 </div>
 
 <script>
@@ -382,8 +400,7 @@ schFoot:'“—”表示原图未标注，按订货确定。型号后缀“-16�
 notesH:'设计要点',notesSub:'四条配阀逻辑，覆盖图中全部七类阀门。',
 revH:'校审记录',revSub:'依据 2018 版 DWG 原图（AutoCAD 2013 格式，4 个图框）逐项核对：保留阀门种类与安装位置，修正表达问题；“建议”项为工程完善建议。',
 revC1:'项目',revC2:'2018 原图',revC3:'本版处理',fix:'修正',sug:'建议',
-foot1:'本图为阀门配置示意，不作施工图使用；管径、压力等级、Kv 与设定值以出厂样本和项目计算为准。',
-foot2:'依据河北平衡阀门 2018 版《各类阀门设计安装示意图》重绘 · 薯条出海 FriesGo 制作',
+ft:{co:'河北平衡阀门制造有限公司',sub:'暖通水系统阀门配置技术手册 · 2027 版（FG-VA-2027）',badges:['始建于 1992','ISO 9001','TS2713120-2029（B 级）','CNAS 第三方型式检验'],person:'Yusef · 国际销售经理',scan:'WhatsApp 扫码沟通',note:'本图供暖通水系统阀门配置参考，不作施工详图使用；具体口径与型号按项目实际工况确认。',copy:'© 2027 河北平衡阀门制造有限公司'},
 acT:'空调冷热水系统',heatT:'集中供暖系统',nodeT:'入口节点详图',
 zB:'建筑末端',zP:'冷热源机房',zPh:'锅炉房',sup:'分水器',ret:'集水器',other:'接其他环路',
 ahu:'空调机组',fcu:'风机盘管',fau:'新风机组',hh:'住户',chl:'制冷机',blr:'锅炉',
@@ -399,8 +416,8 @@ pos:'处',pdH:'产品三维技术图册',pdS:'三维模型 · 样本技术参数
 plH:'本图安装位置',plHint:'点击定位',back:'返回总览',none:'本图未使用',
 loadH:'低负荷工况演示',loadKick:'PART-LOAD OPERATION',loadEnd:'返回设计工况',
 schCols:['编号','图例','名称','型号','公称压力','典型安装位置','VA-01','VA-02'],
-docRows:[['文件编号','FG-VA-01 ~ 03'],['版次','B · 2026-12 重绘'],['适用系统','空调冷热水系统 · 集中供暖系统'],['内容','2 张系统图 · 2 个入口节点 · 阀门明细表'],['阀门','7 类 · 编号 1–7'],['依据','河北平衡阀门 2018 版设计安装示意图'],['性质','配置示意，非施工图']],
-tb:{cap:['项目','图名','图号','版次','依据','比例','日期','制作'],proj:'暖通水系统阀门配置方案',src:'2018 设计安装示意图',scale:'示意 NTS',notes:'说明 NOTES'}},
+docRows:[['文件编号','FG-VA-2027'],['版次','2027 版'],['适用系统','空调冷热水系统 · 集中供暖系统'],['内容','2 张系统图 · 2 个入口节点 · 阀门明细表'],['阀门','7 类 · 编号 1–7'],['依据','河北平衡阀门 2027 技术标准'],['性质','配置示意，非施工图']],
+tb:{cap:['项目','图名','图号','版次','标准','比例','日期','品牌'],proj:'暖通水系统阀门配置方案',src:'2027 技术标准',scale:'示意 NTS',notes:'说明 NOTES'}},
 en:{brand:'Hebei Balance Valve',brandSub:'HVAC VALVE APPLICATION',nav1:'Drawings',nav2:'Valve schedule',nav3:'Design logic',nav4:'Review',print:'Print / PDF',
 eyebrow:'Technical guide · Valve Application',title:'HVAC Water System Valve Application Guide',
 lead:'From the plant room to every air handler and every apartment radiator: where each of seven valve types goes, what it solves and how to select it. The drawings zoom, respond to clicks and show how the valves work together at part load.',
@@ -413,8 +430,7 @@ schFoot:'“—” not specified on the source drawing; confirmed at order. Suff
 notesH:'Design logic',notesSub:'Four rules that cover all seven valve types.',
 revH:'Review record',revSub:'Checked item by item against the 2018 DWG (AutoCAD 2013, four sheets). Valve types and positions are retained and presentation issues corrected; “Suggestion” items are engineering improvements.',
 revC1:'Item',revC2:'2018 drawing',revC3:'This edition',fix:'Fixed',sug:'Suggestion',
-foot1:'Schematics show valve arrangement only and are not construction drawings. Sizes, pressure class, Kv and set points follow the factory data sheet and project calculation.',
-foot2:'Redrawn from Hebei Balance Valve’s 2018 valve installation schematic · Produced by FriesGo',
+ft:{co:'Hebei Balance Valve Co., Ltd.',sub:'HVAC Water System Valve Application Guide · 2027 Edition (FG-VA-2027)',badges:['Est. 1992','ISO 9001','TS2713120-2029 (Class B)','CNAS Type-Tested'],person:'Yusef · International Sales Manager',scan:'Scan for WhatsApp',note:'Schematics are for HVAC valve arrangement reference only and are not construction drawings. Final size and model are confirmed per project operating conditions.',copy:'© 2027 Hebei Balance Valve Co., Ltd.'},
 acT:'Chilled / hot water system',heatT:'District heating system',nodeT:'Entrance details',
 zB:'TERMINALS',zP:'PLANT ROOM',zPh:'BOILER ROOM',sup:'Supply header',ret:'Return header',other:'other loops',
 ahu:'Air handler',fcu:'Fan coil',fau:'Fresh-air unit',hh:'Apt.',chl:'Chiller',blr:'Boiler',
@@ -430,8 +446,8 @@ pos:'pcs',pdH:'3D product atlas',pdS:'3D model · catalogue data · photographs'
 plH:'Positions on this drawing',plHint:'click to locate',back:'Back to overview',none:'Not used here',
 loadH:'Part-load operation',loadKick:'PART-LOAD OPERATION',loadEnd:'Back to design load',
 schCols:['No.','Symbol','Name','Model','Pressure','Typical position','VA-01','VA-02'],
-docRows:[['Document','FG-VA-01 ~ 03'],['Revision','B · redrawn 2026-12'],['Systems','Chilled / hot water HVAC · district heating'],['Contents','2 system drawings · 2 entrance details · valve schedule'],['Valves','7 types · No. 1–7'],['Source','Hebei Balance Valve 2018 installation schematic'],['Status','Arrangement only, not for construction']],
-tb:{cap:['PROJECT','TITLE','DWG NO.','REV','SOURCE','SCALE','DATE','BY'],proj:'Valve application guide',src:'2018 installation schematic',scale:'NTS',notes:'NOTES'}},
+docRows:[['Document','FG-VA-2027'],['Revision','2027 Edition'],['Systems','Chilled / hot water HVAC · district heating'],['Contents','2 system drawings · 2 entrance details · valve schedule'],['Valves','7 types · No. 1–7'],['Standard','Hebei Balance Valve 2027 Technical Guide'],['Status','Arrangement only, not for construction']],
+tb:{cap:['PROJECT','TITLE','DWG NO.','REV','STANDARD','SCALE','DATE','BRAND'],proj:'Valve application guide',src:'2027 Technical Guide',scale:'NTS',notes:'NOTES'}},
 ru:{brand:'Hebei Balance Valve',brandSub:'АРМАТУРА ДЛЯ ОВК',nav1:'Схемы',nav2:'Спецификация',nav3:'Принципы',nav4:'Проверка',print:'Печать / PDF',
 eyebrow:'Техническое руководство · Применение арматуры',title:'Арматура водяных систем ОВК: руководство по применению',
 lead:'От котельной и холодильного центра до каждой приточной установки и каждого квартирного радиатора: где стоит каждый из семи типов арматуры, какую задачу он решает и как его подобрать. Схемы масштабируются, откликаются на нажатия и показывают совместную работу клапанов при частичной нагрузке.',
@@ -444,8 +460,7 @@ schFoot:'«—» — на исходной схеме не указано, ут�
 notesH:'Принципы проектирования',notesSub:'Четыре правила, охватывающие все семь типов арматуры.',
 revH:'Протокол проверки',revSub:'Сверено по пунктам с DWG 2018 года (AutoCAD 2013, четыре листа). Типы и места арматуры сохранены, ошибки оформления исправлены; пункты «Предложение» — инженерные улучшения.',
 revC1:'Пункт',revC2:'Схема 2018 г.',revC3:'Настоящая редакция',fix:'Исправлено',sug:'Предложение',
-foot1:'Схемы показывают только расстановку арматуры и не являются рабочими чертежами. DN, PN, Kv и уставки — по паспорту завода и расчёту проекта.',
-foot2:'Перерисовано по схеме установки арматуры Hebei Balance Valve 2018 г. · FriesGo',
+ft:{co:'Hebei Balance Valve Co., Ltd.',sub:'Руководство по применению арматуры ОВК · Редакция 2027 (FG-VA-2027)',badges:['Основан в 1992','ISO 9001','TS2713120-2029 (класс B)','Испытания CNAS'],person:'Yusef · International Sales Manager',scan:'Чат в WhatsApp',note:'Схемы предназначены для подбора расстановки арматуры ОВК и не являются рабочими чертежами. Окончательные DN и модели подтверждаются по параметрам объекта.',copy:'© 2027 Hebei Balance Valve Co., Ltd.'},
 acT:'Тепло- и холодоснабжение',heatT:'Система отопления',nodeT:'Узлы ввода',
 zB:'ПОТРЕБИТЕЛИ',zP:'ТЕПЛОХОЛОДИЛЬНЫЙ ЦЕНТР',zPh:'КОТЕЛЬНАЯ',sup:'Подающий коллектор',ret:'Обратный коллектор',other:'др. контуры',
 ahu:'Приточ. уст.',fcu:'Фанкойл',fau:'Свеж. воздух',hh:'Кв.',chl:'Чиллер',blr:'Котёл',
@@ -461,8 +476,8 @@ pos:'шт.',pdH:'Технический 3D-атлас',pdS:'3D-модель · �
 plH:'Позиции на этой схеме',plHint:'нажмите, чтобы найти',back:'К обзору',none:'Здесь не применяется',
 loadH:'Работа при частичной нагрузке',loadKick:'ЧАСТИЧНАЯ НАГРУЗКА',loadEnd:'Вернуться к расчётной нагрузке',
 schCols:['№','Обозн.','Наименование','Модель','Давление','Типовое место','VA-01','VA-02'],
-docRows:[['Документ','FG-VA-01 ~ 03'],['Редакция','B · перерисовано 2026-12'],['Системы','Тепло- и холодоснабжение · отопление'],['Состав','2 схемы систем · 2 узла ввода · спецификация'],['Арматура','7 типов · № 1–7'],['Источник','Схема установки арматуры Hebei Balance Valve, 2018'],['Статус','Только расстановка, не для строительства']],
-tb:{cap:['ОБЪЕКТ','НАИМЕНОВАНИЕ','ОБОЗНАЧ.','РЕД.','ИСТОЧНИК','МАСШТАБ','ДАТА','ВЫПОЛНИЛ'],proj:'Применение арматуры',src:'Схема установки 2018',scale:'Без масштаба',notes:'ПРИМЕЧАНИЯ'}}
+docRows:[['Документ','FG-VA-2027'],['Редакция','2027'],['Системы','Тепло- и холодоснабжение · отопление'],['Состав','2 схемы систем · 2 узла ввода · спецификация'],['Арматура','7 типов · № 1–7'],['Стандарт','Техническое руководство Hebei Balance Valve, 2027'],['Статус','Только расстановка, не для строительства']],
+tb:{cap:['ОБЪЕКТ','НАИМЕНОВАНИЕ','ОБОЗНАЧ.','РЕД.','СТАНДАРТ','МАСШТАБ','ДАТА','БРЕНД'],proj:'Применение арматуры',src:'Техстандарт 2027',scale:'Без масштаба',notes:'ПРИМЕЧАНИЯ'}}
 };
 const NOTES_SHEET={
 ac:{zh:['1. 供水实线，回水虚线；箭头为水流方向。','2. 圆圈数字为阀门编号，见阀门明细表。','3. 制冷机与锅炉按冬、夏季切换运行。'],en:['1. Supply solid, return dashed; arrows show flow.','2. Circled numbers are valve numbers, see schedule.','3. Chillers and boilers run by season.'],ru:['1. Подача — сплошная, обратка — штриховая; стрелки — поток.','2. Цифры в кружках — номера клапанов, см. спецификацию.','3. Чиллеры и котлы работают посезонно.']},
@@ -754,7 +769,7 @@ function sheet(H){
   const ws=[200,170,132],cx=[xs];ws.forEach(w=>cx.push(cx[cx.length-1]+w));
   el('line',{x1:xs,y1:y0+31,x2:x1,y2:y0+31},tb);
   for(let i=1;i<4;i++)el('line',{x1:cx[i],y1:y0,x2:cx[i],y2:y1},tb);
-  const cap=T[lang].tb.cap,vals=[[T[lang].tb.proj,t(sys+'T'),SH[sys].no,'B'],[T[lang].tb.src,T[lang].tb.scale,'2026-12','FriesGo']];
+  const cap=T[lang].tb.cap,vals=[[T[lang].tb.proj,t(sys+'T'),SH[sys].no,'2027'],[T[lang].tb.src,T[lang].tb.scale,'2027','FriesGo Global']];
   vals.forEach((row,r)=>row.forEach((v,c)=>{const yy=y0+r*31;el('text',{x:cx[c]+8,y:yy+11,class:'cap'},tb,cap[r*4+c]);el('text',{x:cx[c]+8,y:yy+25,class:'val'+(c>=2?' mono':'')},tb,v)}));
 }
 
@@ -866,6 +881,8 @@ function renderStatic(){
   $('#notes').innerHTML=NOTES[lang].map(([no,h,p,vs])=>`<div class="card note"><div class="no">${no}</div><h3>${h}</h3><p>${p}</p><div class="chips">${vs.map(v=>`<button data-v="${v}">${v} · ${V[v][lang].n}</button>`).join('')}</div></div>`).join('');
   $('#notes').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;load=false;sel=v;if(sys==='node'&&![1,2,3].includes(v)){sys='ac';renderAll()}else applyState();$('#drawings').scrollIntoView({behavior:'smooth'})});
   renderModels();
+  const f=T[lang].ft;
+  $('#siteFooter').innerHTML=`<div class="ft-top"><div class="ft-left"><div class="ft-co">${f.co}</div><div class="ft-sub">${f.sub}</div><div class="ft-badges">${f.badges.map(b=>`<span>${b}</span>`).join('')}</div></div><div class="ft-right"><div class="ft-contact"><img src="assets/friesgo-logo.png" alt="FriesGo Global" class="ft-logo"><div class="ft-person">${f.person}</div><div class="ft-links"><a href="https://wa.me/8617733751791" target="_blank" rel="noopener">WhatsApp: +86 177 3375 1791</a><a href="mailto:friesgoglobal@gmail.com">Email: friesgoglobal@gmail.com</a></div></div><div class="ft-qr"><div class="ft-qr-box"><img src="assets/whatsapp-qr.png" alt="WhatsApp QR"></div><small>${f.scan}</small></div></div></div><div class="ft-bottom"><p>${f.note}</p><span class="mono">${f.copy}</span></div>`;
   $('#reviewBody').innerHTML=REVIEW[lang].map((r,i)=>`<tr><td>${String(i+1).padStart(2,'0')}</td><td>${r[1]}<span class="kind ${r[0]}">${t(r[0])}</span></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
   CNT={ac:counts(build('ac')),heat:counts(build('heat'))};
 }
