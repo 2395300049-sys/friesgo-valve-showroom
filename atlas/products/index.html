@@ -202,6 +202,11 @@ footer{margin:0 16px 24px;font-size:11.5px;color:var(--ink3);line-height:1.7;dis
 .pgrid.nochart .pside{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px}
 .pside{display:grid;gap:26px}
 .pchart .lg{margin:0 0 6px}
+.ctabs{display:inline-flex;border:1px solid var(--line);margin:0 0 10px}
+.ctabs button{border:0;border-right:1px solid var(--line);background:transparent;padding:5px 11px;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.ctabs button:last-child{border-right:0}
+.ctabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.lg i.dash{height:0;border-top:2px dashed var(--ink3);background:none}
 .chart{min-height:260px}
 .chart .cv svg{display:block}
 .chart .vl{font:600 11.5px var(--mono);fill:var(--ink2)}
@@ -432,13 +437,13 @@ const REP={
 const REPX={
  zh:{h:'第三方检测报告',lab:'建科环能科技有限公司（国家空调设备质量检验检测中心）· CNAS L1045',std:'检测依据',sample:'样品',date:'检测日期',all:n=>`共 ${n} 项，全部合格`,
   kvH:'Kv 曲线 · 实测',kvX:'相对开度 %',kvY:'Kv  m³/h',kvM:'实测 Kv',kvB:'GB/T 28636 允许范围',kvR:'回程 50 %（回差 0.6 %）',kvCols:['开度 %','压差 kPa','流量 m³/h','Kv m³/h','% Kvs'],
-  flH:'流量—压差特性 · 实测',flX:'阀门工作压差 kPa',flY:'流量 m³/h',dial:'刻度',set:'设定',avg:'均值',dev:'最大误差',flCols:['刻度','设定 m³/h','实测均值 m³/h','最大误差']},
+  flH:'流量—压差特性 · 实测',flDialH:'刻度—流量曲线 · 实测',flDialTab:'刻度—流量曲线',flDpTab:'恒流—压差特性',flDialX:'阀门设定刻度',flMeas:'实测均值（30–300 kPa）',flSet:'刻度设定值',flStart:'启动压差 <30 kPa',flBand:'±7 % 允许带',flX:'阀门工作压差 kPa',flY:'流量 m³/h',dial:'刻度',set:'设定',avg:'均值',dev:'最大误差',flCols:['刻度','设定 m³/h','实测均值 m³/h','最大误差']},
  en:{h:'Third-party test report',lab:'Jianke EET Co., Ltd. — National Center of Quality Inspection and Testing for Air Conditioning Equipment · CNAS L1045',std:'Standard',sample:'Sample',date:'Test date',all:n=>`${n} items, all passed`,
   kvH:'Kv curve · measured',kvX:'Relative opening, %',kvY:'Kv, m³/h',kvM:'Measured Kv',kvB:'GB/T 28636 permitted range',kvR:'50 % on return (hysteresis 0.6 %)',kvCols:['Opening %','Δp kPa','Flow m³/h','Kv m³/h','% Kvs'],
-  flH:'Flow vs differential pressure · measured',flX:'Valve differential, kPa',flY:'Flow, m³/h',dial:'Dial',set:'set',avg:'mean',dev:'max. dev.',flCols:['Dial','Set m³/h','Measured mean m³/h','Max. deviation']},
+  flH:'Flow vs differential pressure · measured',flDialH:'Dial setting vs flow · measured',flDialTab:'Dial vs flow',flDpTab:'Constant flow vs Δp',flDialX:'Valve dial setting',flMeas:'Measured mean (30–300 kPa)',flSet:'Dial set value',flStart:'Start-up <30 kPa',flBand:'±7 % band',flX:'Valve differential, kPa',flY:'Flow, m³/h',dial:'Dial',set:'set',avg:'mean',dev:'max. dev.',flCols:['Dial','Set m³/h','Measured mean m³/h','Max. deviation']},
  ru:{h:'Протокол независимых испытаний',lab:'Jianke EET Co., Ltd. — Национальный центр контроля качества и испытаний оборудования кондиционирования · CNAS L1045',std:'Методика',sample:'Образец',date:'Дата испытаний',all:n=>`${n} пунктов, все соответствуют`,
   kvH:'Кривая Kv · измерено',kvX:'Относительное открытие, %',kvY:'Kv, м³/ч',kvM:'Измеренный Kv',kvB:'Допуск GB/T 28636',kvR:'50 % на обратном ходе (гистерезис 0,6 %)',kvCols:['Открытие %','Δp кПа','Расход м³/ч','Kv м³/ч','% Kvs'],
-  flH:'Расход в зависимости от перепада · измерено',flX:'Перепад на клапане, кПа',flY:'Расход, м³/ч',dial:'Шкала',set:'уставка',avg:'среднее',dev:'макс. откл.',flCols:['Шкала','Уставка м³/ч','Среднее м³/ч','Макс. откл.']}
+  flH:'Расход в зависимости от перепада · измерено',flDialH:'Шкала — расход · измерено',flDialTab:'Шкала — расход',flDpTab:'Расход — перепад',flDialX:'Уставка по шкале клапана',flMeas:'Измеренное среднее (30–300 кПа)',flSet:'Уставка шкалы',flStart:'Зона пуска <30 кПа',flBand:'Допуск ±7 %',flX:'Перепад на клапане, кПа',flY:'Расход, м³/ч',dial:'Шкала',set:'уставка',avg:'среднее',dev:'макс. откл.',flCols:['Шкала','Уставка м³/ч','Среднее м³/ч','Макс. откл.']}
 };
 /* NCSA-2026HF-0001 p.3: opening %, Δp kPa, flow m³/h, Kv m³/h, % of Kvs */
 const KV={kvs:50.092,pts:[[20,100.1,14.415,14.397,28.7],[50,99.7,31.372,31.397,62.7],[80,99.7,44.027,44.061,88.0],[100,101.0,50.378,50.092,100]],ret:[50,100.1,31.741,31.702],
@@ -472,6 +477,7 @@ function axes(W,H,m,xs,ys,xt,yt,xl,yl){let g='';
 function kvSvg(W){const X=REPX[lang],H=W<520?260:330,m={l:42,r:20,t:30,b:44};
  const xs=v=>m.l+v/100*(W-m.l-m.r),ys=v=>H-m.b-v/55*(H-m.t-m.b),bw=W<520?14:20;let g=axes(W,H,m,xs,ys,[0,20,40,60,80,100],[0,10,20,30,40,50],X.kvX,X.kvY);
  KV.band.forEach(([o,lo,hi])=>{const x=xs(o),y1=ys(hi/100*KV.kvs),y2=ys(lo/100*KV.kvs);g+=`<rect x="${x-bw/2}" y="${y1}" width="${bw}" height="${y2-y1}" class="band" rx="3"/>`});
+ g+=`<line x1="${xs(0)}" y1="${ys(0)}" x2="${xs(KV.pts[0][0])}" y2="${ys(KV.pts[0][3])}" stroke="${SER[0]}" stroke-width="1.8" stroke-dasharray="4 3" stroke-opacity=".55"/>`;
  g+=`<polyline points="${KV.pts.map(p=>xs(p[0])+','+ys(p[3])).join(' ')}" fill="none" stroke="${SER[0]}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>`;
  const r=KV.ret;g+=`<circle cx="${xs(r[0])}" cy="${ys(r[3])}" r="7" fill="#fff" stroke="${SER[1]}" stroke-width="2"/>`;
  KV.pts.forEach(p=>{g+=`<circle cx="${xs(p[0])}" cy="${ys(p[3])}" r="5" fill="${SER[0]}" stroke="#fff" stroke-width="2"/>`});
@@ -481,32 +487,63 @@ function kvSvg(W){const X=REPX[lang],H=W<520?260:330,m={l:42,r:20,t:30,b:44};
  g+=`<circle class="hit" cx="${xs(r[0])+10}" cy="${ys(r[3])+2}" r="8" data-tip="${X.kvR} · Kv ${num(r[3].toFixed(3))} m³/h"/>`;
  KV.band.forEach(([o,lo,hi])=>{g+=`<rect class="hit" x="${xs(o)-bw/2}" y="${ys(hi/100*KV.kvs)}" width="${bw}" height="${ys(lo/100*KV.kvs)-ys(hi/100*KV.kvs)}" data-tip="${o} %: ${lo}–${hi} % Kvs"/>`});
  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${X.kvH}">${g}</svg>`}
-function flSvg(W){const X=REPX[lang],H=W<520?260:330,m={l:42,r:54,t:30,b:44};
- const xs=v=>m.l+v/320*(W-m.l-m.r),ys=v=>H-m.b-v/12*(H-m.t-m.b);let g=axes(W,H,m,xs,ys,[0,50,100,150,200,250,300],[0,2,4,6,8,10,12],X.flX,X.flY);
- FL.forEach(([d,s,avg],i)=>{g+=`<line x1="${xs(25)}" x2="${xs(310)}" y1="${ys(avg)}" y2="${ys(avg)}" stroke="${SER[i]}" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${xs(310)+8}" y="${ys(avg)}" class="dl" dominant-baseline="central">${num(avg.toFixed(2))}</text>`});
- FL.forEach(([d,s,avg,dev,pts],i)=>pts.forEach(([dp,q])=>{g+=`<circle cx="${xs(dp*1000)}" cy="${ys(q)}" r="4.5" fill="${SER[i]}" stroke="#fff" stroke-width="2"/>`}));
+function flDialSvg(W){const X=REPX[lang],H=W<520?260:330,m={l:42,r:24,t:30,b:44};
+ const xs=v=>m.l+v/36*(W-m.l-m.r),ys=v=>H-m.b-v/12*(H-m.t-m.b);let g=axes(W,H,m,xs,ys,[0,5,10,15,20,25,30,35],[0,2,4,6,8,10,12],X.flDialX,X.flY);
+ const asc=[...FL].sort((a,b)=>a[0]-b[0]);
+ asc.forEach(([d,s,avg,dev,pts])=>{const qs=pts.map(p=>p[1]),lo=Math.min(...qs),hi=Math.max(...qs);g+=`<line x1="${xs(d)}" x2="${xs(d)}" y1="${ys(hi)}" y2="${ys(lo)}" stroke="${SER[0]}" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>`});
+ g+=`<polyline points="${asc.map(([d,s])=>xs(d)+','+ys(s)).join(' ')}" fill="none" stroke="var(--ink3)" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+ g+=`<polyline points="${asc.map(([d,s,avg])=>xs(d)+','+ys(avg)).join(' ')}" fill="none" stroke="${SER[0]}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+ asc.forEach(([d,s,avg,dev],i)=>{
+  const cx=xs(d),cy=ys(avg);
+  g+=`<circle cx="${cx}" cy="${cy}" r="5" fill="${SER[0]}" stroke="#fff" stroke-width="2"/>`;
+  if(i===0)g+=`<text x="${cx+10}" y="${cy-8}" class="vl">${num(avg.toFixed(2))}</text>`;
+  else if(i===1)g+=`<text x="${cx-10}" y="${cy-10}" class="vl" text-anchor="end">${num(avg.toFixed(2))}</text>`;
+  else g+=`<text x="${cx-8}" y="${cy-12}" class="dl" text-anchor="end">${num(avg.toFixed(2))} ${num('m³/h')}</text>`;
+  g+=`<circle class="hit" cx="${cx}" cy="${cy}" r="14" data-tip="${X.dial} ${d} · ${X.set} ${num(String(s))} · ${X.avg} ${num(avg.toFixed(3))} m³/h (±${num(String(dev))} %)"/>`;
+ });
+ return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${X.flDialH}">${g}</svg>`}
+function flSvg(W){const X=REPX[lang],H=W<520?260:330,m={l:42,r:56,t:30,b:44};
+ const xs=v=>m.l+v/320*(W-m.l-m.r),ys=v=>H-m.b-v/12.5*(H-m.t-m.b);let g=axes(W,H,m,xs,ys,[0,50,100,150,200,250,300],[0,2,4,6,8,10,12],X.flX,X.flY);
+ g+=`<rect x="${xs(0)}" y="${m.t}" width="${xs(30)-xs(0)}" height="${H-m.b-m.t}" fill="rgba(19,32,45,.045)"/>`;
+ g+=`<line x1="${xs(30)}" x2="${xs(30)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink3)" stroke-opacity=".45" stroke-dasharray="3 3" stroke-width="1"/>`;
+ g+=`<text x="${xs(30)+6}" y="${m.t+12}" class="vl" style="font-size:10.5px;fill:var(--ink3)">${X.flStart}</text>`;
+ const bins=[30,100,170,240,300];
+ FL.forEach(([d,s,avg,dev,pts],i)=>{
+  const col=SER[i],lo=avg*.93,hi=avg*1.07;
+  g+=`<rect x="${xs(30)}" y="${ys(hi)}" width="${xs(305)-xs(30)}" height="${ys(lo)-ys(hi)}" fill="${col}" fill-opacity=".12" rx="2"/>`;
+  const avgs=bins.map(b=>{const n=pts.filter(([dp])=>Math.abs(dp*1000-b)<25);return[n.reduce((a,p)=>a+p[0]*1000,0)/n.length,n.reduce((a,p)=>a+p[1],0)/n.length]});
+  const [x0,y0]=avgs[0];
+  g+=`<polyline points="${[0,6,12,18,24,x0].map(p=>xs(p).toFixed(1)+','+ys(y0*Math.sqrt(p/x0)).toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-opacity=".45" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+  g+=`<polyline points="${avgs.map(([x,y])=>xs(x).toFixed(1)+','+ys(y).toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>`;
+  g+=`<text x="${xs(310)+6}" y="${ys(avg)}" class="dl" dominant-baseline="central">${num(avg.toFixed(2))}</text>`;
+ });
+ FL.forEach(([d,s,avg,dev,pts],i)=>pts.forEach(([dp,q])=>{g+=`<circle cx="${xs(dp*1000)}" cy="${ys(q)}" r="4" fill="${SER[i]}" stroke="#fff" stroke-width="1.5"/>`}));
  FL.forEach(([d,s,avg,dev,pts],i)=>pts.forEach(([dp,q])=>{g+=`<circle class="hit" cx="${xs(dp*1000)}" cy="${ys(q)}" r="10" data-tip="${X.dial} ${d} · ${num((dp*1000).toFixed(1))} kPa · ${num(q.toFixed(3))} m³/h"/>`}));
  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${X.flH}">${g}</svg>`}
 function bindTips(c){const tip=c.querySelector('.ctip');
  c.querySelectorAll('.hit').forEach(h=>{h.addEventListener('pointerenter',()=>{const b=h.getBoundingClientRect(),cb=c.getBoundingClientRect();tip.textContent=h.dataset.tip;
    let x=b.left+b.width/2-cb.left;tip.style.display='block';const tw=tip.offsetWidth;x=Math.max(tw/2,Math.min(cb.width-tw/2,x));tip.style.left=x+'px';tip.style.top=(b.top-cb.top)+'px'});
   h.addEventListener('pointerleave',()=>{tip.style.display='none'})})}
-let chartW=0;
+let chartW=0,flMode='dial';
 function drawChart(force){const c=$('#perfChart');if(!c)return;const W=Math.round(c.clientWidth);if(!W||(!force&&W===chartW))return;chartW=W;
- c.querySelector('.cv').innerHTML=pid==='balance'?kvSvg(W):flSvg(W);bindTips(c)}
+ c.querySelector('.cv').innerHTML=pid==='balance'?kvSvg(W):(flMode==='dial'?flDialSvg(W):flSvg(W));bindTips(c)}
 function renderPerf(){const x=t(),R=REP[pid],X=REPX[lang],PX=PERFX[lang],it=R.items[lang];let chart='';
  if(pid==='balance'){
   const lg=`<div class="lg"><span><i style="background:${SER[0]}"></i>${X.kvM}</span><span><i class="o" style="border-color:${SER[1]}"></i>${X.kvR}</span><span><i class="b"></i>${X.kvB}</span></div>`;
   const r=KV.ret,tb=`<table class="dim"><thead><tr>${X.kvCols.map(c=>`<th>${num(c)}</th>`).join('')}</tr></thead><tbody>${KV.pts.map(p=>`<tr>${p.map((c,j)=>`<td>${num(j===0?String(c):c.toFixed([0,1,3,3,1][j]))}</td>`).join('')}</tr>`).join('')}<tr><td>50 ↩</td>${r.slice(1).map((c,j)=>`<td>${num(c.toFixed([1,3,3][j]))}</td>`).join('')}<td>—</td></tr></tbody></table>`;
   chart=`<div class="pchart"><div class="h"><span>${X.kvH}</span><span>DN50 · PN16</span></div>${lg}<div class="chart" id="perfChart"><div class="cv"></div><div class="ctip"></div></div>${tb}</div>`}
  else if(pid==='flow'){
-  const lg=`<div class="lg">${FL.map(([d,s],i)=>`<span><i style="background:${SER[i]}"></i>${X.dial} ${d} · ${X.set} ${num(String(s))} m³/h</span>`).join('')}</div>`;
+  const ct=`<div class="ctabs" role="group"><button data-fm="dial" aria-pressed="${flMode==='dial'}">${X.flDialTab}</button><button data-fm="dp" aria-pressed="${flMode==='dp'}">${X.flDpTab}</button></div>`;
+  const lg=flMode==='dial'
+   ?`<div class="lg"><span><i style="background:${SER[0]}"></i>${X.flMeas}</span><span><i class="dash"></i>${X.flSet}</span></div>`
+   :`<div class="lg">${FL.map(([d,s],i)=>`<span><i style="background:${SER[i]}"></i>${X.dial} ${d} · ${X.set} ${num(String(s))} m³/h</span>`).join('')}<span><i class="b"></i>${X.flBand}</span></div>`;
   const tb=`<table class="dim"><thead><tr>${X.flCols.map(c=>`<th>${num(c)}</th>`).join('')}</tr></thead><tbody>${FL.map(([d,s,avg,dev])=>`<tr><td>${d}</td><td>${num(String(s))}</td><td>${num(avg.toFixed(3))}</td><td>${num(String(dev))} %</td></tr>`).join('')}</tbody></table>`;
-  chart=`<div class="pchart"><div class="h"><span>${X.flH}</span><span>DN50 · PN16</span></div>${lg}<div class="chart" id="perfChart"><div class="cv"></div><div class="ctip"></div></div>${tb}</div>`}
+  chart=`<div class="pchart"><div class="h"><span>${flMode==='dial'?X.flDialH:X.flH}</span><span>DN50 · PN16</span></div>${ct}${lg}<div class="chart" id="perfChart"><div class="cv"></div><div class="ctip"></div></div>${tb}</div>`}
  const rep=`<div class="prep"><div class="h"><span>${X.h}</span><span>${R.no}</span></div><p class="lab">${X.lab}</p><table class="kv">${kvRows([[X.std,R.std+R.name[lang]],[X.sample,'DN50 · PN16'],[X.date,R.date]])}</table>
   <table class="kv rep">${it.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td><td class="ok">✓</td></tr>`).join('')}</table><p class="allok">${X.all(it.length)}</p></div>`;
  const qual=`<div class="pqual"><div class="h"><span>${x.qual}</span></div><table class="kv">${x.qualRows.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></div>`;
  $('#perf').innerHTML=`<div class="ch"><h2>${PX.h}</h2><span>${R.no}</span></div><div class="stats n${STATS[pid][lang].length}">${STATS[pid][lang].map(([a,b])=>`<div><small>${a}</small><b>${num(b).replace(/(\d) /g,'$1\u00a0')}</b></div>`).join('')}</div><div class="pgrid${chart?'':' nochart'}">${chart}<div class="pside">${rep}${qual}</div></div>`;
+ $$('#perf .ctabs button').forEach(b=>b.onclick=()=>{flMode=b.dataset.fm;renderPerf()});
  drawChart(true)}
 function goPerf(){const el=$('#perf');if(document.documentElement.classList.contains('embed')&&parent!==window)parent.postMessage({type:'valve-atlas:scroll',y:el.offsetTop},location.origin);else el.scrollIntoView({behavior:'smooth',block:'start'})}
 if('ResizeObserver' in window)addEventListener('load',()=>{const o=new ResizeObserver(()=>drawChart(false));o.observe($('#perf'))});
